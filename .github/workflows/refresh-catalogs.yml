@@ -21,11 +21,13 @@ jobs:
           NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
           NUVIO_MDBLIST_API_KEY: ${{ secrets.NUVIO_MDBLIST_API_KEY }}
         run: python3 scripts/refresh_catalogs.py
+      - name: Mirror Turkish catalog data
+        run: cp -R verified-catalogs/catalog/. verified-catalogs-tr/catalog/
       - name: Publish changed catalogs
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add verified-catalogs/catalog/movie verified-catalogs/catalog-summary.json
+          git add verified-catalogs/catalog/movie verified-catalogs/catalog-summary.json verified-catalogs-tr/catalog/movie
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh verified Nuvio catalogs'
             git pull --rebase origin main

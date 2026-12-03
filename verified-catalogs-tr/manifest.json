@@ -1,0 +1,153 @@
+{
+  "id": "com.nuvio.verifiedcurations",
+  "version": "1.0.0",
+  "name": "Doğrulanmış Koleksiyonlar",
+  "description": "Otomatik güncellenen ödüllü yapımlar ve Rotten Tomatoes listeleri.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "movie"
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "oscar-drama",
+      "name": "Dram"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-comedy",
+      "name": "Komedi"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-crime",
+      "name": "Suç"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-thriller",
+      "name": "Gerilim"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-romance",
+      "name": "Romantik"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-history",
+      "name": "Tarih"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-adventure",
+      "name": "Macera"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-war",
+      "name": "Savaş"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-drama",
+      "name": "Dram"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-comedy",
+      "name": "Komedi"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-crime",
+      "name": "Suç"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-thriller",
+      "name": "Gerilim"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-romance",
+      "name": "Romantik"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-history",
+      "name": "Tarih"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-war",
+      "name": "Savaş"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-drama",
+      "name": "Dram"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-comedy",
+      "name": "Komedi"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-crime",
+      "name": "Suç"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-thriller",
+      "name": "Gerilim"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-romance",
+      "name": "Romantik"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-history",
+      "name": "Tarih"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-adventure",
+      "name": "Macera"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-war",
+      "name": "Savaş"
+    },
+    {
+      "type": "movie",
+      "id": "rt-top-250",
+      "name": "Rotten Tomatoes En İyi 250"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-all",
+      "name": "Tüm Kazananlar"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-all",
+      "name": "Tüm Kazananlar"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-all",
+      "name": "Tüm Kazananlar"
+    }
+  ],
+  "idPrefixes": [
+    "tt",
+    "tmdb:"
+  ]
+}
