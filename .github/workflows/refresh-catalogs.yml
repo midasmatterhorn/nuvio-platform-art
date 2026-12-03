@@ -1,0 +1,33 @@
+name: Refresh Nuvio catalogs
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nuvio-catalog-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check refresh safeguards
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Refresh and validate catalogs
+        env:
+          NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          NUVIO_MDBLIST_API_KEY: ${{ secrets.NUVIO_MDBLIST_API_KEY }}
+        run: python3 scripts/refresh_catalogs.py
+      - name: Publish changed catalogs
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add verified-catalogs/catalog/movie verified-catalogs/catalog-summary.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh verified Nuvio catalogs'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
