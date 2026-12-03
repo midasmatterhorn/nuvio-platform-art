@@ -1,4 +1,5 @@
 {
+  "oscar-all": 98,
   "oscar-drama": 84,
   "oscar-comedy": 21,
   "oscar-crime": 12,
@@ -7,6 +8,7 @@
   "oscar-history": 21,
   "oscar-adventure": 8,
   "oscar-war": 17,
+  "cannes-all": 91,
   "cannes-drama": 83,
   "cannes-comedy": 9,
   "cannes-crime": 9,
@@ -14,6 +16,7 @@
   "cannes-romance": 20,
   "cannes-history": 7,
   "cannes-war": 15,
+  "golden-globe-all": 73,
   "golden-globe-drama": 65,
   "golden-globe-comedy": 4,
   "golden-globe-crime": 10,
@@ -22,8 +25,5 @@
   "golden-globe-history": 18,
   "golden-globe-adventure": 12,
   "golden-globe-war": 12,
-  "rt-top-250": 250,
-  "oscar-all": 98,
-  "cannes-all": 91,
-  "golden-globe-all": 73
+  "rt-top-250": 250
 }
