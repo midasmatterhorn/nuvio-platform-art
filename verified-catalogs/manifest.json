@@ -129,6 +129,21 @@
       "type": "movie",
       "id": "rt-top-250",
       "name": "Rotten Tomatoes Top 250"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-all",
+      "name": "All Winners"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-all",
+      "name": "All Winners"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-all",
+      "name": "All Winners"
     }
   ],
   "idPrefixes": [
