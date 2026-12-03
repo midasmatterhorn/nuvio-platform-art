@@ -1,0 +1,138 @@
+{
+  "id": "com.nuvio.verifiedcurations",
+  "version": "1.0.0",
+  "name": "Verified Collection Rows",
+  "description": "Genre rows derived from public award-winning movie lists and a Rotten Tomatoes-ranked MDBList. Snapshot, December 2026.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "movie"
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "oscar-drama",
+      "name": "Drama"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-comedy",
+      "name": "Comedy"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-crime",
+      "name": "Crime"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-thriller",
+      "name": "Thriller"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-romance",
+      "name": "Romance"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-history",
+      "name": "History"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-adventure",
+      "name": "Adventure"
+    },
+    {
+      "type": "movie",
+      "id": "oscar-war",
+      "name": "War"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-drama",
+      "name": "Drama"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-comedy",
+      "name": "Comedy"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-crime",
+      "name": "Crime"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-thriller",
+      "name": "Thriller"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-romance",
+      "name": "Romance"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-history",
+      "name": "History"
+    },
+    {
+      "type": "movie",
+      "id": "cannes-war",
+      "name": "War"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-drama",
+      "name": "Drama"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-comedy",
+      "name": "Comedy"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-crime",
+      "name": "Crime"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-thriller",
+      "name": "Thriller"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-romance",
+      "name": "Romance"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-history",
+      "name": "History"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-adventure",
+      "name": "Adventure"
+    },
+    {
+      "type": "movie",
+      "id": "golden-globe-war",
+      "name": "War"
+    },
+    {
+      "type": "movie",
+      "id": "rt-top-250",
+      "name": "Rotten Tomatoes Top 250"
+    }
+  ],
+  "idPrefixes": [
+    "tt",
+    "tmdb:"
+  ]
+}
