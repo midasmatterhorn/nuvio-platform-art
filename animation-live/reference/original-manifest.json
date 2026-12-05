@@ -1,0 +1,285 @@
+[
+  {
+    "collection": "Cartoons",
+    "folder": "Morning cartoons",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-morning-cartoons.jpg",
+    "titles": [
+      "Batman: The Animated Series",
+      "Animaniacs",
+      "Arthur",
+      "Alvin and the Chipmunks",
+      "Baby Looney Tunes",
+      "2 Stupid Dogs",
+      "A Pup Named Scooby-Doo",
+      "Attack of the Killer Tomatoes",
+      "Ace Ventura: Pet Detective",
+      "Aquaman",
+      "All-New Dennis the Menace"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "Disney",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-disney.jpg",
+    "titles": [
+      "Darkwing Duck",
+      "Big Hero 6 The Series",
+      "Buzz Lightyear of Star Command",
+      "Aladdin",
+      "101 Dalmatians: The Series",
+      "Chip 'n' Dale Rescue Rangers",
+      "American Dragon: Jake Long",
+      "Brandy & Mr. Whiskers",
+      "Bonkers",
+      "Dave the Barbarian",
+      "101 Dalmatian Street",
+      "Descendants: Wicked World"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "Nickolodeon",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-nickolodeon.jpg",
+    "titles": [
+      "Aaahh!!! Real Monsters",
+      "Avatar: The Last Airbender",
+      "Are You Afraid of the Dark?",
+      "All That",
+      "Back at the Barnyard",
+      "Blue's Clues",
+      "As Told by Ginger",
+      "Breadwinners",
+      "All Grown Up!",
+      "Bravest Warriors",
+      "Animorphs",
+      "Action League Now!"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "Cartoon Network",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-cartoon-network.jpg",
+    "titles": [
+      "Adventure Time",
+      "Batman: The Brave and the Bold",
+      "Ben 10",
+      "Aqua Teen Hunger Force",
+      "Batman Beyond",
+      "Apple & Onion",
+      "Ben 10: Omniverse",
+      "Ben 10: Ultimate Alien",
+      "Be Cool, Scooby-Doo!",
+      "Ben 10: Alien Force",
+      "Bakugan"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "Adult Animation",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-adult-animation.jpg",
+    "titles": [
+      "American Dad!",
+      "Bob's Burgers",
+      "Archer",
+      "BoJack Horseman",
+      "Beavis and Butt-Head",
+      "Big Mouth",
+      "Castlevania",
+      "Blood of Zeus",
+      "Brickleberry",
+      "Celebrity Deathmatch",
+      "Bless the Harts",
+      "Castlevania: Nocturne"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "NICKTOONS",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-nicktoons.jpg",
+    "titles": [
+      "Teenage Mutant Ninja Turtles",
+      "The Fairly OddParents",
+      "Rugrats",
+      "As Told by Ginger",
+      "Rabbids Invasion",
+      "My Life as a Teenage Robot",
+      "Breadwinners",
+      "Rise of the Teenage Mutant Ninja Turtles",
+      "Peter Rabbit",
+      "T.U.F.F. Puppy",
+      "Robot and Monster",
+      "Oh Yeah! Cartoons"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "DISNEY XD",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-disney-xd.jpg",
+    "titles": [
+      "Phineas and Ferb",
+      "Gravity Falls",
+      "DuckTales",
+      "Star vs. the Forces of Evil",
+      "Star Wars Rebels",
+      "Marvel's Avengers",
+      "Marvel's Spider-Man",
+      "Wander Over Yonder",
+      "Marvel's Ultimate Spider-Man",
+      "Big Hero 6 The Series",
+      "The Avengers: Earth's Mightiest Heroes",
+      "Marvel's Moon Girl and Devil Dinosaur"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "TV Tokyo",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-tv-tokyo.jpg",
+    "titles": [
+      "Pokémon",
+      "Naruto Shippūden",
+      "Bleach",
+      "Naruto",
+      "Duel Masters",
+      "Re:ZERO -Starting Life in Another World-",
+      "Pokémon Horizons",
+      "Puzzle & Dragons",
+      "Yu-Gi-Oh! Duel Monsters",
+      "Inazuma Eleven",
+      "Nogizaka Under Construction",
+      "SPY x FAMILY"
+    ]
+  },
+  {
+    "collection": "Cartoons",
+    "folder": "Teletoon",
+    "file": "work/nuvio-platform-art/cover-audit/cartoons-teletoon.jpg",
+    "titles": [
+      "Bakugan Battle Brawlers",
+      "Caillou",
+      "Johnny Test",
+      "Transformers: Rescue Bots",
+      "Bakugan",
+      "The Super Hero Squad Show",
+      "Total DramaRama",
+      "Angela Anaconda",
+      "Rocket Monkeys",
+      "Pippi Longstocking",
+      "6teen",
+      "Atomic Betty"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Discover Anime",
+    "file": "work/nuvio-platform-art/cover-audit/anime-discover-anime.jpg",
+    "titles": [
+      "Pokémon",
+      "Doraemon",
+      "Naruto Shippūden",
+      "Chibi Maruko-chan",
+      "One Piece",
+      "Ninja Boy Rantaro",
+      "Bleach",
+      "Detective Conan",
+      "JoJo's Bizarre Adventure",
+      "Dragon Ball Z",
+      "JUJUTSU KAISEN",
+      "Fullmetal Alchemist: Brotherhood"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Shonen & Action Anime",
+    "file": "work/nuvio-platform-art/cover-audit/anime-shonen-action-anime.jpg",
+    "titles": [
+      "Pokémon",
+      "Doraemon",
+      "Naruto Shippūden",
+      "One Piece",
+      "Bleach",
+      "JoJo's Bizarre Adventure",
+      "Dragon Ball Z",
+      "JUJUTSU KAISEN",
+      "Fullmetal Alchemist: Brotherhood",
+      "Naruto",
+      "Hunter x Hunter",
+      "Re:ZERO -Starting Life in Another World-"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Studio Spotlight",
+    "file": "work/nuvio-platform-art/cover-audit/anime-studio-spotlight.jpg",
+    "titles": [
+      "JUJUTSU KAISEN",
+      "Fighting Spirit",
+      "Attack on Titan",
+      "Ranma1/2",
+      "Spirited Away",
+      "Hell's Paradise",
+      "Chainsaw Man",
+      "Sound! Euphonium",
+      "Clannad",
+      "K-ON!",
+      "Howl's Moving Castle",
+      "Miss Kobayashi's Dragon Maid"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Isekai & Fantasy Sagas",
+    "file": "work/nuvio-platform-art/cover-audit/anime-isekai-fantasy-sagas.jpg",
+    "titles": [
+      "Re:ZERO -Starting Life in Another World-",
+      "Mushoku Tensei: Jobless Reincarnation",
+      "That Time I Got Reincarnated as a Slime",
+      "Overlord",
+      "The Rising of the Shield Hero",
+      "No Game No Life",
+      "KONOSUBA - God's blessing on this wonderful world!",
+      "Log Horizon",
+      "Frieren: Beyond Journey's End",
+      "Sword Art Online",
+      "The Ancient Magus' Bride",
+      "The Twelve Kingdoms"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Slice of Life & Romance",
+    "file": "work/nuvio-platform-art/cover-audit/anime-slice-of-life-romance.jpg",
+    "titles": [
+      "Fruits Basket",
+      "Kaguya-sama: Love Is War",
+      "Your Lie in April",
+      "Clannad",
+      "Horimiya",
+      "Toradora!",
+      "Violet Evergarden",
+      "A Silent Voice",
+      "March Comes In Like a Lion",
+      "My Dress-Up Darling",
+      "Chihayafuru",
+      "K-ON!"
+    ]
+  },
+  {
+    "collection": "Anime",
+    "folder": "Sports & Competition Anime",
+    "file": "work/nuvio-platform-art/cover-audit/anime-sports-competition-anime.jpg",
+    "titles": [
+      "Haikyu!!",
+      "BLUE LOCK",
+      "Slam Dunk",
+      "Kuroko's Basketball",
+      "Hajime no ippo manga",
+      "Yuri!!! on Ice",
+      "Inazuma Eleven",
+      "Captain Tsubasa",
+      "Run with the Wind",
+      "Ping Pong the Animation",
+      "Free!",
+      "Ace of the Diamond"
+    ]
+  }
+]

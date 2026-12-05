@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-05",
+  "font": "/System/Library/Fonts/Avenir Next.ttc",
+  "checked": 7,
+  "byte_identical": 7,
+  "results": [
+    {
+      "folder": "Morning cartoons",
+      "label_asset": "assets/labels/cartoons-morning-cartoons.png",
+      "label_asset_sha256": "f91d6224a2b1f779b30ba091a867efdb1a42f47b045f01c2204cc1b163f6c170",
+      "font_render_sha256": "b6dadd6eff1befa069a24bc1b5be2784c8a298aea43a746ad006410e6aec2265",
+      "overlay_render_sha256": "b6dadd6eff1befa069a24bc1b5be2784c8a298aea43a746ad006410e6aec2265",
+      "byte_identical": true
+    },
+    {
+      "folder": "Discover Anime",
+      "label_asset": "assets/labels/anime-discover-anime.png",
+      "label_asset_sha256": "b3a59b31e3c0bf79fb8ed98415dbcc1b17fc9262c161dd250ce572dfe95f1076",
+      "font_render_sha256": "1368fc3e99013cd41b003e7e6028f74a219a8d474d2c5680dd623f605dbd1004",
+      "overlay_render_sha256": "1368fc3e99013cd41b003e7e6028f74a219a8d474d2c5680dd623f605dbd1004",
+      "byte_identical": true
+    },
+    {
+      "folder": "Shonen & Action Anime",
+      "label_asset": "assets/labels/anime-shonen-action-anime.png",
+      "label_asset_sha256": "9425621e9cb45b9c2b0f00b716d4d5b860a49740b33ff360a5dabfab3acb90d7",
+      "font_render_sha256": "4fba358e6d302765ab58eb9e6b655824200ac692b919f085fec744c8be060540",
+      "overlay_render_sha256": "4fba358e6d302765ab58eb9e6b655824200ac692b919f085fec744c8be060540",
+      "byte_identical": true
+    },
+    {
+      "folder": "Studio Spotlight",
+      "label_asset": "assets/labels/anime-studio-spotlight.png",
+      "label_asset_sha256": "9f505d8ba1ac147a99ddba7f2bc869db722a7ea87a58c9759c9d1f32241818f6",
+      "font_render_sha256": "b1aa0c960d7cf9028e44c1943c8e48af1271fb4302ad56fd504e8f476f3326ac",
+      "overlay_render_sha256": "b1aa0c960d7cf9028e44c1943c8e48af1271fb4302ad56fd504e8f476f3326ac",
+      "byte_identical": true
+    },
+    {
+      "folder": "Isekai & Fantasy Sagas",
+      "label_asset": "assets/labels/anime-isekai-fantasy-sagas.png",
+      "label_asset_sha256": "068089b549196cdc192cb65301df9ddd9d8b92fdea817ba388d3956c1ef85f9f",
+      "font_render_sha256": "00261510bd6bf895d3f82d6c89af7f422125089694dd8fd8c3f61a1777cae313",
+      "overlay_render_sha256": "00261510bd6bf895d3f82d6c89af7f422125089694dd8fd8c3f61a1777cae313",
+      "byte_identical": true
+    },
+    {
+      "folder": "Slice of Life & Romance",
+      "label_asset": "assets/labels/anime-slice-of-life-romance.png",
+      "label_asset_sha256": "fa3a6b092f2037052f2329753bac912a708476efca28d0b68463269dff7270da",
+      "font_render_sha256": "a14985acf5d9cc2298dbc20f33a9fb536ab925ff0a4f02d1a42ceb425f82d7f6",
+      "overlay_render_sha256": "a14985acf5d9cc2298dbc20f33a9fb536ab925ff0a4f02d1a42ceb425f82d7f6",
+      "byte_identical": true
+    },
+    {
+      "folder": "Sports & Competition Anime",
+      "label_asset": "assets/labels/anime-sports-competition-anime.png",
+      "label_asset_sha256": "4e8261d6ec233e6be9d86eda47d0a9ff720542117effa8f2328bfe367eb3fd2f",
+      "font_render_sha256": "4b6fca15cdbfe642e020fabdbce1242a7b69131e7d029f109a1b6f35852adbbf",
+      "overlay_render_sha256": "4b6fca15cdbfe642e020fabdbce1242a7b69131e7d029f109a1b6f35852adbbf",
+      "byte_identical": true
+    }
+  ]
+}

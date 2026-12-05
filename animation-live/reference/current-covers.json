@@ -1,0 +1,110 @@
+{
+  "copied_at": "2026-12-05",
+  "files": [
+    {
+      "folder": "Morning cartoons",
+      "file": "cartoons-morning-cartoons.jpg",
+      "sha256": "1c59ea78629618769d80dbf77a042eb79b4aaf8746ddc6dfa95e0093c711d80e",
+      "bytes": 298896,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-morning-cartoons.jpg"
+    },
+    {
+      "folder": "Disney",
+      "file": "cartoons-disney.jpg",
+      "sha256": "5e6820db4354c93a7f44bffb2a32a7f98e54c6ecacccbca7248f33f8dd33ca01",
+      "bytes": 291704,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-disney.jpg"
+    },
+    {
+      "folder": "Nickolodeon",
+      "file": "cartoons-nickolodeon.jpg",
+      "sha256": "117eb34934679a6cd9306f4d64dce8041d15918940c2695fa8409b3ba9dcc5a3",
+      "bytes": 266386,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-nickolodeon.jpg"
+    },
+    {
+      "folder": "Cartoon Network",
+      "file": "cartoons-cartoon-network.jpg",
+      "sha256": "92ab5d0b9e82e9862d1e2bb8f703e3dee9d75ddb04d69cebc35b98022a1364ca",
+      "bytes": 276243,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-cartoon-network.jpg"
+    },
+    {
+      "folder": "Adult Animation",
+      "file": "cartoons-adult-animation.jpg",
+      "sha256": "4b3c10ea0e09a572e6192c4e09578a0495ab2e7486359778234fad7bbf98ffe7",
+      "bytes": 250554,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-adult-animation.jpg"
+    },
+    {
+      "folder": "NICKTOONS",
+      "file": "cartoons-nicktoons.jpg",
+      "sha256": "7fe5703f822250fc90e1faf524921afe9049df8a1b8f676abd6cd9dad67f7b9e",
+      "bytes": 253667,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-nicktoons.jpg"
+    },
+    {
+      "folder": "DISNEY XD",
+      "file": "cartoons-disney-xd.jpg",
+      "sha256": "dbd943b06ee268877a64ac910c744b31012f5920e80a4589e1217057ebe1923a",
+      "bytes": 298381,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-disney-xd.jpg"
+    },
+    {
+      "folder": "TV Tokyo",
+      "file": "cartoons-tv-tokyo.jpg",
+      "sha256": "a9caef757c4b3a576b84015fb438ec63c7be298fc7bf2446a6a3c6c03d8eff9c",
+      "bytes": 320865,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-tv-tokyo.jpg"
+    },
+    {
+      "folder": "Teletoon",
+      "file": "cartoons-teletoon.jpg",
+      "sha256": "5c1bf0098a58bc2020e7c00f8dd54ca12e174817338b5a8661b24b902c5ef7e7",
+      "bytes": 312405,
+      "source": "work/nuvio-platform-art/cover-audit/cartoons-teletoon.jpg"
+    },
+    {
+      "folder": "Discover Anime",
+      "file": "anime-discover-anime.jpg",
+      "sha256": "34f2ed8ee127f2cb7c1d6e327da333b226cb978e46446dbe1796b6436912b4cb",
+      "bytes": 332446,
+      "source": "work/nuvio-platform-art/cover-audit/anime-discover-anime.jpg"
+    },
+    {
+      "folder": "Shonen & Action Anime",
+      "file": "anime-shonen-action-anime.jpg",
+      "sha256": "66bd841f60e1b345c00d17cf7037322372632c10d256ed0182bc1c9ed721ea25",
+      "bytes": 350518,
+      "source": "work/nuvio-platform-art/cover-audit/anime-shonen-action-anime.jpg"
+    },
+    {
+      "folder": "Studio Spotlight",
+      "file": "anime-studio-spotlight.jpg",
+      "sha256": "139228b1413ea3772635a527301331c7460cc02a5cb0c402b8d7c5720f4e7aa9",
+      "bytes": 297786,
+      "source": "work/nuvio-platform-art/cover-audit/anime-studio-spotlight.jpg"
+    },
+    {
+      "folder": "Isekai & Fantasy Sagas",
+      "file": "anime-isekai-fantasy-sagas.jpg",
+      "sha256": "317c551cb4cbca04cac6e1573a324c15eb7a69e9369199cb7b8a5466fc4ccded",
+      "bytes": 362303,
+      "source": "work/nuvio-platform-art/cover-audit/anime-isekai-fantasy-sagas.jpg"
+    },
+    {
+      "folder": "Slice of Life & Romance",
+      "file": "anime-slice-of-life-romance.jpg",
+      "sha256": "85006cbe28bf4fd6695a4d096153a4f5bcbb934340d10536d097cb4d564c095b",
+      "bytes": 306721,
+      "source": "work/nuvio-platform-art/cover-audit/anime-slice-of-life-romance.jpg"
+    },
+    {
+      "folder": "Sports & Competition Anime",
+      "file": "anime-sports-competition-anime.jpg",
+      "sha256": "3876c9954bb654bed0ba54c9d4588e3c8dcc62d60ec947de12d540be2a71c94d",
+      "bytes": 320220,
+      "source": "work/nuvio-platform-art/cover-audit/anime-sports-competition-anime.jpg"
+    }
+  ]
+}

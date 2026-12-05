@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-05",
+  "font": "/System/Library/Fonts/Avenir Next.ttc",
+  "font_index": 8,
+  "outputs": [
+    {
+      "folder": "Morning cartoons",
+      "file": "assets/labels/cartoons-morning-cartoons.png",
+      "written": false
+    },
+    {
+      "folder": "Discover Anime",
+      "file": "assets/labels/anime-discover-anime.png",
+      "written": false
+    },
+    {
+      "folder": "Shonen & Action Anime",
+      "file": "assets/labels/anime-shonen-action-anime.png",
+      "written": false
+    },
+    {
+      "folder": "Studio Spotlight",
+      "file": "assets/labels/anime-studio-spotlight.png",
+      "written": false
+    },
+    {
+      "folder": "Isekai & Fantasy Sagas",
+      "file": "assets/labels/anime-isekai-fantasy-sagas.png",
+      "written": false
+    },
+    {
+      "folder": "Slice of Life & Romance",
+      "file": "assets/labels/anime-slice-of-life-romance.png",
+      "written": false
+    },
+    {
+      "folder": "Sports & Competition Anime",
+      "file": "assets/labels/anime-sports-competition-anime.png",
+      "written": false
+    }
+  ]
+}

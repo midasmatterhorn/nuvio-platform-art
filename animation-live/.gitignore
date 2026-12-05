@@ -1,0 +1,22 @@
+# Runtime-only data that must never be committed.
+__pycache__/
+*.py[cod]
+.cache/
+.animation-stage-*/
+.animation-publish-*/
+reports/
+*.tmp
+
+# Credentials and private machine files (the workflow uses a repository secret).
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+known_hosts
+netrc
+.netrc
+config.json
+*.log

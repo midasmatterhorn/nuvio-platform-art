@@ -1,0 +1,167 @@
+name: Refresh animation collection covers
+
+# Refreshes the shared English artwork set for the 15 live Cartoons and Anime
+# folders. Only the twelve poster tiles change; the layout, palette, scrim,
+# labels/logos and JPEG settings are the original design.
+#
+# Install this file at .github/workflows/animation-live.yml in
+# midasmatterhorn/nuvio-platform-art and copy animation-live/ beside it.
+#
+# Required repository secret: NUVIO_TMDB_API_KEY (already used by the other
+# published-art workflows). It is exposed as TMDB_API_KEY only to the render
+# step and is never echoed or written to a report.
+
+on:
+  schedule:
+    # Every 12 hours, staggered from live-platforms.yml (00:37/12:37 UTC).
+    # GitHub may delay scheduled runs; every step is idempotent.
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and validate, but do not commit or push
+        type: boolean
+        default: false
+      require_all:
+        description: Abort instead of keeping old files if any folder fails
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with live-platforms.yml and refresh-catalogs.yml. Their publishing
+  # jobs therefore cannot overlap with this one. kitchen-covers.yml uses its
+  # own group; see the package README for that known limitation.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: animation-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement animation-live/requirements.txt
+
+      - name: Test renderer and publisher
+        run: python -m unittest discover -s animation-live/tests -v
+
+      - name: Prove the current 15 covers reproduce byte-for-byte
+        run: |
+          python animation-live/animation_covers.py \
+            verify-reproduction \
+            --report "$RUNNER_TEMP/reproduction-report.json"
+
+      - name: Require the TMDB secret
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to refresh."
+            exit 1
+          fi
+
+      - name: Render, validate and install covers
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          ANIMATION_LIVE_CACHE_DIR: ${{ runner.temp }}/animation-live-cache
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          REQUIRE_ALL: ${{ github.event.inputs.require_all || 'false' }}
+        run: |
+          args=(
+            --output-dir animation-live/covers
+            --report "$RUNNER_TEMP/animation-refresh-report.json"
+            --status "$RUNNER_TEMP/animation-publish-status.json"
+            --save-rendered "$RUNNER_TEMP/animation-rendered"
+          )
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--check)
+          fi
+          if [ "$REQUIRE_ALL" = "true" ]; then
+            args+=(--require-all)
+          fi
+          python animation-live/publish_covers.py "${args[@]}"
+
+      - name: Validate the on-disk shared English set
+        run: python animation-live/validate_covers.py animation-live/covers
+
+      - name: Show cover changes
+        run: git status --short -- animation-live/covers
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          status_path = Path(os.environ["RUNNER_TEMP"]) / "animation-publish-status.json"
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "animation-refresh-report.json"
+          lines = ["### Animation collection covers", ""]
+          if status_path.is_file():
+              data = json.loads(status_path.read_text(encoding="utf-8"))
+              lines.append(
+                  f"Rendered **{data['rendered']}/{data['requested']}**; "
+                  f"installed **{len(data['installed'])}**; "
+                  f"kept previous **{len(data['missing'])}**; "
+                  f"failed **{data['failure_count']}**."
+              )
+              if data.get("dry_run"):
+                  lines.append("")
+                  lines.append(f"Dry run: would install **{len(data.get('would_install', []))}**.")
+              if data["missing"]:
+                  lines.append("")
+                  lines.append("Kept previous (source/render failure): " + ", ".join(data["missing"]))
+          else:
+              lines.append("No publish status was written.")
+          if report_path.is_file():
+              report = json.loads(report_path.read_text(encoding="utf-8"))
+              failures = [row for row in report.get("results", []) if "error" in row]
+              if failures:
+                  lines.append("")
+                  lines.append("| Folder | Error |")
+                  lines.append("| --- | --- |")
+                  for row in failures:
+                      lines.append(f"| {row.get('folder', 'unknown')} | {row.get('error', '')} |")
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Upload validated artwork and reports
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animation-live-covers-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/animation-rendered/*.jpg
+            ${{ runner.temp }}/animation-refresh-report.json
+            ${{ runner.temp }}/animation-publish-status.json
+            ${{ runner.temp }}/reproduction-report.json
+
+      - name: Publish changed covers
+        if: >-
+          success() &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        run: bash animation-live/publish_covers.sh

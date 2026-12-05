@@ -1,0 +1,1104 @@
+{
+  "generated_at": "2026-12-05",
+  "source": "Exact poster bytes that reproduce the vendored current covers byte-for-byte.",
+  "folders": {
+    "Morning cartoons": [
+      {
+        "title": "Batman: The Animated Series",
+        "poster_path": "/lBomQFW1vlm1yUYMNSbFZ45R4Ox.jpg",
+        "sha256": "8edf9d31615c9f698b1e4f4ec08569013100aa04797a10cf19c8a4096017a00c",
+        "file": "reference/original-posters/8edf9d31615c9f698b1e4f4ec08569013100aa04797a10cf19c8a4096017a00c.jpg"
+      },
+      {
+        "title": "Animaniacs",
+        "poster_path": "/wmPZzLov9OhiknK4jW4qE6mgvHf.jpg",
+        "sha256": "f373040c6ff716c259ff591ec2da7234b8e3d10a689ddc9534f633d2bbef35d9",
+        "file": "reference/original-posters/f373040c6ff716c259ff591ec2da7234b8e3d10a689ddc9534f633d2bbef35d9.jpg"
+      },
+      {
+        "title": "Arthur",
+        "poster_path": "/nYN8okmcsmhd4bGVcqifZ5OCumB.jpg",
+        "sha256": "7356712fd3e635f77bd5f36678cae10301db6d44bf0d342a3355e1f095450608",
+        "file": "reference/original-posters/7356712fd3e635f77bd5f36678cae10301db6d44bf0d342a3355e1f095450608.jpg"
+      },
+      {
+        "title": "Alvin and the Chipmunks",
+        "poster_path": "/rmx8Khnutah9dnbpkYjJZSMzSID.jpg",
+        "sha256": "030bed9dd003c7b882c6d1dde2709fd2e8e1f6a049ddcf0fde3eca184afbecc0",
+        "file": "reference/original-posters/030bed9dd003c7b882c6d1dde2709fd2e8e1f6a049ddcf0fde3eca184afbecc0.jpg"
+      },
+      {
+        "title": "Baby Looney Tunes",
+        "poster_path": "/l7SLxIuRdyrpIVWSEDBdtxCOSCI.jpg",
+        "sha256": "8e1e6d0985c81bec35a719944f61d6e276d057c2dc465cf0154a3d363ad67dde",
+        "file": "reference/original-posters/8e1e6d0985c81bec35a719944f61d6e276d057c2dc465cf0154a3d363ad67dde.jpg"
+      },
+      {
+        "title": "2 Stupid Dogs",
+        "poster_path": "/3Lyc5VqhTqq76vmKUn1an8rlnP7.jpg",
+        "sha256": "33dc783a115c2f6e475cda24f25e36f6645a61fdb9602e00cf1b5e0dbab6fc69",
+        "file": "reference/original-posters/33dc783a115c2f6e475cda24f25e36f6645a61fdb9602e00cf1b5e0dbab6fc69.jpg"
+      },
+      {
+        "title": "A Pup Named Scooby-Doo",
+        "poster_path": "/1KLZCKbql421IIORH1GGQn1R5Qh.jpg",
+        "sha256": "2314f03b4c900c1b733edcf59ddf02c60b836a4e447c8d12b72a34d595649d13",
+        "file": "reference/original-posters/2314f03b4c900c1b733edcf59ddf02c60b836a4e447c8d12b72a34d595649d13.jpg"
+      },
+      {
+        "title": "Attack of the Killer Tomatoes",
+        "poster_path": "/AuP1wqOy2yLfqHmLUHPhDveHiCx.jpg",
+        "sha256": "4235109fa8e7e7eca280e8223fc679b898cb4f2c72226a20f3c6470731aabefc",
+        "file": "reference/original-posters/4235109fa8e7e7eca280e8223fc679b898cb4f2c72226a20f3c6470731aabefc.jpg"
+      },
+      {
+        "title": "Ace Ventura: Pet Detective",
+        "poster_path": "/b8JcKGLEqlMTYSbN2GCIy2pkbZI.jpg",
+        "sha256": "b9b04f85095ab3869f4aa6cd5b820eeb17cdc92508ef60eb38a84433e8817f41",
+        "file": "reference/original-posters/b9b04f85095ab3869f4aa6cd5b820eeb17cdc92508ef60eb38a84433e8817f41.jpg"
+      },
+      {
+        "title": "Aquaman",
+        "poster_path": "/346THllqSorcNec6HvIMy0NmqFi.jpg",
+        "sha256": "4642018a257fadb3b50ae0681cedff6b18fb35330b292dfd9bad6fd53ca0e0c1",
+        "file": "reference/original-posters/4642018a257fadb3b50ae0681cedff6b18fb35330b292dfd9bad6fd53ca0e0c1.jpg"
+      },
+      {
+        "title": "All-New Dennis the Menace",
+        "poster_path": "/sMfTI4HUsGk4YjCZ2e0Fej8BuSv.jpg",
+        "sha256": "4378349729664ca65b4b5808d4b46c53b1f6551a734311a1227940d471e7c48d",
+        "file": "reference/original-posters/4378349729664ca65b4b5808d4b46c53b1f6551a734311a1227940d471e7c48d.jpg"
+      }
+    ],
+    "Disney": [
+      {
+        "title": "Darkwing Duck",
+        "poster_path": "/1gJMSXS0gwM8gDJnzVSITcxbQc.jpg",
+        "sha256": "964f2c63a4945da9d7548aead7268db21f492ad5a3be8766a18e27cf4a9dc89a",
+        "file": "reference/original-posters/964f2c63a4945da9d7548aead7268db21f492ad5a3be8766a18e27cf4a9dc89a.jpg"
+      },
+      {
+        "title": "Big Hero 6 The Series",
+        "poster_path": "/ldG4xXImCPyv5U5gbRmlB8On842.jpg",
+        "sha256": "f26ed47f8ddb9c107d5eac4a222db1862af20978c5b870f7024cf27f72986522",
+        "file": "reference/original-posters/f26ed47f8ddb9c107d5eac4a222db1862af20978c5b870f7024cf27f72986522.jpg"
+      },
+      {
+        "title": "Buzz Lightyear of Star Command",
+        "poster_path": "/1RYFmB5LkdTGdEAK5YMIoRbXGQ2.jpg",
+        "sha256": "d94ab61582e51156fd09cf59cae6d414da65dde86d62c0fde6470494e3c4aa18",
+        "file": "reference/original-posters/d94ab61582e51156fd09cf59cae6d414da65dde86d62c0fde6470494e3c4aa18.jpg"
+      },
+      {
+        "title": "Aladdin",
+        "poster_path": "/nlaiczW81kY46GBdfIcTrBIqr8I.jpg",
+        "sha256": "4ec6d4fbad8547f6947a2b61e650bb8c19f114c966deec8d4a949cc3676052bc",
+        "file": "reference/original-posters/4ec6d4fbad8547f6947a2b61e650bb8c19f114c966deec8d4a949cc3676052bc.jpg"
+      },
+      {
+        "title": "101 Dalmatians: The Series",
+        "poster_path": "/3XnznfCQvfAKDUnuQLaXtkb36hL.jpg",
+        "sha256": "dae62c8b230d68d6f68f50eb9c60ff66a92c74a82a24e6190c4a27ff6d403172",
+        "file": "reference/original-posters/dae62c8b230d68d6f68f50eb9c60ff66a92c74a82a24e6190c4a27ff6d403172.jpg"
+      },
+      {
+        "title": "Chip 'n' Dale Rescue Rangers",
+        "poster_path": "/44VE1LaaZq4bZhMDo6Yi29NO4H.jpg",
+        "sha256": "3084f497dcab55d843f2ac3177743acf7c114e99b6a67ecd755d4d5f9d3fc3a3",
+        "file": "reference/original-posters/3084f497dcab55d843f2ac3177743acf7c114e99b6a67ecd755d4d5f9d3fc3a3.jpg"
+      },
+      {
+        "title": "American Dragon: Jake Long",
+        "poster_path": "/sAgoJOdvuMa3DD0JDpos9bdaF9S.jpg",
+        "sha256": "9a286741733717f99eea4fd59f42b0678e817974197ad2c08943165d0c4fd397",
+        "file": "reference/original-posters/9a286741733717f99eea4fd59f42b0678e817974197ad2c08943165d0c4fd397.jpg"
+      },
+      {
+        "title": "Brandy & Mr. Whiskers",
+        "poster_path": "/58Ao40FU4uA35WUTyMcd6XdN1ns.jpg",
+        "sha256": "5e4b3004c7fac74022706a58960514e48de3bb76b4b29f7d091f4d600489d753",
+        "file": "reference/original-posters/5e4b3004c7fac74022706a58960514e48de3bb76b4b29f7d091f4d600489d753.jpg"
+      },
+      {
+        "title": "Bonkers",
+        "poster_path": "/eZW4rWFY356fBAGNG9SrsyU6WMH.jpg",
+        "sha256": "c807e855dedf9b08e315209b3578e18d2c063670a973dff4526de7652f7dd95a",
+        "file": "reference/original-posters/c807e855dedf9b08e315209b3578e18d2c063670a973dff4526de7652f7dd95a.jpg"
+      },
+      {
+        "title": "Dave the Barbarian",
+        "poster_path": "/ipzGJybXsUyqP78Wn6zC1XXbyRy.jpg",
+        "sha256": "adbee9ec801fb254625330ab253687aa1118fb688a9e82b355f035059456231a",
+        "file": "reference/original-posters/adbee9ec801fb254625330ab253687aa1118fb688a9e82b355f035059456231a.jpg"
+      },
+      {
+        "title": "101 Dalmatian Street",
+        "poster_path": "/5meA7Ik8h9t2Bd3VR7Pw85pXECV.jpg",
+        "sha256": "9ea118c78aef5ac2eeebc8f292c5a4923a7e1b12d681f56517b0e9a01b200d83",
+        "file": "reference/original-posters/9ea118c78aef5ac2eeebc8f292c5a4923a7e1b12d681f56517b0e9a01b200d83.jpg"
+      },
+      {
+        "title": "Descendants: Wicked World",
+        "poster_path": "/vml7aVIX68nfK4PIn2BlUqNqgJ9.jpg",
+        "sha256": "8d7c2554b1050d62385ff07b1053b5d361ca0b02006d1e2b96bdfd934a1c4953",
+        "file": "reference/original-posters/8d7c2554b1050d62385ff07b1053b5d361ca0b02006d1e2b96bdfd934a1c4953.jpg"
+      }
+    ],
+    "Nickolodeon": [
+      {
+        "title": "Aaahh!!! Real Monsters",
+        "poster_path": "/fnh1Mi108eNKayutKLSqesFgaRv.jpg",
+        "sha256": "b7d7c3ec5ec5d3686da32621eee1df0492d6a5fca6dccf3ada3381e17ea15ba2",
+        "file": "reference/original-posters/b7d7c3ec5ec5d3686da32621eee1df0492d6a5fca6dccf3ada3381e17ea15ba2.jpg"
+      },
+      {
+        "title": "Avatar: The Last Airbender",
+        "poster_path": "/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+        "sha256": "18987756eb447537c29bc18ec6cd20a459186d14c556330b6367787fc86a8020",
+        "file": "reference/original-posters/18987756eb447537c29bc18ec6cd20a459186d14c556330b6367787fc86a8020.jpg"
+      },
+      {
+        "title": "Are You Afraid of the Dark?",
+        "poster_path": "/hcVvglRh3l38IRhhtawlT2nUDY8.jpg",
+        "sha256": "79e01bfe8356b6e8b5440ee3ece78bb093b3059a9c89d966acff6b89ec71b622",
+        "file": "reference/original-posters/79e01bfe8356b6e8b5440ee3ece78bb093b3059a9c89d966acff6b89ec71b622.jpg"
+      },
+      {
+        "title": "All That",
+        "poster_path": "/x0yb77hjP0W5bRPJFL0FNMsd5uK.jpg",
+        "sha256": "93ba4fd87efd3f92133141f773e7372184345d0df1194efc282f12a5503e89af",
+        "file": "reference/original-posters/93ba4fd87efd3f92133141f773e7372184345d0df1194efc282f12a5503e89af.jpg"
+      },
+      {
+        "title": "Back at the Barnyard",
+        "poster_path": "/9O988PZT6hOyA9Pqb14YAEA1r6C.jpg",
+        "sha256": "848074d64be588d7131a7ce14e9315ed98f6b7151ed7fa63e5cca7337b6de436",
+        "file": "reference/original-posters/848074d64be588d7131a7ce14e9315ed98f6b7151ed7fa63e5cca7337b6de436.jpg"
+      },
+      {
+        "title": "Blue's Clues",
+        "poster_path": "/dSCi1cLsKiQ7713m8Lf9J8iHbRH.jpg",
+        "sha256": "368f3e80c13ed02b9239779578a975dc7a4f4591101052205d659c0e8a6d82c9",
+        "file": "reference/original-posters/368f3e80c13ed02b9239779578a975dc7a4f4591101052205d659c0e8a6d82c9.jpg"
+      },
+      {
+        "title": "As Told by Ginger",
+        "poster_path": "/l8BkBllw4hKOpbHxWRQSOC0lF4o.jpg",
+        "sha256": "81abd7f3fb0b1a1594a1f5baede585cc7dcd4ca8dd43e8023692ffc207f89b3b",
+        "file": "reference/original-posters/81abd7f3fb0b1a1594a1f5baede585cc7dcd4ca8dd43e8023692ffc207f89b3b.jpg"
+      },
+      {
+        "title": "Breadwinners",
+        "poster_path": "/eOWAf4jeNPQX2JLMdJ3T1ad1kqR.jpg",
+        "sha256": "91340ae69a44363b1e8711961a5096c11a8310dff4d606f0117b71386d937bcd",
+        "file": "reference/original-posters/91340ae69a44363b1e8711961a5096c11a8310dff4d606f0117b71386d937bcd.jpg"
+      },
+      {
+        "title": "All Grown Up!",
+        "poster_path": "/e950CuuRk3MdRytXJ9cE905QrLS.jpg",
+        "sha256": "c2ed9ae8ce576259f5f534d03aef52ac5a36e95e2194145de1e323be97664969",
+        "file": "reference/original-posters/c2ed9ae8ce576259f5f534d03aef52ac5a36e95e2194145de1e323be97664969.jpg"
+      },
+      {
+        "title": "Bravest Warriors",
+        "poster_path": "/2Fjkjr3m6cLB8PKtZOooE3D9Dg8.jpg",
+        "sha256": "bca628a32301ccde2361099e516fa76060e53ea509fe3b727b2260831250a28f",
+        "file": "reference/original-posters/bca628a32301ccde2361099e516fa76060e53ea509fe3b727b2260831250a28f.jpg"
+      },
+      {
+        "title": "Animorphs",
+        "poster_path": "/iRySFvDrJOTW1f1WuE5BlVFXEt7.jpg",
+        "sha256": "8d9181e0e855b931f237dd47536fc6f1a97c0ec65b60fa36ffa17029de1e422a",
+        "file": "reference/original-posters/8d9181e0e855b931f237dd47536fc6f1a97c0ec65b60fa36ffa17029de1e422a.jpg"
+      },
+      {
+        "title": "Action League Now!",
+        "poster_path": "/mkWFsBsILimJvwNicp42ts2ljlL.jpg",
+        "sha256": "c69bc22a6885e940c0b380d4528f9c95ca99ce5a9fbf3ce175b6e1a75eb8b3c9",
+        "file": "reference/original-posters/c69bc22a6885e940c0b380d4528f9c95ca99ce5a9fbf3ce175b6e1a75eb8b3c9.jpg"
+      }
+    ],
+    "Cartoon Network": [
+      {
+        "title": "Adventure Time",
+        "poster_path": "/qk3eQ8jW4opJ48gFWYUXWaMT4l.jpg",
+        "sha256": "cffeccf96f518eae023f6f28b2db1c63cb9c26daebc7405ae9c588239c74a786",
+        "file": "reference/original-posters/cffeccf96f518eae023f6f28b2db1c63cb9c26daebc7405ae9c588239c74a786.jpg"
+      },
+      {
+        "title": "Batman: The Brave and the Bold",
+        "poster_path": "/tv2mOIRcPP4H0DhOH84xPgqui7d.jpg",
+        "sha256": "d5f106a9f9566a6c1ebace6c5a498e99fd2e6089d727a91a6146ba719057a96c",
+        "file": "reference/original-posters/d5f106a9f9566a6c1ebace6c5a498e99fd2e6089d727a91a6146ba719057a96c.jpg"
+      },
+      {
+        "title": "Ben 10",
+        "poster_path": "/a4H0UR7aUkGZlT6Q9r9grBrjJWR.jpg",
+        "sha256": "0385fc87ba05a5cd0f6a9e104602e8a3f22aa7b06c7b5e2db4ec965fb276651c",
+        "file": "reference/original-posters/0385fc87ba05a5cd0f6a9e104602e8a3f22aa7b06c7b5e2db4ec965fb276651c.jpg"
+      },
+      {
+        "title": "Aqua Teen Hunger Force",
+        "poster_path": "/jCWOkfMLsT2sGHadCkmR65MWtJu.jpg",
+        "sha256": "d276f78e9d439122dba8748bcd81bdd720f521247eecc01ac0093f33b4014eda",
+        "file": "reference/original-posters/d276f78e9d439122dba8748bcd81bdd720f521247eecc01ac0093f33b4014eda.jpg"
+      },
+      {
+        "title": "Batman Beyond",
+        "poster_path": "/qAcF9tpWip7BGNad0NtUdt2ZWAz.jpg",
+        "sha256": "257169e7d99990bfe261594c8719f286d00bb369df8c8ff7e6acb90769ee01f5",
+        "file": "reference/original-posters/257169e7d99990bfe261594c8719f286d00bb369df8c8ff7e6acb90769ee01f5.jpg"
+      },
+      {
+        "title": "Apple & Onion",
+        "poster_path": "/dtCfVYJUJrHnQzrO426hZbYHhXK.jpg",
+        "sha256": "604914b6124995f1470c3093e9b3d724ba8d19fd015a34368dfcf02b965a6ddf",
+        "file": "reference/original-posters/604914b6124995f1470c3093e9b3d724ba8d19fd015a34368dfcf02b965a6ddf.jpg"
+      },
+      {
+        "title": "Ben 10: Omniverse",
+        "poster_path": "/Re9I5tauOspaJxYCIqRqavKT4F.jpg",
+        "sha256": "083bd06da1231adb58417a8d5b06a05a2d7bc11cf656cf869fcbc9f729777cec",
+        "file": "reference/original-posters/083bd06da1231adb58417a8d5b06a05a2d7bc11cf656cf869fcbc9f729777cec.jpg"
+      },
+      {
+        "title": "Ben 10: Ultimate Alien",
+        "poster_path": "/n4KwrlUKO9S4GvOdZzmnz4zOxx7.jpg",
+        "sha256": "0c9aaca28952236f3aee4685d887016c00e68d01faad63093014e44c110f748a",
+        "file": "reference/original-posters/0c9aaca28952236f3aee4685d887016c00e68d01faad63093014e44c110f748a.jpg"
+      },
+      {
+        "title": "Be Cool, Scooby-Doo!",
+        "poster_path": "/rJksJvJnvrVQL9dMdqy1XwjD5KQ.jpg",
+        "sha256": "b2622352480a2b644a633fcdb0b0d13c24c2df51935a46ab5aeab378ac080878",
+        "file": "reference/original-posters/b2622352480a2b644a633fcdb0b0d13c24c2df51935a46ab5aeab378ac080878.jpg"
+      },
+      {
+        "title": "Ben 10: Alien Force",
+        "poster_path": "/sEocAE3h5iu8CUNhdx1gHan7QJf.jpg",
+        "sha256": "a5c5d90322ddd4df08a76925d9f3d1a1e21d6333478724e6c78a878a60db6cfc",
+        "file": "reference/original-posters/a5c5d90322ddd4df08a76925d9f3d1a1e21d6333478724e6c78a878a60db6cfc.jpg"
+      },
+      {
+        "title": "Bakugan",
+        "poster_path": "/lg6QqCdvZOZM7EWf9zFJL12EsKv.jpg",
+        "sha256": "8da2262423779ad9bc2f5014c3bcfb3c22b48861ae4d9a106ac6da653844bc2c",
+        "file": "reference/original-posters/8da2262423779ad9bc2f5014c3bcfb3c22b48861ae4d9a106ac6da653844bc2c.jpg"
+      }
+    ],
+    "Adult Animation": [
+      {
+        "title": "American Dad!",
+        "poster_path": "/eb9sH2am9IUSQ8GhXTNAVoujk8W.jpg",
+        "sha256": "2848fb1f196a3e27f71679b1c6969f91ca347e5ad621020134a36c8ef910c06d",
+        "file": "reference/original-posters/2848fb1f196a3e27f71679b1c6969f91ca347e5ad621020134a36c8ef910c06d.jpg"
+      },
+      {
+        "title": "Bob's Burgers",
+        "poster_path": "/iIHsQe3Qjs3NH62HdamyQEPeqTR.jpg",
+        "sha256": "e081d8875f40b9a052115c2857767e98ab0322629512fd02b03e3a72e10a7625",
+        "file": "reference/original-posters/e081d8875f40b9a052115c2857767e98ab0322629512fd02b03e3a72e10a7625.jpg"
+      },
+      {
+        "title": "Archer",
+        "poster_path": "/vhnrkTGYPqcB63ALcSJm0WoaKHT.jpg",
+        "sha256": "0ab68a5ca38555fb3aeea60fe593e8cda90e2dc651194d65eb9c496d9ffe050d",
+        "file": "reference/original-posters/0ab68a5ca38555fb3aeea60fe593e8cda90e2dc651194d65eb9c496d9ffe050d.jpg"
+      },
+      {
+        "title": "BoJack Horseman",
+        "poster_path": "/6JFWzlChcGgLiIUo2COgNlWGFKy.jpg",
+        "sha256": "8933352c149e03b1a05437929952724919a5eda68c72c0f94c529913dbd76a2c",
+        "file": "reference/original-posters/8933352c149e03b1a05437929952724919a5eda68c72c0f94c529913dbd76a2c.jpg"
+      },
+      {
+        "title": "Beavis and Butt-Head",
+        "poster_path": "/8BwmD9hMsfUHTAAsVephjJS8pIF.jpg",
+        "sha256": "7c35ad5f66bdc3a8356d536c5de08cf56a6862b3cd4c79179126744042ff9e8f",
+        "file": "reference/original-posters/7c35ad5f66bdc3a8356d536c5de08cf56a6862b3cd4c79179126744042ff9e8f.jpg"
+      },
+      {
+        "title": "Big Mouth",
+        "poster_path": "/1Zio9w1tAd3r5Gu4d9AzTSx2hnT.jpg",
+        "sha256": "cec5b4b807c6f828b1bb66e10593ec8c54492a99963ffc55bbb2798dee793c01",
+        "file": "reference/original-posters/cec5b4b807c6f828b1bb66e10593ec8c54492a99963ffc55bbb2798dee793c01.jpg"
+      },
+      {
+        "title": "Castlevania",
+        "poster_path": "/WzFHnJY44uDERER0xi1jOdoafT.jpg",
+        "sha256": "4d618f19cba290359fac25c12a0e058a2be76f412f73b5adace13f60eedf8582",
+        "file": "reference/original-posters/4d618f19cba290359fac25c12a0e058a2be76f412f73b5adace13f60eedf8582.jpg"
+      },
+      {
+        "title": "Blood of Zeus",
+        "poster_path": "/zXRR5tgGLtKrRmuN4ko9SLAdCiZ.jpg",
+        "sha256": "5f18ae18b44b717be4477b842cecd3066469733afa14013f7b8a7134bd928979",
+        "file": "reference/original-posters/5f18ae18b44b717be4477b842cecd3066469733afa14013f7b8a7134bd928979.jpg"
+      },
+      {
+        "title": "Brickleberry",
+        "poster_path": "/nLeOBqvDWuZfyMq7DGRT13YDRNK.jpg",
+        "sha256": "ecbd380095994bba77038d910bd065a955c4609be6d7cb87ffdcc3c28dcbf2e7",
+        "file": "reference/original-posters/ecbd380095994bba77038d910bd065a955c4609be6d7cb87ffdcc3c28dcbf2e7.jpg"
+      },
+      {
+        "title": "Celebrity Deathmatch",
+        "poster_path": "/A0wvMbMDhIOzpcPVmQPiGBNmTE.jpg",
+        "sha256": "a768774848cb663022838d671aa054c10b43a7712d9bf878deb105474f0b59a7",
+        "file": "reference/original-posters/a768774848cb663022838d671aa054c10b43a7712d9bf878deb105474f0b59a7.jpg"
+      },
+      {
+        "title": "Bless the Harts",
+        "poster_path": "/havvMQWenLDVRMF46ncF1vVoLLU.jpg",
+        "sha256": "9bc82b1f81c9b42065d85346f246c434f78963f1d8c60f49abd730871c8ab833",
+        "file": "reference/original-posters/9bc82b1f81c9b42065d85346f246c434f78963f1d8c60f49abd730871c8ab833.jpg"
+      },
+      {
+        "title": "Castlevania: Nocturne",
+        "poster_path": "/4XJwo95ktJ7xupw1bCMuP91kyYr.jpg",
+        "sha256": "0ecdb597793ba4460921037c8ce3dfab6958aebd7f947c87545906578687a90e",
+        "file": "reference/original-posters/0ecdb597793ba4460921037c8ce3dfab6958aebd7f947c87545906578687a90e.jpg"
+      }
+    ],
+    "NICKTOONS": [
+      {
+        "title": "Teenage Mutant Ninja Turtles",
+        "poster_path": "/n0DN6kJf0kGeuNFUYLT6eZe5ERR.jpg",
+        "sha256": "e78d652db632e930618f9815cb1f73148941a640cba2b95f9d8b9cd0fff39292",
+        "file": "reference/original-posters/e78d652db632e930618f9815cb1f73148941a640cba2b95f9d8b9cd0fff39292.jpg"
+      },
+      {
+        "title": "The Fairly OddParents",
+        "poster_path": "/3ryMj7tIvVtiXyI2tLvHYTjOjq4.jpg",
+        "sha256": "fbc87838a454d81d7e2f7c97c5b3df9fe68e5a23748c381cfd2885a73dd321db",
+        "file": "reference/original-posters/fbc87838a454d81d7e2f7c97c5b3df9fe68e5a23748c381cfd2885a73dd321db.jpg"
+      },
+      {
+        "title": "Rugrats",
+        "poster_path": "/bk5bqkQVYC32lozZO6Z0ZLw32jv.jpg",
+        "sha256": "950166c2e7f088a276e40acb1e2265ac30b4838a730a2267d513a4f72490ccbd",
+        "file": "reference/original-posters/950166c2e7f088a276e40acb1e2265ac30b4838a730a2267d513a4f72490ccbd.jpg"
+      },
+      {
+        "title": "As Told by Ginger",
+        "poster_path": "/l8BkBllw4hKOpbHxWRQSOC0lF4o.jpg",
+        "sha256": "81abd7f3fb0b1a1594a1f5baede585cc7dcd4ca8dd43e8023692ffc207f89b3b",
+        "file": "reference/original-posters/81abd7f3fb0b1a1594a1f5baede585cc7dcd4ca8dd43e8023692ffc207f89b3b.jpg"
+      },
+      {
+        "title": "Rabbids Invasion",
+        "poster_path": "/hOjv6MN6FzG4JMcD0NvEylIoLYq.jpg",
+        "sha256": "7b64c77ab3d2c87cc5056477ea0bd1c01e4a08a1b4bd17e7eaf2572bc67a49c2",
+        "file": "reference/original-posters/7b64c77ab3d2c87cc5056477ea0bd1c01e4a08a1b4bd17e7eaf2572bc67a49c2.jpg"
+      },
+      {
+        "title": "My Life as a Teenage Robot",
+        "poster_path": "/fH1eFx0FgQ6EoGhitzvfvT1hgGV.jpg",
+        "sha256": "db86b923e13ade5a61cd8c79479ae838ae8e3ff7fdacbe8f34933f15b4f10099",
+        "file": "reference/original-posters/db86b923e13ade5a61cd8c79479ae838ae8e3ff7fdacbe8f34933f15b4f10099.jpg"
+      },
+      {
+        "title": "Breadwinners",
+        "poster_path": "/eOWAf4jeNPQX2JLMdJ3T1ad1kqR.jpg",
+        "sha256": "91340ae69a44363b1e8711961a5096c11a8310dff4d606f0117b71386d937bcd",
+        "file": "reference/original-posters/91340ae69a44363b1e8711961a5096c11a8310dff4d606f0117b71386d937bcd.jpg"
+      },
+      {
+        "title": "Rise of the Teenage Mutant Ninja Turtles",
+        "poster_path": "/4LZxcn6nWG1yWBKG0RD98HY13b4.jpg",
+        "sha256": "dd968925f6d114285201e0f7afa19823cdbf5cb9a9b5d4e5e5227620e3b1bd3a",
+        "file": "reference/original-posters/dd968925f6d114285201e0f7afa19823cdbf5cb9a9b5d4e5e5227620e3b1bd3a.jpg"
+      },
+      {
+        "title": "Peter Rabbit",
+        "poster_path": "/36MwBWUBwWa61ndbSXGqz7dHYqF.jpg",
+        "sha256": "7e4a2f92a3b6d32d329eedacf715ac9a9fc5617e77e6247322ff07e3096411e7",
+        "file": "reference/original-posters/7e4a2f92a3b6d32d329eedacf715ac9a9fc5617e77e6247322ff07e3096411e7.jpg"
+      },
+      {
+        "title": "T.U.F.F. Puppy",
+        "poster_path": "/mzJSwX75Gjty8hZIEbqblPbEvkl.jpg",
+        "sha256": "16a568c6c3ec279176ac5be6d576ef46c223d8cd1a688fe80a37ab0945b16ebf",
+        "file": "reference/original-posters/16a568c6c3ec279176ac5be6d576ef46c223d8cd1a688fe80a37ab0945b16ebf.jpg"
+      },
+      {
+        "title": "Robot and Monster",
+        "poster_path": "/rcckppfyUFVgPIxWtYJjRtjSytI.jpg",
+        "sha256": "848b8a945f810fd88d3f367feb0ea840d9a3d3c9d5fc2750fe43bca1e347ce3d",
+        "file": "reference/original-posters/848b8a945f810fd88d3f367feb0ea840d9a3d3c9d5fc2750fe43bca1e347ce3d.jpg"
+      },
+      {
+        "title": "Oh Yeah! Cartoons",
+        "poster_path": "/5JhgHPsYKsmd8Ndl7EX2Pbomdti.jpg",
+        "sha256": "8c3d983e7602b8783e0b819ba5f0d502b9bda4ec9f7cb266d30bcbc951fadc45",
+        "file": "reference/original-posters/8c3d983e7602b8783e0b819ba5f0d502b9bda4ec9f7cb266d30bcbc951fadc45.jpg"
+      }
+    ],
+    "DISNEY XD": [
+      {
+        "title": "Phineas and Ferb",
+        "poster_path": "/g6TidT7be954rrzPPBTIXkSmfXj.jpg",
+        "sha256": "eb744768065d7fb02e64b4d0714c9f659a1f760fde54269d9719515caf21bb19",
+        "file": "reference/original-posters/eb744768065d7fb02e64b4d0714c9f659a1f760fde54269d9719515caf21bb19.jpg"
+      },
+      {
+        "title": "Gravity Falls",
+        "poster_path": "/qwi3p6PzKfQZ4YXBzv3CP5pO2dE.jpg",
+        "sha256": "e90eb8c23c6e1dd266088a794ec4685269c50126064f436f49b6e345a900d684",
+        "file": "reference/original-posters/e90eb8c23c6e1dd266088a794ec4685269c50126064f436f49b6e345a900d684.jpg"
+      },
+      {
+        "title": "DuckTales",
+        "poster_path": "/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg",
+        "sha256": "06afe45ce97eb42528519b42de14f0980c5b1fd83304fb1b2404fca1da2d93df",
+        "file": "reference/original-posters/06afe45ce97eb42528519b42de14f0980c5b1fd83304fb1b2404fca1da2d93df.jpg"
+      },
+      {
+        "title": "Star vs. the Forces of Evil",
+        "poster_path": "/dKFL1AOdKNoazqZDg1zq2z69Lx1.jpg",
+        "sha256": "5140012342d81fdc712e69058bfed6d4a09eafd338c16b7a900f1b77dd7ad580",
+        "file": "reference/original-posters/5140012342d81fdc712e69058bfed6d4a09eafd338c16b7a900f1b77dd7ad580.jpg"
+      },
+      {
+        "title": "Star Wars Rebels",
+        "poster_path": "/eLrScs6Bs26JMcS8hiZhf7YRROr.jpg",
+        "sha256": "d619d6186fe5eb4995be24a1ef1205f0b2b9cb8c179ea436282e5c96811363ec",
+        "file": "reference/original-posters/d619d6186fe5eb4995be24a1ef1205f0b2b9cb8c179ea436282e5c96811363ec.jpg"
+      },
+      {
+        "title": "Marvel's Avengers",
+        "poster_path": "/aVYPq7FSvsdNQOXVIFnndXJPCXn.jpg",
+        "sha256": "e093e6ead9509ad750956c923dcfbf10567bcc8aa2a52a6ba4eba24634ec3f21",
+        "file": "reference/original-posters/e093e6ead9509ad750956c923dcfbf10567bcc8aa2a52a6ba4eba24634ec3f21.jpg"
+      },
+      {
+        "title": "Marvel's Spider-Man",
+        "poster_path": "/dKdcyyHUR5WTMnrbPdYN5y9xPVp.jpg",
+        "sha256": "989fc84cffc2fb72a8331317fed56d2ff83aedc6c935ad8d371f5e2de8a2349a",
+        "file": "reference/original-posters/989fc84cffc2fb72a8331317fed56d2ff83aedc6c935ad8d371f5e2de8a2349a.jpg"
+      },
+      {
+        "title": "Wander Over Yonder",
+        "poster_path": "/ow88KmFUXMb6S4EKOWyTBy8ta7O.jpg",
+        "sha256": "3e83175f4e593d4a7ce976915f6df9bd014326f9dbb00c8c59880255faa1b74d",
+        "file": "reference/original-posters/3e83175f4e593d4a7ce976915f6df9bd014326f9dbb00c8c59880255faa1b74d.jpg"
+      },
+      {
+        "title": "Marvel's Ultimate Spider-Man",
+        "poster_path": "/jK3pc8XOQT8UgdvSjMFk8xLQOxE.jpg",
+        "sha256": "5f97396330f06717e0a3ddbee35a512a947e0d25dd90fae5e3f14236b5822a91",
+        "file": "reference/original-posters/5f97396330f06717e0a3ddbee35a512a947e0d25dd90fae5e3f14236b5822a91.jpg"
+      },
+      {
+        "title": "Big Hero 6 The Series",
+        "poster_path": "/ldG4xXImCPyv5U5gbRmlB8On842.jpg",
+        "sha256": "f26ed47f8ddb9c107d5eac4a222db1862af20978c5b870f7024cf27f72986522",
+        "file": "reference/original-posters/f26ed47f8ddb9c107d5eac4a222db1862af20978c5b870f7024cf27f72986522.jpg"
+      },
+      {
+        "title": "The Avengers: Earth's Mightiest Heroes",
+        "poster_path": "/r1JDhMrqCOZKh7lc0vQlRYQ46cE.jpg",
+        "sha256": "7ae1430bba9037b5cacb9c93dffa89097536e37d898a6506370d505365907815",
+        "file": "reference/original-posters/7ae1430bba9037b5cacb9c93dffa89097536e37d898a6506370d505365907815.jpg"
+      },
+      {
+        "title": "Marvel's Moon Girl and Devil Dinosaur",
+        "poster_path": "/1oFkjiF9fT2asKWjRiJtlbhu3hn.jpg",
+        "sha256": "19b59797faae4f6bffcd32469622a8e1f349d3dcc31ec84376aa1113932e8a0f",
+        "file": "reference/original-posters/19b59797faae4f6bffcd32469622a8e1f349d3dcc31ec84376aa1113932e8a0f.jpg"
+      }
+    ],
+    "TV Tokyo": [
+      {
+        "title": "Pokémon",
+        "poster_path": "/lP4zwr0F7hWTbAFltfoFTc2AxRG.jpg",
+        "sha256": "c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4",
+        "file": "reference/original-posters/c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4.jpg"
+      },
+      {
+        "title": "Naruto Shippūden",
+        "poster_path": "/kV27j3Nz4d5z8u6mN3EJw9RiLg2.jpg",
+        "sha256": "1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf",
+        "file": "reference/original-posters/1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf.jpg"
+      },
+      {
+        "title": "Bleach",
+        "poster_path": "/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+        "sha256": "4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331",
+        "file": "reference/original-posters/4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331.jpg"
+      },
+      {
+        "title": "Naruto",
+        "poster_path": "/xppeysfvDKVx775MFuH8Z9BlpMk.jpg",
+        "sha256": "5e151a0d8ce9610c30d87291008e70c675190166a1d35031ecc12bd397e04b99",
+        "file": "reference/original-posters/5e151a0d8ce9610c30d87291008e70c675190166a1d35031ecc12bd397e04b99.jpg"
+      },
+      {
+        "title": "Duel Masters",
+        "poster_path": "/t5ijeKzOukACRktUfbjuMIlqwfr.jpg",
+        "sha256": "3b769586ad2b547c4b2d618174d2fe2a2ea9134fce5be41ea6513dbe594887fc",
+        "file": "reference/original-posters/3b769586ad2b547c4b2d618174d2fe2a2ea9134fce5be41ea6513dbe594887fc.jpg"
+      },
+      {
+        "title": "Re:ZERO -Starting Life in Another World-",
+        "poster_path": "/oHqYrPAsIiTD5m4DuxumV4er8BU.jpg",
+        "sha256": "a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be",
+        "file": "reference/original-posters/a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be.jpg"
+      },
+      {
+        "title": "Pokémon Horizons",
+        "poster_path": "/amemXW39lMbNBJFRMJ5W7q9mLP2.jpg",
+        "sha256": "c0da8f397ebdaec86f5235e5116650f573d01cab67740edf7fe04190ba1bb52c",
+        "file": "reference/original-posters/c0da8f397ebdaec86f5235e5116650f573d01cab67740edf7fe04190ba1bb52c.jpg"
+      },
+      {
+        "title": "Puzzle & Dragons",
+        "poster_path": "/oW9rE2Zo38eTBcCcnDl5tZijYHq.jpg",
+        "sha256": "65da5a062d2b34cc5812cc2756912f2bc7d1aa100e6d6433485749ccff01c354",
+        "file": "reference/original-posters/65da5a062d2b34cc5812cc2756912f2bc7d1aa100e6d6433485749ccff01c354.jpg"
+      },
+      {
+        "title": "Yu-Gi-Oh! Duel Monsters",
+        "poster_path": "/mM6c5ISlyKWtie2hGiZWo6hmlhU.jpg",
+        "sha256": "fafe8cd91ddfabf31e8f9a7bbb76488e97cd4934998a9029cf165435c3190fad",
+        "file": "reference/original-posters/fafe8cd91ddfabf31e8f9a7bbb76488e97cd4934998a9029cf165435c3190fad.jpg"
+      },
+      {
+        "title": "Inazuma Eleven",
+        "poster_path": "/9kQWvBMPWz1gykKLXuX6JBjC9uQ.jpg",
+        "sha256": "94de76cccb7b38a3acc8067d5a1e6f0bf009ba13e46565e5ad459edf5a8ebc86",
+        "file": "reference/original-posters/94de76cccb7b38a3acc8067d5a1e6f0bf009ba13e46565e5ad459edf5a8ebc86.jpg"
+      },
+      {
+        "title": "Nogizaka Under Construction",
+        "poster_path": "/wjfGdo9BoKeakiSxdKdiPZxv1jA.jpg",
+        "sha256": "ba365eee34861418cc5a4a4d68a451cdcf382186787fd14e5e478fee5733a66d",
+        "file": "reference/original-posters/ba365eee34861418cc5a4a4d68a451cdcf382186787fd14e5e478fee5733a66d.jpg"
+      },
+      {
+        "title": "SPY x FAMILY",
+        "poster_path": "/7NAvPYPAu7MeHwP8E9sn81PqsRh.jpg",
+        "sha256": "1ba6ce5d734b482040d31b4daa2ab731dc4c061a4702aa8d589db64812916065",
+        "file": "reference/original-posters/1ba6ce5d734b482040d31b4daa2ab731dc4c061a4702aa8d589db64812916065.jpg"
+      }
+    ],
+    "Teletoon": [
+      {
+        "title": "Bakugan Battle Brawlers",
+        "poster_path": "/tYSZCSW6wbHoS9aEijTv4xHgGbZ.jpg",
+        "sha256": "0368ad36ced76a04f594a96519cb4ca47501042e88be864214e101b1682e51b7",
+        "file": "reference/original-posters/0368ad36ced76a04f594a96519cb4ca47501042e88be864214e101b1682e51b7.jpg"
+      },
+      {
+        "title": "Caillou",
+        "poster_path": "/86fn0dy8u6vVa2KahZEkc31msm4.jpg",
+        "sha256": "0905af6b597c9de264b710eefe39f2d5b961f53a824e8079af2cf41f25c93f76",
+        "file": "reference/original-posters/0905af6b597c9de264b710eefe39f2d5b961f53a824e8079af2cf41f25c93f76.jpg"
+      },
+      {
+        "title": "Johnny Test",
+        "poster_path": "/cGceNrHpUl3utUzE502xSY8l9ST.jpg",
+        "sha256": "7c4590b486b1a0b948fb47f6085e86be68cda3f7328e9d8c16153fe4c3ba9175",
+        "file": "reference/original-posters/7c4590b486b1a0b948fb47f6085e86be68cda3f7328e9d8c16153fe4c3ba9175.jpg"
+      },
+      {
+        "title": "Transformers: Rescue Bots",
+        "poster_path": "/wtugHPxksnORftAs7EOGK3Oy0I5.jpg",
+        "sha256": "5ce5a7c7eddb4214df393afe64732fcce9cd1b9019d69047e79978d23d34c7b7",
+        "file": "reference/original-posters/5ce5a7c7eddb4214df393afe64732fcce9cd1b9019d69047e79978d23d34c7b7.jpg"
+      },
+      {
+        "title": "Bakugan",
+        "poster_path": "/lg6QqCdvZOZM7EWf9zFJL12EsKv.jpg",
+        "sha256": "8da2262423779ad9bc2f5014c3bcfb3c22b48861ae4d9a106ac6da653844bc2c",
+        "file": "reference/original-posters/8da2262423779ad9bc2f5014c3bcfb3c22b48861ae4d9a106ac6da653844bc2c.jpg"
+      },
+      {
+        "title": "The Super Hero Squad Show",
+        "poster_path": "/3CdaaPZdU1Xv2c6hDaSVWhsXtuO.jpg",
+        "sha256": "e0c5570227aa6127a507a75ed0ce191caaa6c5908abe776166ff296e135f816b",
+        "file": "reference/original-posters/e0c5570227aa6127a507a75ed0ce191caaa6c5908abe776166ff296e135f816b.jpg"
+      },
+      {
+        "title": "Total DramaRama",
+        "poster_path": "/A9KAegh5542L8JktkwsZZrdekhe.jpg",
+        "sha256": "e01150473b1f6aefa29ccb5afb2c84beb2f9eef4484679b9412e6c0bcc56d88c",
+        "file": "reference/original-posters/e01150473b1f6aefa29ccb5afb2c84beb2f9eef4484679b9412e6c0bcc56d88c.jpg"
+      },
+      {
+        "title": "Angela Anaconda",
+        "poster_path": "/dFp7Qupi4MGVsVvSozo4J9Ton9d.jpg",
+        "sha256": "d72f61ad08fb4ccce68c3fb0a92f4b024f725f8be0946b84f7f10a2e30224a97",
+        "file": "reference/original-posters/d72f61ad08fb4ccce68c3fb0a92f4b024f725f8be0946b84f7f10a2e30224a97.jpg"
+      },
+      {
+        "title": "Rocket Monkeys",
+        "poster_path": "/h45r11rPNYJZEVugiyA2hEMT1rI.jpg",
+        "sha256": "a9fe69256758ed5e0e2c41580d5cd79cb40a80f7fc3d6336fef626697a88fb09",
+        "file": "reference/original-posters/a9fe69256758ed5e0e2c41580d5cd79cb40a80f7fc3d6336fef626697a88fb09.jpg"
+      },
+      {
+        "title": "Pippi Longstocking",
+        "poster_path": "/n9IWLJzhcxsAzjK7rOOXnUbKTZ.jpg",
+        "sha256": "6acdb980e545cbc3ca54e9c16818e16be17634cad275beb730d9e73ca2be8682",
+        "file": "reference/original-posters/6acdb980e545cbc3ca54e9c16818e16be17634cad275beb730d9e73ca2be8682.jpg"
+      },
+      {
+        "title": "6teen",
+        "poster_path": "/w5xyIimhzKqM8Pgjp9fOqwgDIQL.jpg",
+        "sha256": "f32ffb4981177f520c66ddcd96fadd88fe9ee0b211a7d0ebc5b6db479e184f7d",
+        "file": "reference/original-posters/f32ffb4981177f520c66ddcd96fadd88fe9ee0b211a7d0ebc5b6db479e184f7d.jpg"
+      },
+      {
+        "title": "Atomic Betty",
+        "poster_path": "/2yhMWAmzKcCTgTSh1UkdFxTMLke.jpg",
+        "sha256": "d1dd46de517cdcacfe217ad74858391d8fec7424a40198ae8656823d7b33476c",
+        "file": "reference/original-posters/d1dd46de517cdcacfe217ad74858391d8fec7424a40198ae8656823d7b33476c.jpg"
+      }
+    ],
+    "Discover Anime": [
+      {
+        "title": "Pokémon",
+        "poster_path": "/lP4zwr0F7hWTbAFltfoFTc2AxRG.jpg",
+        "sha256": "c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4",
+        "file": "reference/original-posters/c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4.jpg"
+      },
+      {
+        "title": "Doraemon",
+        "poster_path": "/9ZN1P32SHviL3SV51qLivxycvcx.jpg",
+        "sha256": "2f53aa21285cab28fd9691bbe753256e9b3efdcd1bfedc8a5ff14bae3d669e24",
+        "file": "reference/original-posters/2f53aa21285cab28fd9691bbe753256e9b3efdcd1bfedc8a5ff14bae3d669e24.jpg"
+      },
+      {
+        "title": "Naruto Shippūden",
+        "poster_path": "/kV27j3Nz4d5z8u6mN3EJw9RiLg2.jpg",
+        "sha256": "1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf",
+        "file": "reference/original-posters/1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf.jpg"
+      },
+      {
+        "title": "Chibi Maruko-chan",
+        "poster_path": "/bfn54AAMuh47IFqeoco0jgeVH1a.jpg",
+        "sha256": "13d5e999e88c55c01c8ba4023b9a3709f22701b5220a2ea440d01091b7e386ff",
+        "file": "reference/original-posters/13d5e999e88c55c01c8ba4023b9a3709f22701b5220a2ea440d01091b7e386ff.jpg"
+      },
+      {
+        "title": "One Piece",
+        "poster_path": "/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
+        "sha256": "7dcae25e820b1778c752f03ab0c2c7bd81109ed488c1877d89ac1c68ff11e895",
+        "file": "reference/original-posters/7dcae25e820b1778c752f03ab0c2c7bd81109ed488c1877d89ac1c68ff11e895.jpg"
+      },
+      {
+        "title": "Ninja Boy Rantaro",
+        "poster_path": "/fzNiSp0HhCthOTYu9IYWlPPa7fU.jpg",
+        "sha256": "127fbebe848e841bb9171cd3ae864cbe3e2ee239be3a90dcee4c7f19aadd8da2",
+        "file": "reference/original-posters/127fbebe848e841bb9171cd3ae864cbe3e2ee239be3a90dcee4c7f19aadd8da2.jpg"
+      },
+      {
+        "title": "Bleach",
+        "poster_path": "/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+        "sha256": "4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331",
+        "file": "reference/original-posters/4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331.jpg"
+      },
+      {
+        "title": "Detective Conan",
+        "poster_path": "/iHfA63x7rFaWbP2C832uCe2r0zy.jpg",
+        "sha256": "09873e1f65f21d0ca8a04ea9a4567dbccbbd0769e5bee38eb0a7ebc147a61f97",
+        "file": "reference/original-posters/09873e1f65f21d0ca8a04ea9a4567dbccbbd0769e5bee38eb0a7ebc147a61f97.jpg"
+      },
+      {
+        "title": "JoJo's Bizarre Adventure",
+        "poster_path": "/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg",
+        "sha256": "3285762f5dd7adffc231e34ec456b920c7f1c41bc1622f6d93a05610b45c21cf",
+        "file": "reference/original-posters/3285762f5dd7adffc231e34ec456b920c7f1c41bc1622f6d93a05610b45c21cf.jpg"
+      },
+      {
+        "title": "Dragon Ball Z",
+        "poster_path": "/tusvRAKTvKseubkfepvYkNHx5xH.jpg",
+        "sha256": "fc775f79acf88a6d23435f2abb828bbb19ff7494f9152bcb0827769e244a18c9",
+        "file": "reference/original-posters/fc775f79acf88a6d23435f2abb828bbb19ff7494f9152bcb0827769e244a18c9.jpg"
+      },
+      {
+        "title": "JUJUTSU KAISEN",
+        "poster_path": "/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg",
+        "sha256": "2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5",
+        "file": "reference/original-posters/2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5.jpg"
+      },
+      {
+        "title": "Fullmetal Alchemist: Brotherhood",
+        "poster_path": "/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg",
+        "sha256": "bb57a2c315c514e63312c06daebe76bc44a1b1a4f9484442f7a24f93a2eea7b0",
+        "file": "reference/original-posters/bb57a2c315c514e63312c06daebe76bc44a1b1a4f9484442f7a24f93a2eea7b0.jpg"
+      }
+    ],
+    "Shonen & Action Anime": [
+      {
+        "title": "Pokémon",
+        "poster_path": "/lP4zwr0F7hWTbAFltfoFTc2AxRG.jpg",
+        "sha256": "c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4",
+        "file": "reference/original-posters/c9b1b9a9ef9b259a9fc8cfa6ea435edaf4fae74cd197b4b70bfa9c2cbb2679f4.jpg"
+      },
+      {
+        "title": "Doraemon",
+        "poster_path": "/9ZN1P32SHviL3SV51qLivxycvcx.jpg",
+        "sha256": "2f53aa21285cab28fd9691bbe753256e9b3efdcd1bfedc8a5ff14bae3d669e24",
+        "file": "reference/original-posters/2f53aa21285cab28fd9691bbe753256e9b3efdcd1bfedc8a5ff14bae3d669e24.jpg"
+      },
+      {
+        "title": "Naruto Shippūden",
+        "poster_path": "/kV27j3Nz4d5z8u6mN3EJw9RiLg2.jpg",
+        "sha256": "1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf",
+        "file": "reference/original-posters/1990c9dac682eb6b511ede94f21bc021b61e78c91900156e6e3e7aa8622afbbf.jpg"
+      },
+      {
+        "title": "One Piece",
+        "poster_path": "/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
+        "sha256": "7dcae25e820b1778c752f03ab0c2c7bd81109ed488c1877d89ac1c68ff11e895",
+        "file": "reference/original-posters/7dcae25e820b1778c752f03ab0c2c7bd81109ed488c1877d89ac1c68ff11e895.jpg"
+      },
+      {
+        "title": "Bleach",
+        "poster_path": "/2EewmxXe72ogD0EaWM8gqa0ccIw.jpg",
+        "sha256": "4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331",
+        "file": "reference/original-posters/4b085ea59477ed2b5c660c76c67d4a1507e8c90b3639b270e4404e95f2304331.jpg"
+      },
+      {
+        "title": "JoJo's Bizarre Adventure",
+        "poster_path": "/ogAWwbh3frWtiTyyXrZaVFtqCgp.jpg",
+        "sha256": "3285762f5dd7adffc231e34ec456b920c7f1c41bc1622f6d93a05610b45c21cf",
+        "file": "reference/original-posters/3285762f5dd7adffc231e34ec456b920c7f1c41bc1622f6d93a05610b45c21cf.jpg"
+      },
+      {
+        "title": "Dragon Ball Z",
+        "poster_path": "/tusvRAKTvKseubkfepvYkNHx5xH.jpg",
+        "sha256": "fc775f79acf88a6d23435f2abb828bbb19ff7494f9152bcb0827769e244a18c9",
+        "file": "reference/original-posters/fc775f79acf88a6d23435f2abb828bbb19ff7494f9152bcb0827769e244a18c9.jpg"
+      },
+      {
+        "title": "JUJUTSU KAISEN",
+        "poster_path": "/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg",
+        "sha256": "2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5",
+        "file": "reference/original-posters/2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5.jpg"
+      },
+      {
+        "title": "Fullmetal Alchemist: Brotherhood",
+        "poster_path": "/5ZFUEOULaVml7pQuXxhpR2SmVUw.jpg",
+        "sha256": "bb57a2c315c514e63312c06daebe76bc44a1b1a4f9484442f7a24f93a2eea7b0",
+        "file": "reference/original-posters/bb57a2c315c514e63312c06daebe76bc44a1b1a4f9484442f7a24f93a2eea7b0.jpg"
+      },
+      {
+        "title": "Naruto",
+        "poster_path": "/xppeysfvDKVx775MFuH8Z9BlpMk.jpg",
+        "sha256": "5e151a0d8ce9610c30d87291008e70c675190166a1d35031ecc12bd397e04b99",
+        "file": "reference/original-posters/5e151a0d8ce9610c30d87291008e70c675190166a1d35031ecc12bd397e04b99.jpg"
+      },
+      {
+        "title": "Hunter x Hunter",
+        "poster_path": "/i2EEr2uBvRlAwJ8d8zTG2Y19mIa.jpg",
+        "sha256": "6488fb9f94cc79756b3837a09de479a3e364716a442fb55a69e33646c268e21e",
+        "file": "reference/original-posters/6488fb9f94cc79756b3837a09de479a3e364716a442fb55a69e33646c268e21e.jpg"
+      },
+      {
+        "title": "Re:ZERO -Starting Life in Another World-",
+        "poster_path": "/oHqYrPAsIiTD5m4DuxumV4er8BU.jpg",
+        "sha256": "a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be",
+        "file": "reference/original-posters/a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be.jpg"
+      }
+    ],
+    "Studio Spotlight": [
+      {
+        "title": "JUJUTSU KAISEN",
+        "poster_path": "/fHpKWq9ayzSk8nSwqRuaAUemRKh.jpg",
+        "sha256": "2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5",
+        "file": "reference/original-posters/2ae8a58462c6831d88e4834310fb00cf0738368a0fbcf25525db02f67fef3cf5.jpg"
+      },
+      {
+        "title": "Fighting Spirit",
+        "poster_path": "/fEYVJu08En9A7n0e5TTpeoSjtIm.jpg",
+        "sha256": "ecb50cc37a4addabb749b1159d2e9253205166b8a8b640c9167964f208fe6d02",
+        "file": "reference/original-posters/ecb50cc37a4addabb749b1159d2e9253205166b8a8b640c9167964f208fe6d02.jpg"
+      },
+      {
+        "title": "Attack on Titan",
+        "poster_path": "/hTP1DtLGFamjfu8WqjnuQdP1n4i.jpg",
+        "sha256": "acdcca0707d56f1c42bd2ed52759d452d585d524806b7915f35d9fcfbdf84b4a",
+        "file": "reference/original-posters/acdcca0707d56f1c42bd2ed52759d452d585d524806b7915f35d9fcfbdf84b4a.jpg"
+      },
+      {
+        "title": "Ranma1/2",
+        "poster_path": "/cDThx8yRYbdPOSgHbjihS4q7GYc.jpg",
+        "sha256": "739282530a6430bf94f54abcee44bd11da59ddf2081044c22b3c4f649e779012",
+        "file": "reference/original-posters/739282530a6430bf94f54abcee44bd11da59ddf2081044c22b3c4f649e779012.jpg"
+      },
+      {
+        "title": "Spirited Away",
+        "poster_path": "/jUo8cNmU400WtZiJss45HNXlQ2e.jpg",
+        "sha256": "56b81825a58257ec7705d72b8d1d1b22a5ff22cf23ac0a1394b996c2d3fdcaca",
+        "file": "reference/original-posters/56b81825a58257ec7705d72b8d1d1b22a5ff22cf23ac0a1394b996c2d3fdcaca.jpg"
+      },
+      {
+        "title": "Hell's Paradise",
+        "poster_path": "/1V9I7SvZbYoMbSvdtnlkkq9SB1k.jpg",
+        "sha256": "6f24c5f2c8a86aaf194e9b0a4e3ae4a83d4cf67327c53a9b520a3ff90e49b555",
+        "file": "reference/original-posters/6f24c5f2c8a86aaf194e9b0a4e3ae4a83d4cf67327c53a9b520a3ff90e49b555.jpg"
+      },
+      {
+        "title": "Chainsaw Man",
+        "poster_path": "/npdB6eFzizki0WaZ1OvKcJrWe97.jpg",
+        "sha256": "77583d64d143f12c5606a7991c42bbcd05d3ac7a70429be69af27ee07e615745",
+        "file": "reference/original-posters/77583d64d143f12c5606a7991c42bbcd05d3ac7a70429be69af27ee07e615745.jpg"
+      },
+      {
+        "title": "Sound! Euphonium",
+        "poster_path": "/nY95nbirfKebWxCKEeVWr5AYFmO.jpg",
+        "sha256": "9354e12d83561b74019b3cf95abca095c66527febc6376be7f9844531ab40679",
+        "file": "reference/original-posters/9354e12d83561b74019b3cf95abca095c66527febc6376be7f9844531ab40679.jpg"
+      },
+      {
+        "title": "Clannad",
+        "poster_path": "/2Js34XrgobWACykMn3kAmHSYmOf.jpg",
+        "sha256": "3bd8684f4f282144692dc4c650a714e85eaa6d76add50ef44440d0292175fcf7",
+        "file": "reference/original-posters/3bd8684f4f282144692dc4c650a714e85eaa6d76add50ef44440d0292175fcf7.jpg"
+      },
+      {
+        "title": "K-ON!",
+        "poster_path": "/70hf2538UAf7mzzNgvqTlWq6PDf.jpg",
+        "sha256": "88b81ebe2d4706fb40d19676f38f5321c02c1630cd1ccbd12d86be542bcaf30a",
+        "file": "reference/original-posters/88b81ebe2d4706fb40d19676f38f5321c02c1630cd1ccbd12d86be542bcaf30a.jpg"
+      },
+      {
+        "title": "Howl's Moving Castle",
+        "poster_path": "/13kOl2v0nD2OLbVSHnHk8GUFEhO.jpg",
+        "sha256": "019e720b89ae58297c79e77c13cf1399bce3d314e10d4aeb7b6c2f5f4d470f16",
+        "file": "reference/original-posters/019e720b89ae58297c79e77c13cf1399bce3d314e10d4aeb7b6c2f5f4d470f16.jpg"
+      },
+      {
+        "title": "Miss Kobayashi's Dragon Maid",
+        "poster_path": "/aDJC9SBNqUFoGQ6uuxs0EfBsqct.jpg",
+        "sha256": "e1a405bbcde77ee2dcd9f1f6ca58eec830a580c8a9705fec5b3e62117f1eea1c",
+        "file": "reference/original-posters/e1a405bbcde77ee2dcd9f1f6ca58eec830a580c8a9705fec5b3e62117f1eea1c.jpg"
+      }
+    ],
+    "Isekai & Fantasy Sagas": [
+      {
+        "title": "Re:ZERO -Starting Life in Another World-",
+        "poster_path": "/oHqYrPAsIiTD5m4DuxumV4er8BU.jpg",
+        "sha256": "a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be",
+        "file": "reference/original-posters/a3323e8325fb38de71e5f20f6ebe7bcfb95d9d8e589bb3b80c7a720494e5c3be.jpg"
+      },
+      {
+        "title": "Mushoku Tensei: Jobless Reincarnation",
+        "poster_path": "/lDS7WuWrq6i1XC1AaKlf9qvJBVi.jpg",
+        "sha256": "6a113e92ebc25d6dbc7d8c2319d0d8e78987f302c7f9d57ebbdd40e11f1a97f0",
+        "file": "reference/original-posters/6a113e92ebc25d6dbc7d8c2319d0d8e78987f302c7f9d57ebbdd40e11f1a97f0.jpg"
+      },
+      {
+        "title": "That Time I Got Reincarnated as a Slime",
+        "poster_path": "/pzujcdPAoH361NObVrtbA7zACE7.jpg",
+        "sha256": "d5308cfec0a2c95255cf4d277972fe92502ae4fe49296a765d99e03e33ffc88f",
+        "file": "reference/original-posters/d5308cfec0a2c95255cf4d277972fe92502ae4fe49296a765d99e03e33ffc88f.jpg"
+      },
+      {
+        "title": "Overlord",
+        "poster_path": "/K8ZUjxaj9F0t3AwJDz8ypzBynM.jpg",
+        "sha256": "fedc4edcefe94918942f5aa4363daf3f7706eb50d616700f33da1e3346c1e16e",
+        "file": "reference/original-posters/fedc4edcefe94918942f5aa4363daf3f7706eb50d616700f33da1e3346c1e16e.jpg"
+      },
+      {
+        "title": "The Rising of the Shield Hero",
+        "poster_path": "/yjq2n0agGJfmZQ9NpbYIhuBofcq.jpg",
+        "sha256": "586110708fe83227c4b507fe39a91ead79452922b42581d0369ca06c287d7e8a",
+        "file": "reference/original-posters/586110708fe83227c4b507fe39a91ead79452922b42581d0369ca06c287d7e8a.jpg"
+      },
+      {
+        "title": "No Game No Life",
+        "poster_path": "/7l8nKzWZrhlGAWUubbw4UJaRlLH.jpg",
+        "sha256": "8fa7d81f34abe3e63e154851dd022d7dbb7fea922e31f184838435d96f1fd345",
+        "file": "reference/original-posters/8fa7d81f34abe3e63e154851dd022d7dbb7fea922e31f184838435d96f1fd345.jpg"
+      },
+      {
+        "title": "KONOSUBA - God's blessing on this wonderful world!",
+        "poster_path": "/oRaOeQlwktbGSd2T31FYAcgHZlh.jpg",
+        "sha256": "e47aad7d2ddbbb79898feef70cb20f22ca59a3b68765680e3d7740f8d5f50bc2",
+        "file": "reference/original-posters/e47aad7d2ddbbb79898feef70cb20f22ca59a3b68765680e3d7740f8d5f50bc2.jpg"
+      },
+      {
+        "title": "Log Horizon",
+        "poster_path": "/xLGdRuWCn2AlByL5Y9OLB3ZwItg.jpg",
+        "sha256": "7e87fe6a00eb0d0aa0fea3bf79171c13efcedf68ffa8981bc1eb6c80545fbe3b",
+        "file": "reference/original-posters/7e87fe6a00eb0d0aa0fea3bf79171c13efcedf68ffa8981bc1eb6c80545fbe3b.jpg"
+      },
+      {
+        "title": "Frieren: Beyond Journey's End",
+        "poster_path": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
+        "sha256": "91c618c02f12325ba31eaa273d9a80635911dfbff527a42888a51e717b252aac",
+        "file": "reference/original-posters/91c618c02f12325ba31eaa273d9a80635911dfbff527a42888a51e717b252aac.jpg"
+      },
+      {
+        "title": "Sword Art Online",
+        "poster_path": "/9m8bFIXPg26taNrFSXGwEORVACD.jpg",
+        "sha256": "ebd5cfe17823a844e5a06bbb82d22f6cf4899aebe4104652de8095518191bcf4",
+        "file": "reference/original-posters/ebd5cfe17823a844e5a06bbb82d22f6cf4899aebe4104652de8095518191bcf4.jpg"
+      },
+      {
+        "title": "The Ancient Magus' Bride",
+        "poster_path": "/xXGAFMGiG55oS8uzuVz7V5JxFb2.jpg",
+        "sha256": "733d8c4d9d28018dcc136e7d0cf061a68d6269478799fd1b4e64f5701e5f8fa3",
+        "file": "reference/original-posters/733d8c4d9d28018dcc136e7d0cf061a68d6269478799fd1b4e64f5701e5f8fa3.jpg"
+      },
+      {
+        "title": "The Twelve Kingdoms",
+        "poster_path": "/AgFh9KTH7HR6eWypxXD2G7rmDLW.jpg",
+        "sha256": "8bbd6d4458437d07d7b0066bae311e9fdac460c756e48f76775c4a97c66a91c3",
+        "file": "reference/original-posters/8bbd6d4458437d07d7b0066bae311e9fdac460c756e48f76775c4a97c66a91c3.jpg"
+      }
+    ],
+    "Slice of Life & Romance": [
+      {
+        "title": "Fruits Basket",
+        "poster_path": "/9TGNcvMm91QXmnnCCYYqnYK0bK7.jpg",
+        "sha256": "31847bcd0984ce38f5182d7fa7cd90ffd3226d74a49a3c4e20722e2eef02cad6",
+        "file": "reference/original-posters/31847bcd0984ce38f5182d7fa7cd90ffd3226d74a49a3c4e20722e2eef02cad6.jpg"
+      },
+      {
+        "title": "Kaguya-sama: Love Is War",
+        "poster_path": "/5khbC6AuNgnvnoDbjIMKCOhEtIc.jpg",
+        "sha256": "4c92d917539c91ea764a294b70876ddd4aab95bc6972a46ae03bdc039d52331d",
+        "file": "reference/original-posters/4c92d917539c91ea764a294b70876ddd4aab95bc6972a46ae03bdc039d52331d.jpg"
+      },
+      {
+        "title": "Your Lie in April",
+        "poster_path": "/rRjfH3ckTYz8z8aSkJshFL4VyK9.jpg",
+        "sha256": "e3c7ec5386aecc7b76639eb0d9a75cf1db87cd908663b768117202664534ad02",
+        "file": "reference/original-posters/e3c7ec5386aecc7b76639eb0d9a75cf1db87cd908663b768117202664534ad02.jpg"
+      },
+      {
+        "title": "Clannad",
+        "poster_path": "/2Js34XrgobWACykMn3kAmHSYmOf.jpg",
+        "sha256": "3bd8684f4f282144692dc4c650a714e85eaa6d76add50ef44440d0292175fcf7",
+        "file": "reference/original-posters/3bd8684f4f282144692dc4c650a714e85eaa6d76add50ef44440d0292175fcf7.jpg"
+      },
+      {
+        "title": "Horimiya",
+        "poster_path": "/iSOKGl5KIeOCAtigUDCfFZe2cOi.jpg",
+        "sha256": "3a3dda68899167f6cdf250ae0225311c830cc5afb19b089db672e9e121fc3319",
+        "file": "reference/original-posters/3a3dda68899167f6cdf250ae0225311c830cc5afb19b089db672e9e121fc3319.jpg"
+      },
+      {
+        "title": "Toradora!",
+        "poster_path": "/2Z52nZaAQt1P7XJtu8fNlMXgdps.jpg",
+        "sha256": "b8d906cb20a1798c383e6797fdd2e8f95967c15261f407752847c1f57d988f36",
+        "file": "reference/original-posters/b8d906cb20a1798c383e6797fdd2e8f95967c15261f407752847c1f57d988f36.jpg"
+      },
+      {
+        "title": "Violet Evergarden",
+        "poster_path": "/61EwFPqc0r1uJo6la49J55F8bQ8.jpg",
+        "sha256": "b7f6bfd9967f1bf3f99dc125de01904171bfa07c5a5ab0df96a2b6cb9ed70468",
+        "file": "reference/original-posters/b7f6bfd9967f1bf3f99dc125de01904171bfa07c5a5ab0df96a2b6cb9ed70468.jpg"
+      },
+      {
+        "title": "A Silent Voice",
+        "poster_path": "/lGkOCvdX4WjQageVgWVL9mgPNfd.jpg",
+        "sha256": "30c7f26b64c32f8a9af965fedf71b0893f6fbc07fa011200a1ee4e8e2ee2afe7",
+        "file": "reference/original-posters/30c7f26b64c32f8a9af965fedf71b0893f6fbc07fa011200a1ee4e8e2ee2afe7.jpg"
+      },
+      {
+        "title": "March Comes In Like a Lion",
+        "poster_path": "/sokReNdjEwG2TkdUzJcVnD6sChT.jpg",
+        "sha256": "9d42068d846c67a4e2bfbd47fd8ca32fbf89ef64d41f55f02c9373cd5e3c38d6",
+        "file": "reference/original-posters/9d42068d846c67a4e2bfbd47fd8ca32fbf89ef64d41f55f02c9373cd5e3c38d6.jpg"
+      },
+      {
+        "title": "My Dress-Up Darling",
+        "poster_path": "/j5tZc3bbdxLQic4TmFATwSkTIPa.jpg",
+        "sha256": "f7aed80ed77667962c6f95d5d65685fa935c9fd4826350917f072ab5eccdd56e",
+        "file": "reference/original-posters/f7aed80ed77667962c6f95d5d65685fa935c9fd4826350917f072ab5eccdd56e.jpg"
+      },
+      {
+        "title": "Chihayafuru",
+        "poster_path": "/nUfL7xK5DjViiQAwHiRYlb6VMTE.jpg",
+        "sha256": "51457472f83b0343a8e80ac497adf60aa786b136798f69eb24177acaf1999e7c",
+        "file": "reference/original-posters/51457472f83b0343a8e80ac497adf60aa786b136798f69eb24177acaf1999e7c.jpg"
+      },
+      {
+        "title": "K-ON!",
+        "poster_path": "/70hf2538UAf7mzzNgvqTlWq6PDf.jpg",
+        "sha256": "88b81ebe2d4706fb40d19676f38f5321c02c1630cd1ccbd12d86be542bcaf30a",
+        "file": "reference/original-posters/88b81ebe2d4706fb40d19676f38f5321c02c1630cd1ccbd12d86be542bcaf30a.jpg"
+      }
+    ],
+    "Sports & Competition Anime": [
+      {
+        "title": "Haikyu!!",
+        "poster_path": "/8WEr48swcqe89Zsy5sdrGCASlIg.jpg",
+        "sha256": "0fe060cfacbbe4aae82fab497f26d96fad1279d1a9fa4a2c7e8495d5e2c2eae2",
+        "file": "reference/original-posters/0fe060cfacbbe4aae82fab497f26d96fad1279d1a9fa4a2c7e8495d5e2c2eae2.jpg"
+      },
+      {
+        "title": "BLUE LOCK",
+        "poster_path": "/fcKH1NQzoTXiYO1OrhaFFwTKhBp.jpg",
+        "sha256": "313df5c4a5d73b2d2a371a428f0a3964ec17e1692ba174210d9dca1973a997dc",
+        "file": "reference/original-posters/313df5c4a5d73b2d2a371a428f0a3964ec17e1692ba174210d9dca1973a997dc.jpg"
+      },
+      {
+        "title": "Slam Dunk",
+        "poster_path": "/nmmOKeydeeO4TKucpvyMA2o6gdD.jpg",
+        "sha256": "8e6edd1632a32d7ab14e000f76e1cfed4b930b4f56227e62d519b6e5a9e43f72",
+        "file": "reference/original-posters/8e6edd1632a32d7ab14e000f76e1cfed4b930b4f56227e62d519b6e5a9e43f72.jpg"
+      },
+      {
+        "title": "Kuroko's Basketball",
+        "poster_path": "/qi8dlAgQEeahpEn1AOb5BJEOcVB.jpg",
+        "sha256": "53cf30fd34e8e0fd68e79edd9668f619a69b2e7f600b3b134a03a767adac96ee",
+        "file": "reference/original-posters/53cf30fd34e8e0fd68e79edd9668f619a69b2e7f600b3b134a03a767adac96ee.jpg"
+      },
+      {
+        "title": "Hajime no ippo manga",
+        "poster_path": "/z8Gn9AcWEVHpqgOxgCtgjiSteSQ.jpg",
+        "sha256": "b133f8feffc79a7dc6a1e1a40166fd1bfd96d3d2180b00b1ddfc2c6e74b12b59",
+        "file": "reference/original-posters/b133f8feffc79a7dc6a1e1a40166fd1bfd96d3d2180b00b1ddfc2c6e74b12b59.jpg"
+      },
+      {
+        "title": "Yuri!!! on Ice",
+        "poster_path": "/oxenakJNCj06JrWHENjvwaWGcSz.jpg",
+        "sha256": "c59fa426861bb2dc4c64e8b961cb666b609832d9f0f7dd815af662f1cff28b2b",
+        "file": "reference/original-posters/c59fa426861bb2dc4c64e8b961cb666b609832d9f0f7dd815af662f1cff28b2b.jpg"
+      },
+      {
+        "title": "Inazuma Eleven",
+        "poster_path": "/9kQWvBMPWz1gykKLXuX6JBjC9uQ.jpg",
+        "sha256": "94de76cccb7b38a3acc8067d5a1e6f0bf009ba13e46565e5ad459edf5a8ebc86",
+        "file": "reference/original-posters/94de76cccb7b38a3acc8067d5a1e6f0bf009ba13e46565e5ad459edf5a8ebc86.jpg"
+      },
+      {
+        "title": "Captain Tsubasa",
+        "poster_path": "/zHgc9nTXiP77qoy14BO7WUFTwkp.jpg",
+        "sha256": "b4102e8c61c7812f916843ae689d1810c7b4839766374b0ed6b594ffdf830964",
+        "file": "reference/original-posters/b4102e8c61c7812f916843ae689d1810c7b4839766374b0ed6b594ffdf830964.jpg"
+      },
+      {
+        "title": "Run with the Wind",
+        "poster_path": "/roo8RgxJaXCeqI4GbcmT852xRnL.jpg",
+        "sha256": "3437c685688417e2ad933a11a86e2b6a327c84339d0e8f46cdf2bfcea0602b49",
+        "file": "reference/original-posters/3437c685688417e2ad933a11a86e2b6a327c84339d0e8f46cdf2bfcea0602b49.jpg"
+      },
+      {
+        "title": "Ping Pong the Animation",
+        "poster_path": "/frgVn3ww547TVQH8vS2bWKZnEBu.jpg",
+        "sha256": "382bc373be6c4aca21da1d2f0a398c863cd19edeea929a192a0b489d87eccb16",
+        "file": "reference/original-posters/382bc373be6c4aca21da1d2f0a398c863cd19edeea929a192a0b489d87eccb16.jpg"
+      },
+      {
+        "title": "Free!",
+        "poster_path": "/izvAe9NLb2TV0OT1BaBYyjcP5Qg.jpg",
+        "sha256": "037bd4cf0886631ae4e5d139fb6ccba054589fe6f4aee535a559405f836a3e46",
+        "file": "reference/original-posters/037bd4cf0886631ae4e5d139fb6ccba054589fe6f4aee535a559405f836a3e46.jpg"
+      },
+      {
+        "title": "Ace of the Diamond",
+        "poster_path": "/wh9dA4w0iUMVpY7htFSiLDhLTYJ.jpg",
+        "sha256": "e91c64ee61055aa5d5bbb70dadd4a23085cf866240b236896c9ef9f847b5d387",
+        "file": "reference/original-posters/e91c64ee61055aa5d5bbb70dadd4a23085cf866240b236896c9ef9f847b5d387.jpg"
+      }
+    ]
+  }
+}

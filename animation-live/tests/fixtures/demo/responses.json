@@ -1,0 +1,115 @@
+{
+  "list/900001": {
+    "total_pages": 1,
+    "items": [
+      {
+        "name": "Fixture Show 01",
+        "media_type": "tv",
+        "id": 900001,
+        "first_air_date": "2026-12-01",
+        "poster_path": "/fixture-01.jpg",
+        "vote_count": 101,
+        "popularity": 51.0
+      },
+      {
+        "name": "Fixture Show 02",
+        "media_type": "tv",
+        "id": 900002,
+        "first_air_date": "2026-11-01",
+        "poster_path": "/fixture-02.jpg",
+        "vote_count": 102,
+        "popularity": 52.0
+      },
+      {
+        "name": "Fixture Show 03",
+        "media_type": "tv",
+        "id": 900003,
+        "first_air_date": "2026-10-01",
+        "poster_path": "/fixture-03.jpg",
+        "vote_count": 103,
+        "popularity": 53.0
+      },
+      {
+        "name": "Fixture Show 04",
+        "media_type": "tv",
+        "id": 900004,
+        "first_air_date": "2026-09-01",
+        "poster_path": "/fixture-04.jpg",
+        "vote_count": 104,
+        "popularity": 54.0
+      },
+      {
+        "name": "Fixture Show 05",
+        "media_type": "tv",
+        "id": 900005,
+        "first_air_date": "2026-08-01",
+        "poster_path": "/fixture-05.jpg",
+        "vote_count": 105,
+        "popularity": 55.0
+      },
+      {
+        "name": "Fixture Show 06",
+        "media_type": "tv",
+        "id": 900006,
+        "first_air_date": "2026-07-01",
+        "poster_path": "/fixture-06.jpg",
+        "vote_count": 106,
+        "popularity": 56.0
+      },
+      {
+        "name": "Fixture Show 07",
+        "media_type": "tv",
+        "id": 900007,
+        "first_air_date": "2026-06-01",
+        "poster_path": "/fixture-07.jpg",
+        "vote_count": 107,
+        "popularity": 57.0
+      },
+      {
+        "name": "Fixture Show 08",
+        "media_type": "tv",
+        "id": 900008,
+        "first_air_date": "2026-05-01",
+        "poster_path": "/fixture-08.jpg",
+        "vote_count": 108,
+        "popularity": 58.0
+      },
+      {
+        "name": "Fixture Show 09",
+        "media_type": "tv",
+        "id": 900009,
+        "first_air_date": "2026-04-01",
+        "poster_path": "/fixture-09.jpg",
+        "vote_count": 109,
+        "popularity": 59.0
+      },
+      {
+        "name": "Fixture Show 10",
+        "media_type": "tv",
+        "id": 900010,
+        "first_air_date": "2026-03-01",
+        "poster_path": "/fixture-10.jpg",
+        "vote_count": 110,
+        "popularity": 60.0
+      },
+      {
+        "name": "Fixture Show 11",
+        "media_type": "tv",
+        "id": 900011,
+        "first_air_date": "2026-02-01",
+        "poster_path": "/fixture-11.jpg",
+        "vote_count": 111,
+        "popularity": 61.0
+      },
+      {
+        "name": "Fixture Show 12",
+        "media_type": "tv",
+        "id": 900012,
+        "first_air_date": "2026-01-01",
+        "poster_path": "/fixture-12.jpg",
+        "vote_count": 112,
+        "popularity": 62.0
+      }
+    ]
+  }
+}
