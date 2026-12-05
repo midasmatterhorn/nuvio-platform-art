@@ -1,0 +1,79 @@
+name: Refresh live platform covers
+
+on:
+  schedule:
+    # Every 12 hours. GitHub can delay scheduled runs at busy times; the job is
+    # idempotent and never runs concurrently with itself.
+    - cron: "37 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and validate the shared English covers without publishing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with refresh-catalogs.yml so the two publishing jobs cannot overlap.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: live-platforms/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement live-platforms/requirements.txt
+
+      - name: Test generator
+        run: python -m unittest discover -s live-platforms/tests -v
+
+      - name: Refresh shared English covers
+        env:
+          # Existing encrypted repository secret. Never echo or write this value.
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "NUVIO_TMDB_API_KEY is not configured; refusing to refresh." >&2
+            exit 1
+          fi
+          python live-platforms/refresh_covers.py \
+            --output-dir live-platforms/covers
+
+      - name: Validate shared English covers before publishing
+        run: python live-platforms/validate_covers.py live-platforms/covers
+
+      - name: Show cover changes
+        run: git status --short -- live-platforms/covers
+
+      - name: Upload validated covers for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-platform-covers
+          path: live-platforms/covers/*.jpg
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publish changed covers
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        run: bash live-platforms/publish_covers.sh

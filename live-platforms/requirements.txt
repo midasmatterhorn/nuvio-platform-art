@@ -1,0 +1,2 @@
+# Pinned because the layout regression fixtures are byte-for-byte JPEG renders.
+Pillow==13.0.0

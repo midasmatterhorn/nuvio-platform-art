@@ -1,0 +1,60 @@
+{
+  "version": 3,
+  "profiles": {
+    "shared": {
+      "language": "en-US",
+      "poster_source": "images",
+      "poster_languages": ["en"],
+      "allow_untagged": false,
+      "subdir": ""
+    }
+  },
+  "platforms": {
+    "BBC": {
+      "logo": "assets/BBC.png",
+      "logo_tint": "white",
+      "sources": [
+        {"media_type": "tv", "selector": "network", "id": 4},
+        {"media_type": "tv", "selector": "network", "id": 332},
+        {"media_type": "tv", "selector": "network", "id": 3},
+        {"media_type": "tv", "selector": "network", "id": 1155},
+        {"media_type": "movie", "selector": "provider", "id": 38, "watch_region": "GB"}
+      ]
+    },
+    "ITV": {
+      "logo": "assets/ITV.png",
+      "logo_tint": "itv-lime",
+      "sources": [
+        {"media_type": "tv", "selector": "network", "id": 9},
+        {"media_type": "tv", "selector": "network", "id": 5871},
+        {"media_type": "movie", "selector": "provider", "id": 41, "watch_region": "GB"}
+      ]
+    },
+    "Channel 4": {
+      "logo": "assets/Channel-4.png",
+      "logo_tint": "original",
+      "sources": [
+        {"media_type": "tv", "selector": "network", "id": 26},
+        {"media_type": "movie", "selector": "provider", "id": 103, "watch_region": "GB"}
+      ]
+    },
+    "AMC": {
+      "logo": "assets/AMC.png",
+      "logo_tint": "white",
+      "sources": [
+        {"media_type": "tv", "selector": "network", "id": 174},
+        {"media_type": "tv", "selector": "network", "id": 4661},
+        {"media_type": "movie", "selector": "provider", "id": 526, "watch_region": "US"}
+      ]
+    },
+    "FX": {
+      "logo": "assets/FX.png",
+      "logo_tint": "white",
+      "sources": [
+        {"media_type": "tv", "selector": "network", "id": 88},
+        {"media_type": "tv", "selector": "network", "id": 1035},
+        {"media_type": "movie", "selector": "company", "id": 15990}
+      ]
+    }
+  }
+}

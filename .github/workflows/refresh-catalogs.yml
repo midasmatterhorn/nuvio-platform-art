@@ -6,7 +6,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: nuvio-catalog-refresh
+  # Shared with live-platforms.yml so the two publishing jobs cannot overlap.
+  group: nuvio-public-art-writes
   cancel-in-progress: false
 jobs:
   refresh:
@@ -28,7 +29,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add verified-catalogs/catalog/movie verified-catalogs/catalog-summary.json verified-catalogs-tr/catalog/movie
-          if ! git diff --cached --quiet; then
+          if ! git -c diff.renames=false diff --cached --quiet; then
             git commit -m 'Refresh verified Nuvio catalogs'
             git pull --rebase origin main
             git push origin HEAD:main
