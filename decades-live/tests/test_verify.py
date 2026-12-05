@@ -13,7 +13,8 @@ import cv2
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from decades_live.pipeline import DECADE_ORDER, cover_filename  # noqa: E402
-from decades_live.selection import COVERS_DIR, ORIGINALS_DIR  # noqa: E402
+from decades_live.selection import ORIGINALS_DIR  # noqa: E402
+from decades_live.testing import build_bootstrap_covers  # noqa: E402
 from decades_live.verify import verify_published_tree  # noqa: E402
 
 
@@ -21,41 +22,48 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def preserved_summary() -> dict:
-    return {
-        "version": 1,
-        "selection_source": "tmdb /trending/all/week",
-        "fallback": "none",
-        "profiles": {
-            "baran": {
-                "image_language": "en",
-                "files": {d: cover_filename(d) for d in DECADE_ORDER},
-            },
-            "nihal": {
-                "image_language": "en",
-                "files": {d: cover_filename(d) for d in DECADE_ORDER},
-            },
-        },
-        "decades": {
-            d: {
-                "action": "preserved",
-                "output_file": cover_filename(d),
-                "output_sha256": _sha(COVERS_DIR / cover_filename(d)),
-                "assignments": [],
-            }
-            for d in DECADE_ORDER
-        },
-    }
-
-
 class VerifyTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base = Path(tempfile.mkdtemp(prefix="decades-live-verify-"))
+        cls.bootstrap = build_bootstrap_covers(cls.base / "bootstrap")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.base, ignore_errors=True)
+
     def setUp(self):
-        self.base = Path(tempfile.mkdtemp(prefix="decades-live-verify-"))
         self.covers = self.base / "covers"
-        shutil.copytree(COVERS_DIR, self.covers)
+        shutil.copytree(self.bootstrap, self.covers)
 
     def tearDown(self):
-        shutil.rmtree(self.base, ignore_errors=True)
+        shutil.rmtree(self.covers, ignore_errors=True)
+
+    def preserved_summary(self) -> dict:
+        return {
+            "version": 1,
+            "selection_source": "tmdb /trending/all/week",
+            "fallback": "none",
+            "profiles": {
+                "baran": {
+                    "image_language": "en",
+                    "files": {d: cover_filename(d) for d in DECADE_ORDER},
+                },
+                "nihal": {
+                    "image_language": "en",
+                    "files": {d: cover_filename(d) for d in DECADE_ORDER},
+                },
+            },
+            "decades": {
+                d: {
+                    "action": "preserved",
+                    "output_file": cover_filename(d),
+                    "output_sha256": _sha(self.bootstrap / cover_filename(d)),
+                    "assignments": [],
+                }
+                for d in DECADE_ORDER
+            },
+        }
 
     def test_bootstrap_set_is_valid_without_a_summary(self):
         report = verify_published_tree(self.covers, originals_dir=ORIGINALS_DIR)
@@ -65,7 +73,7 @@ class VerifyTests(unittest.TestCase):
         self.assertGreater(report["passed"], 90)
 
     def test_summary_actions_must_match_disk(self):
-        summary = preserved_summary()
+        summary = self.preserved_summary()
         report = verify_published_tree(self.covers, originals_dir=ORIGINALS_DIR, summary=summary)
         self.assertTrue(report["ok"], report)
 
@@ -78,7 +86,7 @@ class VerifyTests(unittest.TestCase):
         )
 
     def test_non_trending_summary_is_rejected(self):
-        summary = preserved_summary()
+        summary = self.preserved_summary()
         summary["selection_source"] = "exhibit: not trending"
         report = verify_published_tree(self.covers, originals_dir=ORIGINALS_DIR, summary=summary)
         self.assertFalse(report["ok"])

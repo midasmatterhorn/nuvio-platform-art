@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import refresh  # noqa: E402
 from decades_live.pipeline import DECADE_ORDER, cover_filename  # noqa: E402
-from decades_live.selection import COVERS_DIR  # noqa: E402
+from decades_live.testing import build_bootstrap_covers  # noqa: E402
 from decades_live.verify import verify_published_tree  # noqa: E402
 from fixtures.fake_tmdb import FakeTMDBClient, FixturePosterSource  # noqa: E402
 
@@ -29,10 +29,19 @@ def _sha(path: Path) -> str:
 
 
 class RefreshEndToEndTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bootstrap_base = Path(tempfile.mkdtemp(prefix="decades-live-refresh-bootstrap-"))
+        cls.bootstrap = build_bootstrap_covers(cls.bootstrap_base / "bootstrap")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.bootstrap_base, ignore_errors=True)
+
     def setUp(self):
         self.base = Path(tempfile.mkdtemp(prefix="decades-live-refresh-"))
         self.covers = self.base / "covers"
-        shutil.copytree(COVERS_DIR, self.covers)
+        shutil.copytree(self.bootstrap, self.covers)
         self.reports = self.base / "reports"
         self.scratch = self.base / "scratch"
         self.rendered = self.base / "rendered"
