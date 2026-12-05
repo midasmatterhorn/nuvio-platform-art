@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "provenance": {
+    "source": "collection-10lar / folder-dc-* in remote-collections.json (Baran) and nihal-prepared-collections.json (Nihal)",
+    "preserved": [
+      "decade keys and release-date bounds",
+      "media types per decade (1930s and 1940s are movie-only)",
+      "vote-count floor of each decade's existing popularity source"
+    ],
+    "not_reproduced": [
+      "secondary vote_average.desc (\"Top Rated\") sources, because selection is weekly trending only",
+      "the open upper bound of the old 2020s filter; a decade ends on its final calendar day"
+    ],
+    "scan_note": "Live validation showed /trending/all/week has 500 pages. The selector scans adaptively up to that cap and only stops when both profiles reach 12 posters per decade after language filtering; sparse decades force the full scan."
+  },
+  "targets": {
+    "posters_per_decade": 12
+  },
+  "trending": {
+    "media": "all",
+    "window": "week",
+    "max_pages": 500
+  },
+  "request_policy": {
+    "max_workers": 8,
+    "min_interval_seconds": 0.05
+  },
+  "profiles": {
+    "baran": {
+      "poster_languages": ["en"],
+      "allow_untagged": false,
+      "subdir": ""
+    },
+    "nihal": {
+      "poster_languages": ["tr", "en"],
+      "allow_untagged": false,
+      "subdir": "tr"
+    }
+  },
+  "decades": [
+    {
+      "key": "1930s",
+      "start": "1930-01-01",
+      "end": "1939-12-31",
+      "media_types": ["movie"],
+      "vote_count_min": {"movie": 20},
+      "source_folder": "folder-dc-1930"
+    },
+    {
+      "key": "1940s",
+      "start": "1940-01-01",
+      "end": "1949-12-31",
+      "media_types": ["movie"],
+      "vote_count_min": {"movie": 20},
+      "source_folder": "folder-dc-1940"
+    },
+    {
+      "key": "1950s",
+      "start": "1950-01-01",
+      "end": "1959-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 5},
+      "source_folder": "folder-dc-1950"
+    },
+    {
+      "key": "1960s",
+      "start": "1960-01-01",
+      "end": "1969-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 5},
+      "source_folder": "folder-dc-1960"
+    },
+    {
+      "key": "1970s",
+      "start": "1970-01-01",
+      "end": "1979-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 5},
+      "source_folder": "folder-dc-1970"
+    },
+    {
+      "key": "1980s",
+      "start": "1980-01-01",
+      "end": "1989-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 10},
+      "source_folder": "folder-dc-1980"
+    },
+    {
+      "key": "1990s",
+      "start": "1990-01-01",
+      "end": "1999-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 10},
+      "source_folder": "folder-dc-1990"
+    },
+    {
+      "key": "2000s",
+      "start": "2000-01-01",
+      "end": "2009-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 20},
+      "source_folder": "folder-dc-2000"
+    },
+    {
+      "key": "2010s",
+      "start": "2010-01-01",
+      "end": "2019-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 20},
+      "source_folder": "folder-dc-2010"
+    },
+    {
+      "key": "2020s",
+      "start": "2020-01-01",
+      "end": "2029-12-31",
+      "media_types": ["movie", "tv"],
+      "vote_count_min": {"movie": 20, "tv": 20},
+      "source_folder": "folder-dc-2020"
+    }
+  ]
+}

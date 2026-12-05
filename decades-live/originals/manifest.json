@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "note": "Bootstrap published covers. Each PNG is a lossless, pixel-identical encoding of the corresponding original design cover; layout is untouched.",
+  "decades": [
+    {
+      "decade": "1930s",
+      "original_file": "folder-dc-1930.jpg",
+      "original_sha256": "51c80c17f1b740624d35eb6f874bc20be6c4ac29ebdd312267eacd61334fdead",
+      "original_pixels_sha256": "a7dff156c13d9f345b5e4eabf5644bcee1ace712364300ec99dd4ebd705473ec",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1930.png",
+      "cover_sha256": "79eb2c3e84891135dd1816c1148aa1342451abd7bdaebb2c6cb1226997536306",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1940s",
+      "original_file": "folder-dc-1940.jpg",
+      "original_sha256": "a937710bf39fb93765bdb3bbfb875855ea51736e4ed623f8c147bb4cf777fe4e",
+      "original_pixels_sha256": "bbab52b3b4826e3a3fbabf0035fae0c6b488a620f2f8899cf12e629d665fe7d2",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1940.png",
+      "cover_sha256": "b5b95d18b83c5f3ba9d88aeb14f316dc5ba22c9cbdd44577f9d76f638817b04a",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1950s",
+      "original_file": "folder-dc-1950.jpg",
+      "original_sha256": "433f2e363e40fad933c4c385fea1b9e8b3eb506b0c60b4bb790ad7e3e69f1822",
+      "original_pixels_sha256": "be2c7d09becf909f1a44d61b64ed7fb7f19aa207cd705b469bb4310d20ad6d9a",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1950.png",
+      "cover_sha256": "306c7d13fd487694d0bf46ba92afa82411e0651e3352102750fe22277f17b850",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1960s",
+      "original_file": "folder-dc-1960.jpg",
+      "original_sha256": "67a92d354d1ba83fabc2094022bc715117d4858b238a17c59667c1261f511e4c",
+      "original_pixels_sha256": "26f1a6a048918580cd985812c733161bae33b7980eb39b9af4741ed39857ebce",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1960.png",
+      "cover_sha256": "c4fdc8494108f82c02286c00f653940bd5295b743c78f66a3d209d3d01cf67b4",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1970s",
+      "original_file": "folder-dc-1970.jpg",
+      "original_sha256": "d18e34e48063698535d9ce3237fa72ce742a846efef02215e7e742948bb4dedf",
+      "original_pixels_sha256": "033cc967ce8c6125dfb6154082a2c7456ace2658ea3a175efb20e40c94efa0f8",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1970.png",
+      "cover_sha256": "9c4a42faf081bef6e3a21fa98dde9cc67352a79901cd3e6e0f16982e175939ec",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1980s",
+      "original_file": "folder-dc-1980.jpg",
+      "original_sha256": "748072eda2b6e5a5d6ce2ef4e4ea533f7d6b1bf35039c951424f1f9d47b171bc",
+      "original_pixels_sha256": "bd867516793e0cb4a6dc59abaa22e97f2c2ce5ba2b62e51e0decbc47974863b7",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1980.png",
+      "cover_sha256": "222062717542c1caf7a835d60827eabb748ca4eb688c82ad02585b489097a173",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "1990s",
+      "original_file": "folder-dc-1990.jpg",
+      "original_sha256": "54de42cf32117d72011fe6b22403bee6a66612962b1ef2a62618709f0678acf2",
+      "original_pixels_sha256": "4680f6c9e27bc16e89acd5f8f09f8931776855a2df17fae4a0403e991bde7b25",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-1990.png",
+      "cover_sha256": "f6471cb02c7888249613e2d76ecda0e2835b96b0710c9c0a61320c289ca17045",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "2000s",
+      "original_file": "folder-dc-2000.jpg",
+      "original_sha256": "b29cb0af51e18a8aa182b89c5d9c1310e8c3747ef3547743eaf2644cb71cb898",
+      "original_pixels_sha256": "c80adeb7b5d81411f34205a9de4a25d718f737fb0e84990999a2080ab1b5700f",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-2000.png",
+      "cover_sha256": "fed1039bacb4753e711c555128add9a1087fb4306b9fe1449756af5487b72e99",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "2010s",
+      "original_file": "folder-dc-2010.jpg",
+      "original_sha256": "812863a217aeac99439fabafe8f8748eb0115798a41ab28671fe32e3b44a2100",
+      "original_pixels_sha256": "7239958036e623ca2032d7252678ce71cd3a7385425eda0f0552b470a3d69d96",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-2010.png",
+      "cover_sha256": "b6f45e64a75c82971203fa5600c17fa0daa79b405c7794ea477d7a10d5b0e69e",
+      "pixels_identical_to_original": true
+    },
+    {
+      "decade": "2020s",
+      "original_file": "folder-dc-2020.jpg",
+      "original_sha256": "eb3b2ad58eb8efda0dbf72f6b14da22b7446c495ff2b97c1d670ae676d9b53b5",
+      "original_pixels_sha256": "c81742fecd30ad86811c14f008d4850cdba2558670bbb4ce602f08ac32095ee9",
+      "width": 700,
+      "height": 394,
+      "cover_file": "folder-dc-2020.png",
+      "cover_sha256": "5e641bde54d7da2f78daad117b610e0c00ccb81d02a113ae63f6de757e9e3fd8",
+      "pixels_identical_to_original": true
+    }
+  ]
+}

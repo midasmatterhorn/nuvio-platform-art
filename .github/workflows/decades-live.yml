@@ -1,0 +1,161 @@
+# Refresh the ten shared English decade covers.
+#
+# Install this file at .github/workflows/decades-live.yml in
+# midasmatterhorn/nuvio-platform-art and copy decades-live/ beside it.
+#
+# Every 12 hours the workflow selects posters from TMDB /trending/all/week only,
+# re-renders the four verified poster slots, keeps the published cover for any
+# decade without enough qualifying English posters, validates the entire set
+# against the original design covers, and commits only:
+#
+#   decades-live/covers/folder-dc-1930.png ... folder-dc-2020.png
+#
+# It never edits a Nuvio profile, never calls a Nuvio API and never force-pushes.
+#
+# Required repository secret: NUVIO_TMDB_API_KEY (the same REST key the other
+# published-art workflows use). It is exposed as TMDB_API_KEY only to the
+# refresh step and is never echoed or written to a report.
+
+name: Refresh decade covers
+
+on:
+  schedule:
+    # Every 12 hours at 00:47 and 12:47 UTC. Deliberately staggered after the
+    # other art workflows; GitHub may delay scheduled runs and every step is
+    # idempotent.
+    - cron: "47 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and validate without committing or publishing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with the other publishing workflows in this repository so two jobs
+  # cannot race each other's commits. The publish script also rebases and
+  # retries, so a run from another group still cannot overwrite remote work.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
+      DECADES_RENDER_DIR: ${{ runner.temp }}/decades-live-rendered
+      DECADES_LIVE_CACHE_DIR: ${{ runner.temp }}/decades-live-cache
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: decades-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement decades-live/requirements.txt
+
+      - name: Offline tests
+        run: python -m unittest discover -s decades-live/tests -v
+
+      - name: Validate the checked-in covers and mask geometry
+        run: |
+          python decades-live/validate_covers.py decades-live/covers \
+            --report "$DECADES_REPORT_DIR/pre-refresh-validation.json"
+
+      - name: Require the TMDB secret
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to refresh."
+            exit 1
+          fi
+
+      - name: Render, verify and install the decade covers
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          args=(
+            --covers-dir decades-live/covers
+            --report-dir "$DECADES_REPORT_DIR"
+            --scratch "$DECADES_LIVE_CACHE_DIR"
+            --save-rendered "$DECADES_RENDER_DIR"
+          )
+          if [ "${{ github.event.inputs.dry_run || 'false' }}" = "true" ]; then
+            args+=(--check)
+          fi
+          python decades-live/refresh.py "${args[@]}"
+
+      - name: Validate the on-disk published set
+        run: |
+          python decades-live/validate_covers.py decades-live/covers \
+            --report "$DECADES_REPORT_DIR/on-disk-validation.json"
+
+      - name: Show cover changes
+        run: git status --short -- decades-live/covers
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report_dir = Path(os.environ["DECADES_REPORT_DIR"])
+          status_path = report_dir / "status.json"
+          lines = ["### Decade covers", ""]
+          if status_path.is_file():
+              data = json.loads(status_path.read_text(encoding="utf-8"))
+              if data.get("ok"):
+                  lines.append(
+                      f"Replaced **{len(data.get('replaced', []))}**; "
+                      f"preserved **{len(data.get('preserved', []))}**; "
+                      f"installed **{len(data.get('installed', []))}**."
+                  )
+                  if data.get("preserved"):
+                      lines.append("")
+                      lines.append("Preserved (insufficient qualifying trending posters): "
+                                   + ", ".join(data["preserved"]))
+              else:
+                  lines.append("Refresh failed: " + str(data.get("error", "unknown error")))
+          else:
+              lines.append("No status report was written.")
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary.open("a", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Upload renders and reports for review
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: decade-covers-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            ${{ env.DECADES_RENDER_DIR }}/*.png
+            ${{ env.DECADES_REPORT_DIR }}/*.json
+            decades-live/covers/*.png
+
+      - name: Publish changed covers
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        env:
+          DECADES_SUMMARY: ${{ env.DECADES_REPORT_DIR }}/summary.json
+        run: bash decades-live/publish_covers.sh
