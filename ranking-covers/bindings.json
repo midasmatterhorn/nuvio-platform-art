@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "bindings": {
+    "folder-df5ec105-6952-4f81-a110-2c0e771636c3": {
+      "cover": "rotten-tomatoes",
+      "label": "Top Rated on Rotten Tomatoes",
+      "addon_id": "com.nuvio.verifiedcurations",
+      "catalog_id": "rt-top-250",
+      "kind": "repo_verified_catalog",
+      "path": "verified-catalogs/catalog/movie/rt-top-250.json",
+      "evidence": "The current Nuvio folder source is com.nuvio.verifiedcurations catalog rt-top-250. The catalog is read from the public repository's live verified-catalogs file on every run; it is refreshed there by refresh-catalogs.yml, so no stale copy is vendored in this package."
+    },
+    "folder-8ad4d8c4-5bee-4b47-b365-0063f7f40119": {
+      "cover": "metacritic",
+      "label": "Top Rated on Metacritic",
+      "addon_id": "com.stremlist.a41c568a2092365e",
+      "catalog_id": "wl-e81a30bd-d39b-4dda-8870-47737bfc04d8-movie",
+      "kind": "addon_catalog",
+      "evidence": "The source map and the Nuvio backup agree on this addon catalog id. The manifest URL can carry a private key and is supplied only through the repository secret NUVIO_STREMLIST_MANIFEST_URL at runtime."
+    }
+  }
+}

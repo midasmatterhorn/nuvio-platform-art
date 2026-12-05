@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "purpose": "poster inputs of the shipped critic ranking covers, captured from the same source URLs; TMDB bytes may be a later CDN encoding. References are vendored copies of the byte-identical Baran/Nihal shipped covers.",
+  "prepared_at": "2026-12-05T09:34:16Z",
+  "covers": {
+    "rotten-tomatoes": {
+      "folder_id": "folder-df5ec105-6952-4f81-a110-2c0e771636c3",
+      "label": "Top Rated on Rotten Tomatoes",
+      "catalog": {
+        "kind": "local_verified_catalog",
+        "catalog_id": "rt-top-250"
+      },
+      "posters": [
+        {
+          "position": 0,
+          "id": "tt0114709",
+          "name": "Toy Story",
+          "release": "1995",
+          "poster": "https://image.tmdb.org/t/p/w500/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/00.jpg",
+          "sha256": "3bc1da08a01a3bd680298f1d78b93dfa60cff4ac80edff6820b0dc63b1a558b4"
+        },
+        {
+          "position": 1,
+          "id": "tt0120363",
+          "name": "Toy Story 2",
+          "release": "1999",
+          "poster": "https://image.tmdb.org/t/p/w500/4rbcp3ng8n1MKHjpeqW0L7Fnpzz.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/01.jpg",
+          "sha256": "c150fd990fefeadce0e3fdbad06fcf5440e138b13032e2cf62bf874e85057c33"
+        },
+        {
+          "position": 2,
+          "id": "tt2425486",
+          "name": "Gloria",
+          "release": "2013",
+          "poster": "https://image.tmdb.org/t/p/w500/t1copJu3ecVx7zVCBA1o6z02WcZ.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/02.jpg",
+          "sha256": "731239b759a2b85bf64b036766265ace4acbdefd2380aabb52d8c4112f186e32"
+        },
+        {
+          "position": 3,
+          "id": "tt3892172",
+          "name": "Leave No Trace",
+          "release": "2018",
+          "poster": "https://image.tmdb.org/t/p/w500/sygnLx3sZV5P8M2dyaGRegHdEL1.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/03.jpg",
+          "sha256": "8b33be431752cd4bbda7d8f7489cfcd8880e6eb07659d6ea4d2d1c8b6f9f60b2"
+        },
+        {
+          "position": 4,
+          "id": "tt0032904",
+          "name": "The Philadelphia Story",
+          "release": "1940",
+          "poster": "https://image.tmdb.org/t/p/w500/dKUubjvxO78XDts6VP1Ggcp4R9O.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/04.jpg",
+          "sha256": "40c53e982eaaa43c8019964baec2bcec2794b12c5ea4531e3f36b05e6fe0caba"
+        },
+        {
+          "position": 5,
+          "id": "tt8508734",
+          "name": "His House",
+          "release": "2020",
+          "poster": "https://image.tmdb.org/t/p/w500/s6XxJEe4ovVTMgmGmKeO87OFANU.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/05.jpg",
+          "sha256": "4ed4e10ff8965b37134447f18585ec440dc1883272bae408ee3262f9c9cc5f53"
+        },
+        {
+          "position": 6,
+          "id": "tt32086077",
+          "name": "All We Imagine as Light",
+          "release": "2024",
+          "poster": "https://image.tmdb.org/t/p/w500/ruImrzB4POsrgwCMozmOBV67zs5.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/06.jpg",
+          "sha256": "7073b0a9c843e42f6f328d0489d3afcc62f8a1f95f27340f0eacfd2d4289dd28"
+        },
+        {
+          "position": 7,
+          "id": "tt17163970",
+          "name": "Wallace & Gromit: Vengeance Most Fowl",
+          "release": "2024",
+          "poster": "https://image.tmdb.org/t/p/w500/jUWFSBxTOiCinPdTOh3IDUXVemZ.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/07.jpg",
+          "sha256": "427c2b8d9d62cdea14d18adf808c159698a5178b0c7b4ec4bf79dbdc0dc45373"
+        },
+        {
+          "position": 8,
+          "id": "tt32083311",
+          "name": "On Becoming a Guinea Fowl",
+          "release": "2024",
+          "poster": "https://image.tmdb.org/t/p/w500/6lMOpD8XVLKaB5uCsJXt1Fo7XNh.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/08.jpg",
+          "sha256": "14d22e0418ad90717f6b2f09aedca37cfd4c89e359325ed0b0c079ee80ca4ccb"
+        },
+        {
+          "position": 9,
+          "id": "tt0266543",
+          "name": "Finding Nemo",
+          "release": "2003",
+          "poster": "https://image.tmdb.org/t/p/w500/eHuGQ10FUzK1mdOY69wF5pGgEf5.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/09.jpg",
+          "sha256": "64882d203f69d2f61cbbc0859f1a099407c42301e3d2a181e42c7ec4598d7e27"
+        },
+        {
+          "position": 10,
+          "id": "tt4925292",
+          "name": "Lady Bird",
+          "release": "2017",
+          "poster": "https://image.tmdb.org/t/p/w500/gl66K7zRdtNYGrxyS2YDUP5ASZd.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/10.jpg",
+          "sha256": "3c74bc6de4fef647b3044a3b53142b12f3eac958bd7fd7174759a6864c9f0f80"
+        },
+        {
+          "position": 11,
+          "id": "tt4468740",
+          "name": "Paddington 2",
+          "release": "2017",
+          "poster": "https://image.tmdb.org/t/p/w500/1OJ9vkD5xPt3skC6KguyXAgagRZ.jpg",
+          "file": "fixtures/posters/rotten-tomatoes/11.jpg",
+          "sha256": "2d2af18a816f82e05fa5980e0a7ad62620fb43a5c3b0d52d9f29570b98ee5e55"
+        }
+      ],
+      "reference": "fixtures/reference/baran-rotten-tomatoes.jpg"
+    },
+    "metacritic": {
+      "folder_id": "folder-8ad4d8c4-5bee-4b47-b365-0063f7f40119",
+      "label": "Top Rated on Metacritic",
+      "catalog": {
+        "kind": "addon_catalog",
+        "catalog_id": "wl-e81a30bd-d39b-4dda-8870-47737bfc04d8-movie",
+        "catalog_name": "Stremlist Metacritic All-time 90+"
+      },
+      "posters": [
+        {
+          "position": 0,
+          "id": "tt0071562",
+          "name": "The Godfather Part II",
+          "release": "1974-12-18T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BMDIxMzBlZDktZjMxNy00ZGI4LTgxNDEtYWRlNzRjMjJmOGQ1XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/00.jpg",
+          "sha256": "57f9b7a769c00120d87143a92de8ebd0f51c061366b8113672104fbab51ae791"
+        },
+        {
+          "position": 1,
+          "id": "tt0034583",
+          "name": "Casablanca",
+          "release": "1943-01-23T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BNWEzN2U1YTYtYTQyMS00NTVkLWE2NGQtZWFlMmM0MDNjMmRiXkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/01.jpg",
+          "sha256": "56eb04bbdb490948f5d0792cd0419a3c28e50b4dc9043b7e8f42cbddb191519c"
+        },
+        {
+          "position": 2,
+          "id": "tt0056172",
+          "name": "Lawrence of Arabia",
+          "release": "1962-12-16T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BYjY0YTQ1OTAtYjEyNy00NTQ4LThlMTQtM2QwYTVhYWFhNjU5XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/02.jpg",
+          "sha256": "8f6477582120952e31d56cd8649c28f6b02d05143f03d05f5f7057d42a7ee48f"
+        },
+        {
+          "position": 3,
+          "id": "tt0042876",
+          "name": "Rashomon",
+          "release": "1951-12-26T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BMTk1MDU5MjQ5NF5BMl5BanBnXkFtZTgwMDM2OTE4MzE@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/03.jpg",
+          "sha256": "0d1e5d1ceee59f32d1740e8859fe888e619e5e3fc5f5155d7d959b643a09157a"
+        },
+        {
+          "position": 4,
+          "id": "tt0053291",
+          "name": "Some Like It Hot",
+          "release": "1959-03-19T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZTllZDYyNjEtY2RmMS00NmJhLWI4ODAtMTQ0NWFiZTJhZjA0XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/04.jpg",
+          "sha256": "cb9418170de7775bff6a37d9014eb609667745f86c6aaac1ba6c89a9067161e5"
+        },
+        {
+          "position": 5,
+          "id": "tt0056217",
+          "name": "The Man Who Shot Liberty Valance",
+          "release": "1962-04-22T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BNjg0MDJjNmQtNmZhNS00YmEzLTlkNzktNGRmYWZkNjcwMjc4XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/05.jpg",
+          "sha256": "5a412c88a68a5116ddc62dd0024e4f579ae3f938b5a14a6abfc09d6298ad64b7"
+        },
+        {
+          "position": 6,
+          "id": "tt0037674",
+          "name": "Children of Paradise",
+          "release": "1946-11-15T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZjlmOWYxMzUtMzMwNy00ODg1LWFiYjEtMTA2ZmFkZDM4NWJkXkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/06.jpg",
+          "sha256": "a3b05b93e79c8dec00415fae017c497e0699fa02ccc43cc50007c95a41975c1c"
+        },
+        {
+          "position": 7,
+          "id": "tt0036868",
+          "name": "The Best Years of Our Lives",
+          "release": "1947-05-29T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BNTgxMzUyODQtMDJmZC00ZGMyLWI3MzAtZTYwYjBjZjFmMzIxXkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/07.jpg",
+          "sha256": "195b4e6d8dcff2a9264fc27167c43b141187d1a68d80705fd9f233254ec77584"
+        },
+        {
+          "position": 8,
+          "id": "tt0047296",
+          "name": "On the Waterfront",
+          "release": "1954-06-22T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZDJlYTM1ZGYtZTM4YS00MzFhLThiZjktYzQ0ZjAzMGYwZTU3XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/08.jpg",
+          "sha256": "0fbb04ac0befea83207f741acb603ad47e1a02ca585b48895d67185c34b6822d"
+        },
+        {
+          "position": 9,
+          "id": "tt0040897",
+          "name": "The Treasure of the Sierra Madre",
+          "release": "1948-01-24T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BOWM1YjFmODEtMWNhMC00YmI1LWI0Y2EtYzg0YTBhZWI4ODE3XkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/09.jpg",
+          "sha256": "4f377dc42ea0f0895744cd3a63ad10ad3e1b2b4276dece6c9fb4800e91efe585"
+        },
+        {
+          "position": 10,
+          "id": "tt0078788",
+          "name": "Apocalypse Now",
+          "release": "1979-08-15T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZDhiMTljYjYtODc1Yy00MmEwLTg2OTYtYmE1YTRmNDE4MmEwXkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/10.jpg",
+          "sha256": "ee45b64985cd9666290254209c5652e10c850b9d19b5428161704ea8ef0122fd"
+        },
+        {
+          "position": 11,
+          "id": "tt8613070",
+          "name": "Portrait of a Lady on Fire",
+          "release": "2020-02-14T00:00:00.000Z",
+          "poster": "https://m.media-amazon.com/images/M/MV5BZjJlYWJlYmMtNjMyMS00ZDgxLTlmNjAtOTJhMzBiZWM5N2VmXkEyXkFqcGc@._V1_.jpg",
+          "file": "fixtures/posters/metacritic/11.jpg",
+          "sha256": "a7673a3338c9be830fe72bf24a883ecb0b4d3d0d50c1b10f16eb3f0d92b11aaa"
+        }
+      ],
+      "reference": "fixtures/reference/baran-metacritic.jpg"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "folder_id": "folder-df5ec105-6952-4f81-a110-2c0e771636c3",
+    "labels": {
+      "1": "Top Rated on Rotten Tomatoes",
+      "2": "Rotten Tomatoes Puanı Yüksek"
+    },
+    "collections": {
+      "1": "New & Popular",
+      "2": "Yeni ve Popüler"
+    },
+    "sources": [
+      {
+        "type": "movie",
+        "genre": null,
+        "addonId": "com.nuvio.verifiedcurations",
+        "provider": "addon",
+        "catalogId": "rt-top-250"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-8ad4d8c4-5bee-4b47-b365-0063f7f40119",
+    "labels": {
+      "1": "Top Rated on Metacritic",
+      "2": "Metacritic Puanı Yüksek"
+    },
+    "collections": {
+      "1": "New & Popular",
+      "2": "Yeni ve Popüler"
+    },
+    "sources": [
+      {
+        "type": "movie",
+        "genre": null,
+        "addonId": "com.stremlist.a41c568a2092365e",
+        "provider": "addon",
+        "catalogId": "wl-e81a30bd-d39b-4dda-8870-47737bfc04d8-movie"
+      }
+    ]
+  }
+]

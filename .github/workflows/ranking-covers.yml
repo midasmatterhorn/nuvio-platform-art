@@ -1,0 +1,141 @@
+# Copy to .github/workflows/ranking-covers.yml in the public artwork repository.
+#
+# Every 12 hours this rebuilds the two shared English critic-ranking covers from
+# the real current sources and commits only those two JPEGs:
+#
+#   new-popular/rotten-tomatoes-v1.jpg
+#   new-popular/metacritic-v1.jpg
+#
+# Rotten Tomatoes is read from the repository's live
+# verified-catalogs/catalog/movie/rt-top-250.json produced by the catalog job.
+# Metacritic is read from the live addon catalog; its private URL exists only as
+# the repository secret NUVIO_STREMLIST_MANIFEST_URL.
+#
+# Release/type verification for year-only titles uses the repository secret
+# NUVIO_TMDB_API_KEY, exposed to the renderer as TMDB_API_KEY (the same secret
+# the other published-art workflows use).
+#
+# It never edits a Nuvio profile, never calls a Nuvio API, and never force-pushes.
+
+name: Refresh shared ranking covers
+
+on:
+  schedule:
+    # Every 12 hours at 00:07 and 12:07 UTC. GitHub may delay scheduled runs at
+    # busy times; the job is idempotent and never overlaps another writing job.
+    - cron: "7 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and validate without committing or publishing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with live-platforms.yml and refresh-catalogs.yml so the three
+  # publishing jobs cannot overlap and race each other's commits.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ranking-covers/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement ranking-covers/requirements.txt
+
+      - name: Offline tests
+        run: python -m unittest discover -s ranking-covers/tests -v
+
+      - name: Prove the design layer against the shipped covers
+        run: |
+          python ranking-covers/refresh.py reproduce \
+            --report-dir "$RUNNER_TEMP/ranking-covers-reports" \
+            --scratch-dir "$RUNNER_TEMP/ranking-covers-scratch"
+
+      - name: Validate the live sources and folder bindings
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          python ranking-covers/refresh.py --repo-root "$GITHUB_WORKSPACE" check-sources \
+            --report-dir "$RUNNER_TEMP/ranking-covers-reports"
+
+      - name: Report optional TMDB release metadata
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::warning::NUVIO_TMDB_API_KEY is not configured; same-year year-only titles will be excluded conservatively."
+          fi
+
+      - name: Require the private addon secret
+        env:
+          MANIFEST_URL: ${{ secrets.NUVIO_STREMLIST_MANIFEST_URL }}
+        run: |
+          if [ -z "${MANIFEST_URL:-}" ]; then
+            echo "::error::NUVIO_STREMLIST_MANIFEST_URL is not configured; refusing to guess a source."
+            exit 1
+          fi
+
+      - name: Render the shared English covers
+        env:
+          NUVIO_STREMLIST_MANIFEST_URL: ${{ secrets.NUVIO_STREMLIST_MANIFEST_URL }}
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          python ranking-covers/refresh.py --repo-root "$GITHUB_WORKSPACE" refresh \
+            --report-dir "$RUNNER_TEMP/ranking-covers-reports"
+
+      - name: Verify outputs, live catalog and secret hygiene
+        run: |
+          python ranking-covers/refresh.py --repo-root "$GITHUB_WORKSPACE" verify \
+            --report-dir "$RUNNER_TEMP/ranking-covers-reports"
+
+      - name: Independent pre-publish validation
+        run: |
+          python ranking-covers/validate_covers.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --report-dir "$RUNNER_TEMP/ranking-covers-reports"
+
+      - name: Show cover changes
+        run: git status --short -- new-popular
+
+      - name: Upload covers and evidence for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranking-covers-${{ github.run_id }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            new-popular/rotten-tomatoes-v1.jpg
+            new-popular/metacritic-v1.jpg
+            ${{ runner.temp }}/ranking-covers-reports/selection.json
+            ${{ runner.temp }}/ranking-covers-reports/verification.json
+            ${{ runner.temp }}/ranking-covers-reports/reproduction.json
+            ${{ runner.temp }}/ranking-covers-reports/source-check.json
+
+      - name: Publish changed covers
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        env:
+          RANKING_REPORT_DIR: ${{ runner.temp }}/ranking-covers-reports
+        run: bash ranking-covers/publish_covers.sh

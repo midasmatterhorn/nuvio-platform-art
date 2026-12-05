@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-05T16:15:56Z",
+  "font_path": "/System/Library/Fonts/Avenir Next.ttc",
+  "font_size": 70,
+  "font_index": 8,
+  "spacing": 0,
+  "pillow": "13.0.0",
+  "masks": {
+    "rotten-tomatoes": {
+      "file": "assets/title-rotten-tomatoes.png",
+      "sha256": "18600d7a4275d70547feaad8751fe833c9591950003c5c3416f4ce4ec2452c42",
+      "size": [
+        1400,
+        788
+      ],
+      "mode": "L"
+    },
+    "metacritic": {
+      "file": "assets/title-metacritic.png",
+      "sha256": "5f420bf8d09a66cd26e67018f891275dfa97b67251c9961781d868434771f18e",
+      "size": [
+        1400,
+        788
+      ],
+      "mode": "L"
+    }
+  },
+  "note": "Exact glyph coverage from Avenir Next Heavy. Proven pixel-identical to direct font drawing by tests."
+}
