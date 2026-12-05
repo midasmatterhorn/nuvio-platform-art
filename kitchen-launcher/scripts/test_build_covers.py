@@ -14,7 +14,7 @@ class SelectionTests(unittest.TestCase):
     def test_interleaves_films_and_series(self):
         films = ['F%d' % i for i in range(6)]
         series = ['S%d' % i for i in range(6)]
-        self.assertEqual(bc.interleave(films, series),
+        self.assertEqual(bc.interleave(films, series, 12),
                          ['F0', 'S0', 'F1', 'S1', 'F2', 'S2',
                           'F3', 'S3', 'F4', 'S4', 'F5', 'S5'])
 
@@ -22,26 +22,29 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(bc.interleave(['F0', 'F1'], [], 12), ['F0', 'F1'])
 
     def test_google_tv_is_disjoint_and_after_nuvio(self):
-        movies = [{'title': 'Film %02d' % i} for i in range(18)]
-        shows = [{'title': 'Show %02d' % i} for i in range(8)]
+        movies = [{'title': 'Film %02d' % i} for i in range(24)]
+        shows = [{'title': 'Show %02d' % i} for i in range(12)]
         nuvio, google_tv = bc.pick_tmdb_sets(movies, shows)
-        self.assertEqual(len(nuvio), 12)
+        self.assertEqual(len(nuvio), bc.NUVIO_TITLES)
         self.assertEqual(len(google_tv), 12)
         nuvio_titles = {item['title'] for item in nuvio}
         google_titles = {item['title'] for item in google_tv}
         self.assertTrue(nuvio_titles.isdisjoint(google_titles))
-        self.assertEqual(google_titles, {'Film %02d' % i for i in range(6, 18)})
+        half = bc.NUVIO_TITLES // 2
+        self.assertEqual(google_titles, {'Film %02d' % i for i in range(half, half + 12)})
+        self.assertEqual(len(nuvio_titles), bc.NUVIO_TITLES)   # no title repeats on the card
         # film, series, film, series ...
         self.assertTrue(nuvio[0]['title'].startswith('Film'))
         self.assertTrue(nuvio[1]['title'].startswith('Show'))
 
     def test_google_tv_never_repeats_a_title(self):
-        movies = ([{'title': 'Film %02d' % i} for i in range(6)]
+        half = bc.NUVIO_TITLES // 2
+        movies = ([{'title': 'Film %02d' % i} for i in range(half)]
                   + [{'title': 'Film 00'}]          # duplicate title
-                  + [{'title': 'Film %02d' % i} for i in range(6, 17)])
+                  + [{'title': 'Film %02d' % i} for i in range(half, half + 11)])
         nuvio, google_tv = bc.pick_tmdb_sets(movies, [])
         used = {item['title'] for item in nuvio}
-        self.assertEqual(len(used), 6)
+        self.assertEqual(len(used), half)
         self.assertFalse(used & {item['title'] for item in google_tv})
         self.assertNotIn('Film 00', [item['title'] for item in google_tv])
 

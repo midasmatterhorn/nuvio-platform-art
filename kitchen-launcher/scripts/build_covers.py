@@ -44,6 +44,7 @@ DESIGN_SIZE = (704, 800)
 EXPORT_ZOOM = 2.2
 MIN_TILES = 6
 NEED_TILES = 12
+NUVIO_TITLES = 20   # Nuvio's card shows small posters, so it carries more titles than the others
 MIN_BRIGHTNESS = 58
 MIN_COVER_BRIGHTNESS = 12
 
@@ -177,7 +178,7 @@ def fetch_json(url, timeout=20, attempts=3):
 # Selection logic (pure and unit-tested)
 # --------------------------------------------------------------------------
 
-def interleave(films, series, total=NEED_TILES):
+def interleave(films, series, total=NUVIO_TITLES):
     """film, series, film, series ... taking what exists."""
     result = []
     for i in range(total):
@@ -205,13 +206,14 @@ def dedupe_titles(items):
 
 
 def pick_tmdb_sets(movies, shows):
-    """Nuvio: 6 films interleaved with 6 series. Google TV: the next 12 films."""
+    """Nuvio: 10 films interleaved with 10 series. Google TV: the next 12 films."""
+    half = NUVIO_TITLES // 2
     films = dedupe_titles(movies)
     series = dedupe_titles(shows)
-    nuvio_films = films[:6]
-    nuvio = interleave(nuvio_films, series[:6], NEED_TILES)
+    nuvio_films = films[:half]
+    nuvio = interleave(nuvio_films, series[:half], NUVIO_TITLES)
     used = {_title_key(item) for item in nuvio_films}
-    google_tv = [item for item in films[6:18] if _title_key(item) not in used]
+    google_tv = [item for item in films[half:half + NEED_TILES] if _title_key(item) not in used]
     return nuvio, google_tv
 
 
@@ -437,8 +439,7 @@ def seed_tiles():
     films = ['seed://nuvio/%02d.jpg' % i for i in (0, 2, 4, 6, 8, 10)]
     series = ['seed://nuvio/%02d.jpg' % i for i in (1, 3, 5, 7, 9, 11)]
     return {
-        'nuvio': interleave(films, series, NEED_TILES),
-        'googletv': ['seed://googletv/%02d.jpg' % i for i in range(12)],
+        'nuvio': interleave(films, series, NEED_TILES),        'googletv': ['seed://googletv/%02d.jpg' % i for i in range(12)],
         'ytmusic': ['seed://music/%02d.jpg' % i for i in range(12)],
         'youtube': ['seed://yt/%02d.jpg' % i for i in range(12)],
     }
