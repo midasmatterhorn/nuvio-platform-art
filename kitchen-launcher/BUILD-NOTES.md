@@ -69,7 +69,7 @@ allow-listed hosts (`api.themoviedb.org`, `image.tmdb.org`,
 
 ## Workflow
 
-`.github/workflows/kitchen-covers.yml` runs every 12 hours (`23 */12 * * *`) and
+`.github/workflows/kitchen-covers.yml` runs every 6 hours (`23 */6 * * *`: 00:23, 06:23, 12:23, 18:23 UTC) and
 on `workflow_dispatch`. It installs Pillow + Playwright + Chromium, runs the
 unit tests, builds the covers with `NUVIO_TMDB_API_KEY` from repository secrets,
 then commits and pushes only `kitchen-launcher/covers`,

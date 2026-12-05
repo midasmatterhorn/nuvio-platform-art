@@ -1,7 +1,7 @@
 name: Refresh kitchen launcher covers
 on:
   schedule:
-    - cron: '23 */12 * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: write
