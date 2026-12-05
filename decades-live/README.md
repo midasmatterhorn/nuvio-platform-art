@@ -3,9 +3,11 @@
 Scheduled refresh for the ten Nuvio `Decades` folder covers (`folder-dc-1930` …
 `folder-dc-2020`). Weekly TMDB trending posters replace only the four verified
 poster tiles; the rest of each original cover — layout, left column, baked fade,
-title block and typography — is preserved pixel-for-pixel. Every decade without
-enough qualifying posters is published from the **original design cover**, not
-from a popularity fallback and not from the previous trending composite.
+title block and typography — is preserved pixel-for-pixel. A decade without
+enough qualifying posters keeps the **last successfully published cover**,
+copied byte-for-byte and re-validated; it never reverts a previously refreshed
+cover. The **original design cover** is used only at bootstrap, or when the
+published cover is missing or fails validation.
 
 The refresh entry point does not edit a Nuvio profile, call a Nuvio API, commit
 or push, and it never writes credentials. Git publication is isolated in
@@ -40,6 +42,11 @@ trending selection qualifies; after that, `covers/` is the live published set
 and its bytes change when a decade is replaced. The tests rebuild a bootstrap
 from `originals/` instead of assuming the live tree is still bootstrap.
 
+`refresh.py` reads that same live `covers/` directory while it renders. When a
+decade cannot be refreshed it copies the existing file to staging verbatim, so
+the next install sees no byte change for that decade and a sparse trending week
+can never downgrade a composite back to the original design cover.
+
 ## Selection contract
 
 - Source is **only** TMDB `/trending/all/week`; `fallback` is always `none`.
@@ -52,7 +59,27 @@ from `originals/` instead of assuming the live tree is still bootstrap.
   decade is preserved and no other decade is affected.
 - Of the twelve, the first four in trending order fill `snow → robin →
   dracula → disney`. Only those four slots are rendered.
-- Nothing is backfilled from another source; a sparse decade keeps its original art.
+- Nothing is backfilled from another source and nothing is popular-fallback.
+  A sparse decade keeps the cover already published; only a bootstrap run with
+  no published cover uses the original design art.
+
+## Preservation contract
+
+For a decade that cannot be refreshed, in order:
+
+1. the file `covers/folder-dc-YYYY.png` is read and **not decoded/re-encoded**;
+2. it must be a regular, non-symlinked PNG of exactly 700 × 394;
+3. every pixel outside the four verified masks and inside the baked fade must
+   equal the original design cover, and original title pixels must not fall in
+   a mask;
+4. when 1–3 pass, those exact bytes are written to staging and later installed
+   (they are already the published bytes, so the install is a no-op);
+5. when the file is missing or fails 2–3, the original design cover is
+   transcoded losslessly and used, with the rejection reason in the run report.
+
+The install layer also re-checks the observed hash of every reused cover, so a
+concurrent writer cannot be overwritten by a stale preserved copy. That check
+aborts the run; it does not publish anything.
 
 ## Layout guarantee
 
@@ -101,8 +128,9 @@ if the same file genuinely conflicts.
 3. Posters are downloaded only from `https://image.tmdb.org/t/p/…`, capped at
    12 MB, and validated as portrait, non-blank, decodable images.
 4. All ten covers are rendered into a private staging directory first. A
-   decade that fails any check is published as a lossless copy of its original
-   design cover; failures never abort other decades.
+   decade that fails any check keeps its last valid published cover byte-for-
+   byte (or the lossless original only at bootstrap); failures never abort other
+   decades and never revert a previously refreshed cover.
 5. An independent verifier re-checks the staged tree against the original
    covers without trusting the summary: exact file set, dimensions, masks, fade,
    titles, actions and hashes.
@@ -124,7 +152,7 @@ if the same file genuinely conflicts.
 python3 -m venv .venv
 .venv/bin/pip install -r decades-live/requirements.txt
 
-# Offline suite (85 tests, fixtures only, no key needed)
+# Offline suite (94 tests, fixtures only, no key needed)
 .venv/bin/python -m unittest discover -s decades-live/tests -v
 
 # Validate the checked-in published set
@@ -149,14 +177,16 @@ artifact. Reports are gitignored and never committed.
    verification, installation and git publication were tested offline with the
    deterministic TMDB fake and synthetic poster fixtures; the real transport is the
    same reviewed selector already used by `work/decades-live-refresh`.
-2. Sparse decades normally revert to the original design cover: live data had
-   only 4 qualifying titles for 1930s and 7 for 1940s, so those covers will
-   usually remain the bootstrap artwork. A decade that was replaced earlier also
-   reverts when it later drops below the threshold. That is the intended
-   fail-safe, not a bug.
+2. Sparse decades do **not** revert: 1930s and 1940s normally keep whatever
+   cover is already published (bootstrap original until a qualifying week).
+   A decade that was replaced earlier keeps that composite when it later drops
+   below the threshold. The original design cover is used only when no valid
+   published cover exists (bootstrap or a rejected file).
 3. Only four of the twelve selected titles are placed; the other eight are
    recorded in the run report but unused. Coverage is ~34.5 % of each cover
-   (34.2 % on 1970s), not the whole collage.
+   (34.2 % on 1970s), not the whole collage. See
+   `work/decades-preservation-fix/README.md` for the evidence on why the
+   remaining tiles cannot be added with the current verified masks.
 4. Posters are centre-cropped to each tile’s aspect. Unusually wide or tall
    posters can lose edge text; validation rejects only non-portrait, blank,
    undersized or undecodable images.

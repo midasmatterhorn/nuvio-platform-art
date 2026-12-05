@@ -35,7 +35,13 @@ from .masks import (
     masks_for,
     union_mask,
 )
-from .pipeline import DECADE_ORDER, cover_filename, original_filename
+from .pipeline import (
+    DECADE_ORDER,
+    PRESERVED_FROM_ORIGINAL,
+    PRESERVED_FROM_PUBLISHED,
+    cover_filename,
+    original_filename,
+)
 from .selection import ORIGINALS_DIR, TRENDING_SOURCE
 
 
@@ -176,12 +182,13 @@ def verify_published_tree(
                 record.get("output_sha256") == _sha256_file(path),
             )
             action = record.get("action")
-            check(
-                f"{decade}: summary action matches file content",
-                file_actions.get(name) == action,
-                f"summary={action} disk={file_actions.get(name)}",
-            )
+            preserved_from = record.get("preserved_from")
             if action == "replaced":
+                check(
+                    f"{decade}: summary action matches file content",
+                    file_actions.get(name) == "replaced",
+                    f"summary={action} disk={file_actions.get(name)}",
+                )
                 assignments = record.get("assignments", [])
                 check(
                     f"{decade}: four slot assignments in order",
@@ -193,9 +200,58 @@ def verify_published_tree(
                     all(a.get("poster_language") == "en" for a in assignments),
                 )
             elif action == "preserved":
+                # A preserved decade is either the untouched original design
+                # cover or the previously published cover copied verbatim. Both
+                # are legitimate; the outside-mask/fade/title checks above
+                # already proved the layout. Validate the declared provenance
+                # without trusting it.
                 check(
-                    f"{decade}: preserved cover pixels equal the original",
-                    file_actions.get(name) == "preserved",
+                    f"{decade}: preserved cover is original or the last published cover",
+                    file_actions.get(name) in {"preserved", "replaced"},
+                    f"disk={file_actions.get(name)}",
+                )
+                if preserved_from == PRESERVED_FROM_ORIGINAL:
+                    check(
+                        f"{decade}: original-preserved cover pixels equal the original",
+                        file_actions.get(name) == "preserved",
+                    )
+                    check(
+                        f"{decade}: original-preserved cover is a lossless transcode",
+                        record.get("byte_identical_to_source") is False
+                        and record.get("pixels_identical_to_source") is True,
+                    )
+                elif preserved_from == PRESERVED_FROM_PUBLISHED:
+                    check(
+                        f"{decade}: reused cover is byte-identical to its source",
+                        record.get("byte_identical_to_source") is True
+                        and record.get("source_sha256") == record.get("output_sha256"),
+                    )
+                    kind = record.get("published_cover_kind")
+                    check(
+                        f"{decade}: reused cover kind matches its pixels",
+                        (kind == "replaced-composite" and file_actions.get(name) == "replaced")
+                        or (kind == "original-equivalent" and file_actions.get(name) == "preserved"),
+                        f"kind={kind} disk={file_actions.get(name)}",
+                    )
+                elif preserved_from is None:
+                    # Backward-compatible with summaries written before the
+                    # published-cover preservation mode existed: only an
+                    # untouched original was ever labelled "preserved".
+                    check(
+                        f"{decade}: legacy preserved cover pixels equal the original",
+                        file_actions.get(name) == "preserved",
+                    )
+                else:
+                    check(
+                        f"{decade}: preserved cover declares a known provenance",
+                        False,
+                        preserved_from,
+                    )
+            else:
+                check(
+                    f"{decade}: summary action is replaced or preserved",
+                    False,
+                    action,
                 )
 
         text = json.dumps(summary, ensure_ascii=False).lower()

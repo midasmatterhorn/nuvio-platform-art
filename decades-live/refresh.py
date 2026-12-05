@@ -5,8 +5,10 @@ This is the only entry point the scheduled workflow calls. It:
 
 1. requires ``TMDB_API_KEY`` in the environment (never accepts it on the CLI);
 2. runs the vendored weekly-trending selector for both English profiles;
-3. renders every decade into a private staging directory, preserving any
-   decade whose trending selection is insufficient;
+3. renders every decade into a private staging directory. A decade whose
+   trending selection is insufficient keeps the cover already published,
+   copied byte-for-byte and re-validated; only at bootstrap is the original
+   design cover used;
 4. verifies the staged set independently against the original design covers;
 5. installs the set with rollback and concurrent-change detection unless
    ``--check`` is set;
@@ -27,6 +29,8 @@ from pathlib import Path
 from decades_live.images import ImageFetcher, resolve_scratch_dir
 from decades_live.pipeline import (
     DECADE_ORDER,
+    PRESERVED_FROM_ORIGINAL,
+    PRESERVED_FROM_PUBLISHED,
     PipelineError,
     expected_cover_names,
     render_published_set,
@@ -140,6 +144,7 @@ def main(argv: list[str] | None = None) -> int:
             staging_dir=staging,
             image_source=ImageFetcher(scratch),
             originals_dir=originals_dir,
+            published_dir=covers_dir,
             min_posters=args.min_posters,
             secret=secret,
         )
@@ -156,6 +161,16 @@ def main(argv: list[str] | None = None) -> int:
         status["preserved"] = [
             decade for decade in DECADE_ORDER if summary["decades"][decade]["action"] == "preserved"
         ]
+        status["preserved_from_published"] = [
+            decade
+            for decade in DECADE_ORDER
+            if summary["decades"][decade].get("preserved_from") == PRESERVED_FROM_PUBLISHED
+        ]
+        status["preserved_from_original"] = [
+            decade
+            for decade in DECADE_ORDER
+            if summary["decades"][decade].get("preserved_from") == PRESERVED_FROM_ORIGINAL
+        ]
         if not validation["ok"]:
             for entry in validation["checks"]:
                 if not entry["ok"]:
@@ -170,12 +185,18 @@ def main(argv: list[str] | None = None) -> int:
             for name in expected_cover_names():
                 (saved / name).write_bytes((staging / name).read_bytes())
 
+        reused_guards = {
+            summary["decades"][decade]["output_file"]: summary["decades"][decade]["source_sha256"]
+            for decade in DECADE_ORDER
+            if summary["decades"][decade].get("preserved_from") == PRESERVED_FROM_PUBLISHED
+        }
         result = install_staged(
             staging,
             covers_dir,
             expected_names=expected_cover_names(),
             backup_dir=backup,
             dry_run=bool(args.check),
+            require_current_sha256=reused_guards or None,
         )
         status["installed"] = result["installed"]
         status["changed"] = result["changed"]
@@ -200,6 +221,8 @@ def main(argv: list[str] | None = None) -> int:
                     "check": bool(args.check),
                     "replaced": status["replaced"],
                     "preserved": status["preserved"],
+                    "preserved_from_published": status.get("preserved_from_published", []),
+                    "preserved_from_original": status.get("preserved_from_original", []),
                     "installed": status["installed"],
                     "changed": status["changed"],
                     "validation_passed": status["validation_passed"],

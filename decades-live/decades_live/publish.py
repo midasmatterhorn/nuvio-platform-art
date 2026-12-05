@@ -18,7 +18,7 @@ import hashlib
 import os
 import shutil
 from pathlib import Path
-from typing import Sequence
+from typing import Mapping, Sequence
 
 
 class PublishError(RuntimeError):
@@ -89,11 +89,17 @@ def install_staged(
     expected_names: Sequence[str],
     backup_dir: str | Path | None = None,
     dry_run: bool = False,
+    require_current_sha256: Mapping[str, str] | None = None,
 ) -> dict:
     """Install all staged covers, or none of them.
 
     Returns a status dict. With ``dry_run`` it reports which files would change
     without touching the destination.
+
+    ``require_current_sha256`` guards covers that were reused from the published
+    tree during rendering: if the destination no longer holds the exact bytes
+    that were validated, the install aborts instead of overwriting a concurrent
+    update with a stale copy.
     """
     staging = Path(staging)
     destination = Path(destination)
@@ -102,6 +108,15 @@ def install_staged(
     _check_destination(destination)
 
     before = snapshot(destination, expected)
+    if require_current_sha256:
+        for name, expected_hash in require_current_sha256.items():
+            if name not in expected:
+                raise PublishError(f"unexpected concurrent-guard path: {name}")
+            if before.get(name) != expected_hash:
+                raise PublishError(
+                    f"published cover changed after it was validated: {name}; "
+                    "aborting without overwriting"
+                )
     staged_hashes = {name: sha256_file(staging / name) for name in expected}
     changed = [name for name in expected if before[name] != staged_hashes[name]]
 
