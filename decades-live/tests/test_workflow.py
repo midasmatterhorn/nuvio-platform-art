@@ -65,6 +65,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertIsNotNone(match)
         self.assertEqual(match.group(1), "47")
 
+    def test_runner_context_is_not_used_in_job_level_env(self):
+        # GitHub only allows the runner context inside a step; a job-level
+        # env expression fails workflow parsing on every runner (Linux too).
+        job_header = self.workflow.split("    steps:", 1)[0]
+        self.assertNotIn("${{ runner.", job_header)
+
 
 if __name__ == "__main__":
     unittest.main()

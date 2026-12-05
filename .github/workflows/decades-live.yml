@@ -45,10 +45,6 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
-      DECADES_RENDER_DIR: ${{ runner.temp }}/decades-live-rendered
-      DECADES_LIVE_CACHE_DIR: ${{ runner.temp }}/decades-live-cache
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -71,6 +67,8 @@ jobs:
         run: python -m unittest discover -s decades-live/tests -v
 
       - name: Validate the checked-in covers and mask geometry
+        env:
+          DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
         run: |
           python decades-live/validate_covers.py decades-live/covers \
             --report "$DECADES_REPORT_DIR/pre-refresh-validation.json"
@@ -87,6 +85,9 @@ jobs:
       - name: Render, verify and install the decade covers
         env:
           TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
+          DECADES_RENDER_DIR: ${{ runner.temp }}/decades-live-rendered
+          DECADES_LIVE_CACHE_DIR: ${{ runner.temp }}/decades-live-cache
         run: |
           args=(
             --covers-dir decades-live/covers
@@ -100,6 +101,8 @@ jobs:
           python decades-live/refresh.py "${args[@]}"
 
       - name: Validate the on-disk published set
+        env:
+          DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
         run: |
           python decades-live/validate_covers.py decades-live/covers \
             --report "$DECADES_REPORT_DIR/on-disk-validation.json"
@@ -109,6 +112,8 @@ jobs:
 
       - name: Write job summary
         if: always()
+        env:
+          DECADES_REPORT_DIR: ${{ runner.temp }}/decades-live-reports
         run: |
           python - <<'PY'
           import json
@@ -147,8 +152,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           path: |
-            ${{ env.DECADES_RENDER_DIR }}/*.png
-            ${{ env.DECADES_REPORT_DIR }}/*.json
+            ${{ runner.temp }}/decades-live-rendered/*.png
+            ${{ runner.temp }}/decades-live-reports/*.json
             decades-live/covers/*.png
 
       - name: Publish changed covers
@@ -157,5 +162,5 @@ jobs:
           (github.event_name != 'workflow_dispatch' ||
           github.event.inputs.dry_run != 'true')
         env:
-          DECADES_SUMMARY: ${{ env.DECADES_REPORT_DIR }}/summary.json
+          DECADES_SUMMARY: ${{ runner.temp }}/decades-live-reports/summary.json
         run: bash decades-live/publish_covers.sh
