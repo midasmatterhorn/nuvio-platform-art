@@ -94,7 +94,10 @@ def test_folder() -> dict:
         "folder_id": "folder-test",
         "file": "test-folder.jpg",
         "palette": [20, 30, 40],
-        "logo_asset": None,
+        # Use a checked-in network logo so this synthetic folder renders on
+        # Linux CI without the macOS-only Avenir Next font (real text folders
+        # always carry a checked-in label overlay).
+        "logo_asset": "assets/networks/13.png",
         "original_titles": ["A"],
         "sources": [list_source()],
     }
