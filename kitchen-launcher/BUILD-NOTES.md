@@ -43,7 +43,7 @@ cover) and `.last-run` (UTC ISO timestamp).
 | Nuvio | TMDB `/trending/movie/week` + `/trending/tv/week` (`NUVIO_TMDB_API_KEY`) | 6 films interleaved with 6 series, `w342` posters |
 | Google TV | the next 12 TMDB trending films after Nuvio's six | `w342` posters, never the same title as Nuvio |
 | YouTube Music | Apple Top Albums for `us,gb,de,jp,tr` (no key), scored `26 - rank` and deduped, then Deezer's global chart to fill | `600x600` Apple art; `cover_xl` from Deezer |
-| YouTube | fixed list of the 12 most-viewed music videos | `maxresdefault`, `hqdefault` fallback; thumbnails with mean brightness below 58 are dropped and replaced from the spares |
+| YouTube | Apple Top Music Videos for `us,gb,de,jp,tr` (no key), scored `26 - rank` and deduped; each entry is found on YouTube by logged-out search (the artist's own channel first, there the most watched upload; another channel only with a full title match and 200k+ views). YouTube's own trending and chart pages require a sign-in and cannot be read. Entries without a findable video, and dark thumbnails, are skipped; empty slots come from the fixed list of well-known music videos | `maxresdefault`, `hqdefault` fallback; thumbnails with mean brightness below 58 are dropped |
 
 TMDB's key is read from the environment and is never printed or logged; failed
 requests report only an exception type. Artwork is fetched only from the
