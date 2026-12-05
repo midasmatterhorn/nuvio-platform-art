@@ -33,10 +33,12 @@ URLs stable whether a decade is replaced or preserved.
 Both profiles (`baran`, `nihal`) should point at the **same ten URLs**. Setting
 them is a manual profile change and is intentionally out of scope here.
 
-The checked-in `covers/` set is the bootstrap: each PNG is a lossless,
+The package ships a bootstrap `covers/` set: each PNG is a lossless,
 pixel-identical encoding of the original design cover in `originals/`, recorded
 in `originals/manifest.json`. The first refresh replaces only the decades whose
-trending selection qualifies.
+trending selection qualifies; after that, `covers/` is the live published set
+and its bytes change when a decade is replaced. The tests rebuild a bootstrap
+from `originals/` instead of assuming the live tree is still bootstrap.
 
 ## Selection contract
 
@@ -164,9 +166,10 @@ artifact. Reports are gitignored and never committed.
    every pixel and invalidate the outside-mask guarantee.
 7. The 1970s Snow fix is the only per-cover geometry change; all other covers
    share the same four masks.
-8. The bootstrap PNGs are pixel-identical to the original JPEGs but not
-   byte-identical files. The originals are retained under `originals/` for
-   provenance and verification.
+8. The original bootstrap PNGs are pixel-identical to the original JPEGs but
+   not byte-identical files. The originals are retained under `originals/` for
+   provenance and verification; replaced live covers stay PNG and keep the
+   outside-mask guarantee.
 9. GitHub can delay scheduled runs, and disables schedules after long repository
    inactivity; a manual dispatch re-enables it. The job is idempotent.
 10. `raw.githubusercontent.com` may serve a cached copy briefly after a push, and
