@@ -1,0 +1,54 @@
+name: Refresh kitchen launcher covers
+on:
+  schedule:
+    - cron: '23 */12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kitchen-covers
+  cancel-in-progress: false
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and Playwright
+        run: pip install pillow playwright
+      - name: Install Chromium
+        run: playwright install --with-deps chromium
+      - name: Run unit tests
+        run: python3 -m unittest discover -s kitchen-launcher/scripts -p 'test_*.py'
+      - name: Build and validate covers
+        env:
+          NUVIO_TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: python3 kitchen-launcher/scripts/build_covers.py
+      - name: Publish changed covers
+        # Scheduled runs always use the default branch. A run started by hand from another branch
+        # stays on that branch, so the production folder is only ever changed by a scheduled run.
+        env:
+          BRANCH: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.ref_name }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kitchen-launcher/covers kitchen-launcher/.build-state.json kitchen-launcher/.last-run
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh kitchen launcher covers'
+            git pull --rebase origin "$BRANCH"
+            git push origin "HEAD:$BRANCH"
+          else
+            # Nothing changed in the artwork. Still commit the heartbeat so GitHub keeps the schedule on.
+            if git diff --quiet -- kitchen-launcher/.last-run; then
+              git add kitchen-launcher/.last-run
+              if ! git diff --cached --quiet; then
+                git commit -m 'Kitchen covers: refresh heartbeat'
+                git pull --rebase origin "$BRANCH"
+                git push origin "HEAD:$BRANCH"
+              fi
+            fi
+          fi

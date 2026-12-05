@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Tall covers (current card ratio ~2:3) and utility buttons in the same cover language, on a real-size home screen. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Covers and buttons</title>
+<style>
+  body { margin: 0; background: #0b0d11; color: #f5f6f8; font: 500 15px -apple-system, system-ui, sans-serif; }
+  .sheet { width: 1440px; padding: 36px 44px 30px; background: #101318; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  .sub { color: #9ea7b5; margin: 0 0 22px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 34px 0 12px; }
+  h2 span { color: #9ea7b5; font-weight: 400; margin-left: 10px; font-size: 15px; }
+  .strip { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .fig { display: flex; flex-direction: column; gap: 10px; }
+  .fig i { font-style: normal; color: #9ea7b5; font-size: 14px; }
+
+  /* ---------- a tall cover: 680 x 1010 ---------- */
+  .cover { position: relative; width: 704px; height: 800px; background: #000; overflow: hidden; flex: none; border-radius: 30px; }
+  .mark { position: absolute; left: 0; right: 0; top: 128px; display: flex; justify-content: center; align-items: center; gap: 18px; z-index: 3; }
+  .mark img { display: block; height: 92px; width: auto; }
+  .mark span { font-size: 86px; font-weight: 700; letter-spacing: -2.5px; color: #f5f6f8; white-space: nowrap; }
+  .mark.small span { font-size: 70px; }
+  .fan { position: absolute; transform: rotate(14deg); display: grid; gap: 22px; z-index: 1; }
+  .fan img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; background: #16181d; }
+  .cover .fan { left: -260px; top: 262px; width: 1200px; }
+  .fan.p { grid-template-columns: repeat(4, 204px); grid-auto-rows: 309px; }
+  .fan.s { grid-template-columns: repeat(4, 224px); grid-auto-rows: 224px; }
+  .fan.l { grid-template-columns: repeat(3, 250px); grid-auto-rows: 140px; }
+  .cover .fan.l { width: 1960px; }
+  .fade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, #000 0, #000 32%, rgba(0,0,0,.6) 40%, rgba(0,0,0,0) 50%); pointer-events: none; }
+
+  /* wordmark tiles: a site, a service or a setting typeset on its colour */
+  .t { display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: #fff; padding: 8%; box-sizing: border-box; line-height: 1.05; letter-spacing: -.02em; overflow: hidden; }
+  .t.caps { text-transform: uppercase; letter-spacing: .04em; font-size: 27px; }
+  .t.word { font-size: 30px; }
+  .t.set { font-size: 26px; font-weight: 600; color: #e8ebf0; background: #1b1f27; flex-direction: column; gap: 12px; }
+  .t.set em { font-style: normal; width: 58px; height: 30px; border-radius: 15px; background: #3a4150; position: relative; }
+  .t.set em.on { background: #8fb4e8; } .t.set em.on::after { left: 30px; background: #0f1217; } .t.set em::after { content: ''; position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 12px; background: #fff; }
+  .t.file { flex-direction: column; gap: 8px; background: #f1f3f6; color: #1b1f27; font-size: 22px; }
+  .t.file b { padding: 4px 12px; border-radius: 6px; color: #fff; font-size: 20px; }
+
+  /* real app icons composed from their layers */
+  .appic { position: relative; border-radius: 22%; overflow: hidden; background: #fff; }
+  .appic img { position: absolute; inset: -25%; width: 150%; height: 150%; object-fit: contain; }
+  .appic img.flat { inset: 0; width: 100%; height: 100%; }
+
+  /* ---------- a utility button cover: 660 x 288 ---------- */
+  .btn { position: relative; width: 660px; height: 288px; background: #000; overflow: hidden; flex: none; border-radius: 44px; }
+  .btn .bmark { position: absolute; left: 40px; top: 0; bottom: 0; display: flex; align-items: center; gap: 18px; z-index: 3; }
+  .btn .bmark .appic { width: 104px; height: 104px; flex: none; }
+  .btn.stack .bmark { flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; }
+  .btn.stack .bmark span { font-size: 64px; }
+  .btn.stack .bmark .appic { width: 96px; height: 96px; }
+  .btn .bmark span { font-size: 50px; font-weight: 600; letter-spacing: -.5px; white-space: nowrap; }
+  .btn .fan { left: var(--fanLeft, 440px); top: var(--fanTop, 26px); width: 620px; grid-template-columns: repeat(6, 104px); grid-auto-rows: 104px; gap: 12px; }
+  .btn .fade { z-index: 2; background: linear-gradient(90deg, #000 0, #000 64%, rgba(0,0,0,0) 80%); }
+  .btn .t.caps { font-size: 21px; } .btn .t.word { font-size: 23px; } .btn .t.set { font-size: 19px; gap: 8px; } .btn .t.set em { width: 48px; height: 25px; } .btn .t.set em::after { width: 19px; height: 19px; } .btn .t.set em.on::after { left: 25px; }
+  .btn .t.file { font-size: 17px; gap: 6px; } .btn .t.file b { font-size: 15px; padding: 2px 9px; }
+  .btn .fan.wide { left: var(--fanLeft, 400px); width: 760px; grid-template-columns: repeat(5, 180px); grid-auto-rows: 118px; gap: 14px; }
+  .btn:has(.fan.wide) .fade { background: linear-gradient(90deg, #000 0, #000 40%, rgba(0,0,0,0) 56%); }
+  .btn .fan.wide img { border-radius: 12px; }
+  .btn .fan .appic { width: 100%; height: 100%; border-radius: 14px; }
+  .btn .fan img { border-radius: 12px; }
+
+  /* ---------- home screen at 1 dp = 1 px (1205 x 753) ---------- */
+  .home { position: relative; width: 1205px; height: 753px; margin-top: 8px; padding: 20px 44px 12px; box-sizing: border-box; border-radius: 14px; background: #0d0f14; overflow: hidden; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .clock { font-size: 84px; font-weight: 300; line-height: 1.05; letter-spacing: -1px; }
+  .date { font-size: 20px; margin-top: 4px; color: #e8ebf0; }
+  .status { color: #9ea7b5; font-size: 15px; display: flex; gap: 14px; align-items: center; margin-top: 18px; }
+  .cards { display: flex; gap: 16px; height: 403px; margin-top: 22px; margin-bottom: 18px; }
+  .card { flex: 1; position: relative; }
+  .card .cover { zoom: .5057; }
+  .utils { display: flex; gap: 12px; height: 96px; }
+  .util { flex: 1.12; position: relative; } .util.first { flex: .82; }
+  .util .btn { zoom: .345; height: 344px; --fanTop: 54px; }
+  .util:has(.fan.wide) .btn { --fanLeft: 300px; }
+  .util.first .btn { zoom: .2027; height: 472px; --fanTop: 118px; --fanLeft: 400px; }
+  .alt .home { margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <h1>Original layout: three tall covers, five cover-style buttons below</h1>
+  <p class="sub">Covers match the real card size (about 356 x 404 dp). Artwork is current and popular: this week's trending films and series (Nuvio), most-viewed music videos (YouTube), current albums (YouTube Music), different trending films (Google TV), real Play Store app icons, real site logos.</p>
+
+  <h2>Media covers<span>wordmark in the upper third, fan of real artwork below</span></h2>
+  <div class="strip" id="covers"></div>
+
+  <h2>Buttons<span>each fan is made of things that belong to that app</span></h2>
+  <div class="strip" id="buttons"></div>
+
+  <h2>On the home screen<span>real size, 1205 x 753 dp</span></h2>
+  <div class="home" id="home"></div>
+</div>
+<script>
+  const I = '../src/icons/', A = 'assets/';
+  const tile = (cls, style, html) => `<div class="t ${cls}" style="${style}">${html}</div>`;
+  const fan = (cls, n, src) => `<div class="fan ${cls}">${Array.from({ length: n }, (_, i) => src(i)).join('')}</div>`;
+
+  // real app icon composed from its layers
+  const layers = {
+    nuvio: ['nuvio.png|flat'], youtube: ['youtube-bg.png', 'youtube-fg.png'], ytmusic: ['ytmusic-bg.png', 'ytmusic-fg.png'], googletv: ['googletv.png|flat'],
+    files: ['myfiles-bg.png', 'myfiles-fg.png'], chrome: ['playstore-bg.webp', 'chrome-fg.webp'], playstore: ['playstore-bg.webp', 'playstore-fg.webp'], settings: ['settings-bg.webp', 'settings-fg.webp'],
+  };
+  const appic = (k, style = '') => `<div class="appic" style="background:#fff;${style}">${layers[k].map(l => { const [f, c] = l.split('|'); return `<img class="${c || ''}" src="${I}${f}">`; }).join('')}</div>`;
+
+  const media = {
+    nuvio: { name: 'Nuvio', mark: `<img src="${I}nuvio.png"><span>Nuvio</span>`, fan: fan('p', 32, i => `<img src="current/nuvio/${String(i % 12).padStart(2, '0')}.jpg">`) },
+    youtube: { name: 'YouTube', mark: `<img src="${A}logo/YouTube_full-color_icon_(2017).png"><span>YouTube</span>`, fan: fan('l', 36, i => `<img src="current/yt2/${String(i % 12).padStart(2, '0')}.jpg">`) },
+    ytmusic: { name: 'YouTube Music', mark: `<img src="${A}logo/YouTube_Music_icon_2024.png"><span>Music</span>`, fan: fan('s', 32, i => `<img src="current/music/${String(i % 12).padStart(2, '0')}.jpg">`) },
+    googletv: { name: 'Google TV', small: true, mark: `<img src="${I}googletv.png" style="border-radius:22%;height:104px;width:104px;object-fit:cover"><span>Google TV</span>`,
+      fan: fan('s', 20, i => { const s = [['NETFLIX', '#e50914'], ['Disney+', '#0b1437'], ['Prime Video', '#00050d'], ['MAX', '#0b0b0f'], ['Paramount+', '#0037c5'], ['apple tv', '#111'], ['hulu', '#0b0c0f'], ['Crunchyroll', '#f47521'], ['blutv', '#ffc907'], ['TOD', '#1a1200'], ['MUBI', '#0a0a0a'], ['tabii', '#e30613']][i % 12]; return tile('caps', `background:${s[1]};${s[1] === '#ffc907' ? 'color:#111' : ''}`, s[0]); }) },
+  };
+  const gtTiles = i => { const t = [['NETFLIX', '#e50914'], ['Disney+', '#0b1437'], ['Prime Video', '#00050d'], ['MAX', '#0b0b0f'], ['Paramount+', '#0037c5'], ['apple tv', '#111'], ['hulu', '#0b0c0f'], ['Crunchyroll', '#f47521'], ['blutv', '#ffc907'], ['TOD', '#1a1200'], ['MUBI', '#0a0a0a'], ['tabii', '#e30613']][i % 12]; return tile('caps', `background:${t[1]};${t[1] === '#ffc907' ? 'color:#111' : ''}`, t[0]); };
+  const cover = k => `<div class="cover"><div class="mark ${media[k].small ? 'small' : ''}">${media[k].mark}</div>${media[k].fan}<div class="fade"></div></div>`;
+
+  const gridIcon = `<img src="../iconpack/symbols/allapps.svg" style="inset:14%;width:72%;height:72%">`;
+  const buttons = [
+    ['allapps', 'Tüm uygulamalar', 'real app icons', `<div class="appic" style="background:#272b33">${gridIcon}</div>`, fan('', 18, i => appic(['googletv', 'youtube', 'ytmusic', 'nuvio', 'files', 'chrome', 'playstore', 'settings'][i % 8]))],
+    ['files', 'Dosyalarım', 'files', appic('files'), fan('', 18, i => { const f = [['PDF', '#e5252a'], ['JPG', '#1a9c5b'], ['DOCX', '#2b579a'], ['ZIP', '#c9852a'], ['MP4', '#7a3ff2'], ['MP3', '#e39a6a'], ['XLSX', '#217346'], ['APK', '#3a4150']][i % 8]; return tile('file', '', `${f[0]}<b style="background:${f[1]}">Aa</b>`); })],
+    ['chrome', 'Chrome', 'websites', appic('chrome'), fan('', 18, i => { const k = i % 8; const small = { 4: ['Gmail', '#fff', '#111'], 5: ['Amazon', '#fff', '#111'], 7: ['GitHub', '#111', '#fff'] }[k]; return small ? tile('word', `background:${small[1]};color:${small[2]};font-size:23px`, `<span style="display:flex;flex-direction:column;align-items:center;gap:10px"><img src="current/chrome/${String(k).padStart(2, '0')}.png" style="width:64px;height:64px;object-fit:contain">${small[0]}</span>`) : `<img src="current/chrome/${String(k).padStart(2, '0')}.png" style="object-fit:contain;background:#fff;border-radius:22%">`; })],
+    ['googletv', 'Google TV', 'streaming services', `<div class="appic"><img class="flat" src="${I}googletv.png"></div>`, fan('wide', 18, i => `<img src="current/googletv/${String(i % 12).padStart(2, '0')}.jpg" style="object-fit:cover;object-position:center 18%">`)],
+    ['playstore', 'Google Play', 'what the store offers', appic('playstore'), fan('', 18, i => `<img src="current/playstore/${String(i % 9).padStart(2, '0')}.png" style="object-fit:contain;background:#fff;border-radius:22%">`)],
+  ];
+  const button = ([k, name, , icon, f]) => `<div class="btn ${k === 'allapps' ? 'stack' : ''}"><div class="bmark">${icon}<span>${name}</span></div>${f}<div class="fade"></div></div>`;
+
+  const L = n => `<div class="fig"><i>${n}</i>`;
+  document.getElementById('covers').innerHTML = ['nuvio', 'youtube', 'ytmusic', 'googletv'].map(k => `${L(media[k].name)}${cover(k)}</div>`).join('');
+  document.getElementById('buttons').innerHTML = buttons.map(b => `${L(b[2])}${button(b)}</div>`).join('');
+
+  const lastCovers = document.getElementById('covers'), lastButtons = document.getElementById('buttons');
+  const header = `<div class="top"><div><div class="clock">09:04</div><div class="date">Cumartesi, 6 Aralık</div></div><div class="status"><span>Wi‑Fi</span><span>%84 · şarj oluyor</span></div></div>`;
+  document.getElementById('home').innerHTML = header +
+    `<div class="cards">${['nuvio', 'youtube', 'ytmusic'].map(k => `<div class="card">${cover(k)}</div>`).join('')}</div>
+     <div class="utils">${buttons.map((b, i) => `<div class="util ${i === 0 ? 'first' : ''}">${button(b)}</div>`).join('')}</div>`;
+
+// Render hook: ?k=<key>&z=<zoom> shows one artwork alone with square corners, for exporting a PNG.
+if (location.search) {
+  const q = new URLSearchParams(location.search);
+  const key = q.get('k'), z = parseFloat(q.get('z') || '1');
+  const el = key === 'nuvio' || key === 'youtube' || key === 'ytmusic' ? lastCovers.querySelector('.fig:nth-child(' + (['nuvio', 'youtube', 'ytmusic'].indexOf(key) + 1) + ') .cover')
+    : lastButtons.querySelector('.fig:nth-child(' + (['allapps', 'files', 'chrome', 'googletv', 'playstore', 'settings'].indexOf(key) + 1) + ') .btn');
+  document.body.innerHTML = ''; document.body.style.background = '#000';
+  el.style.borderRadius = '0'; el.style.zoom = z;
+  if (q.get('w')) el.style.width = q.get('w') + 'px';
+  if (q.get('h')) el.style.height = q.get('h') + 'px';
+  if (q.get('ft')) el.style.setProperty('--fanTop', q.get('ft') + 'px');
+  if (q.get('fl')) el.style.setProperty('--fanLeft', q.get('fl') + 'px');
+  document.body.appendChild(el);
+  document.title = 'art:' + key;
+}
+</script>
+</body>
+</html>

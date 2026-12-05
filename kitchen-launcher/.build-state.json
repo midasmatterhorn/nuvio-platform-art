@@ -1,0 +1,58 @@
+{
+  "nuvio": [
+    "seed://nuvio/00.jpg",
+    "seed://nuvio/01.jpg",
+    "seed://nuvio/02.jpg",
+    "seed://nuvio/03.jpg",
+    "seed://nuvio/04.jpg",
+    "seed://nuvio/05.jpg",
+    "seed://nuvio/06.jpg",
+    "seed://nuvio/07.jpg",
+    "seed://nuvio/08.jpg",
+    "seed://nuvio/09.jpg",
+    "seed://nuvio/10.jpg",
+    "seed://nuvio/11.jpg"
+  ],
+  "youtube": [
+    "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/kJQP7kiw5Fk/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/RgKAFK5djSk/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/OPf0YbXqDm0/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/YQHsXMglC9A/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/CevxZvSJLk8/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/nfWlot6h_JM/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/hT_nvWreIhg/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/09R8_2nJtjg/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/JGwWNGJdvx8/hqdefault.jpg",
+    "https://i.ytimg.com/vi/kXYiU_JCYtU/maxresdefault.jpg",
+    "https://i.ytimg.com/vi/j5-yKhDd64s/maxresdefault.jpg"
+  ],
+  "ytmusic": [
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/1d/1b/f9/1d1bf9b1-44c6-9a6c-6ffb-c158488c06ce/26UMGIM39303.rgb.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/31/c0/3631c09b-428c-59d9-f2a0-7b93ff0d24a2/196874787007.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/21/ba/ce/21bacef9-f185-20d8-6be0-dc5becd7940d/075679545190.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b5/64/30/b56430c1-aafb-4af5-0f29-f278c02d2093/093624826903.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f9/aa/69/f9aa6992-40ca-a756-85ca-b27c48f7c720/26UMGIM02802.rgb.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/35/b9/06/35b90629-a873-14f8-4789-ffc324960038/26UMGIM63614.rgb.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/cc/da/d9ccdae5-6251-b671-dbf3-5b0508dc52ad/26UM1IM13923.rgb.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/51/38/e9/5138e99a-5a56-3c55-4304-29fde4a47dff/4711720353227.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/20/72/ad/2072ad2a-ca61-b326-374e-fd290159a984/886447389782.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/82/02/33/820233c2-db70-976c-3244-1c7fc1ea0e48/26UM1IM35069.rgb.jpg/600x600bb.jpg",
+    "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/4a/16/194a16c4-9aa7-3292-b967-a7545adb1552/196875011347.jpg/600x600bb.jpg"
+  ],
+  "googletv": [
+    "seed://googletv/00.jpg",
+    "seed://googletv/01.jpg",
+    "seed://googletv/02.jpg",
+    "seed://googletv/03.jpg",
+    "seed://googletv/04.jpg",
+    "seed://googletv/05.jpg",
+    "seed://googletv/06.jpg",
+    "seed://googletv/07.jpg",
+    "seed://googletv/08.jpg",
+    "seed://googletv/09.jpg",
+    "seed://googletv/10.jpg",
+    "seed://googletv/11.jpg"
+  ]
+}

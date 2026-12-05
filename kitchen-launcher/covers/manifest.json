@@ -1,0 +1,22 @@
+{
+  "version": "202612050854",
+  "generatedAt": "2026-12-05T08:54:45Z",
+  "covers": {
+    "nuvio": {
+      "file": "nuvio.png",
+      "sha256": "6ddd1fa9176bcd6fec1709604cb807c6eb973c47e1bdd7e98eec6fdc18d90154"
+    },
+    "youtube": {
+      "file": "youtube.png",
+      "sha256": "a6c1f408dc2b61bfb6cee86cfad0fcbcbd832fc13bd6f85dfacd59a7b15d99a7"
+    },
+    "ytmusic": {
+      "file": "ytmusic.png",
+      "sha256": "c8035bbe1dcc18a6aaa47f37528e2e5ee915dd1a58eb008a3d5429210160ccf2"
+    },
+    "googletv": {
+      "file": "googletv.png",
+      "sha256": "ef5fb0f479e6175be5c82e5b727719dbb44c9abcd6d418ab7e418803280ffda6"
+    }
+  }
+}
