@@ -48,13 +48,19 @@ NUVIO_TITLES = 20   # Nuvio's card shows small posters, so it carries more title
 MIN_BRIGHTNESS = 58
 MIN_COVER_BRIGHTNESS = 12
 
-# Fixed artwork list: the twelve most-viewed music videos, plus spares used only
-# when a thumbnail is too dark for the black card.
+# Fallback artwork only: twelve well-known music videos, plus spares, used when the chart
+# cannot be read or when a charting video has no usable thumbnail.
 YOUTUBE_IDS = ('dQw4w9WgXcQ', 'kJQP7kiw5Fk', 'RgKAFK5djSk', 'OPf0YbXqDm0',
                'YQHsXMglC9A', 'CevxZvSJLk8', 'nfWlot6h_JM', '60ItHLz5WEA',
                'hT_nvWreIhg', '09R8_2nJtjg', 'JGwWNGJdvx8', 'fJ9rUzIMcZQ')
 YOUTUBE_EXTRA_IDS = ('kXYiU_JCYtU', 'j5-yKhDd64s', 'y6120QOlsfU')
 YOUTUBE_HOST = 'i.ytimg.com'
+# YouTube's own trending and chart pages answer "sign in" to anything not logged in, so the
+# YouTube cover follows Apple's Top Music Videos chart and finds each video on YouTube by search.
+YOUTUBE_SEARCH_HOST = 'www.youtube.com'
+YOUTUBE_SEARCH_FILTER = 'EgIQAQ=='   # type: video
+BROWSER_USER_AGENT = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
+                      'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36')
 
 APPLE_COUNTRIES = ('us', 'gb', 'de', 'jp', 'tr')
 
@@ -64,6 +70,7 @@ ALLOWED_HOSTS = frozenset({
     'rss.marketingtools.apple.com',
     'api.deezer.com',
     YOUTUBE_HOST,
+    YOUTUBE_SEARCH_HOST,
 })
 # Apple and Deezer serve artwork from rotating CDN subdomains.
 ALLOWED_HOST_SUFFIXES = ('mzstatic.com', 'dzcdn.net')
@@ -141,18 +148,20 @@ class SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def _open(url, timeout):
+def _open(url, timeout, browser=False):
     check_url(url)
     opener = urllib.request.build_opener(SafeRedirectHandler)
-    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT})
+    headers = {'User-Agent': BROWSER_USER_AGENT, 'Accept-Language': 'en-US,en;q=0.9'} \
+        if browser else {'User-Agent': USER_AGENT}
+    req = urllib.request.Request(url, headers=headers)
     return opener.open(req, timeout=timeout)
 
 
-def fetch_bytes(url, timeout=20, attempts=3):
+def fetch_bytes(url, timeout=20, attempts=3, browser=False):
     last = None
     for attempt in range(attempts):
         try:
-            with _open(url, timeout) as response:
+            with _open(url, timeout, browser=browser) as response:
                 data = response.read(30 * 1024 * 1024 + 1)
             if len(data) > 30 * 1024 * 1024:
                 raise ValueError('Response too large')
@@ -330,12 +339,13 @@ def tmdb_trending(kind, api_key):
     return items
 
 
-def apple_rankings(countries=APPLE_COUNTRIES):
+def apple_rankings(countries=APPLE_COUNTRIES, kind='albums'):
+    """kind: 'albums' or 'music-videos'. A country that fails is skipped."""
     rankings = {}
 
     def one(country):
         url = ('https://rss.marketingtools.apple.com/api/v2/%s/music/'
-               'most-played/25/albums.json' % country)
+               'most-played/25/%s.json' % (country, kind))
         data = fetch_json(url)
         return country, ((data.get('feed') or {}).get('results') or [])
 
@@ -350,7 +360,7 @@ def apple_rankings(countries=APPLE_COUNTRIES):
             if rows:
                 rankings[country] = rows
     if not rankings:
-        raise SourceError('Apple returned no album charts')
+        raise SourceError('Apple returned no %s charts' % kind)
     return rankings
 
 
@@ -419,16 +429,239 @@ def youtube_tiles(fetch=fetch_bytes, need=NEED_TILES):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(one, video_id) for video_id in ids]
         candidates = []
+        skipped = 0
         for future in futures:
             try:
                 candidates.append(future.result())
-            except Exception as exc:  # noqa: BLE001 - one bad id must not stop us
-                print('YouTube: skipped a thumbnail (' + type(exc).__name__ + ')')
+            except Exception:  # noqa: BLE001 - one bad id must not stop us
+                skipped += 1
+    if skipped:
+        print('YouTube: skipped %d fixed-list thumbnails' % skipped)
     candidates.sort(key=lambda item: ids.index(item['label']))
     bright = keep_bright(candidates, lambda item: item['brightness'])
     if len(bright) < need:
         raise SourceError('YouTube produced too few bright thumbnails')
     return bright[:need]
+
+
+# --------------------------------------------------------------------------
+# YouTube cover: what is charting worldwide, found on YouTube by search
+# --------------------------------------------------------------------------
+
+_VIDEO_RE = re.compile(
+    r'"videoRenderer":\{"videoId":"(?P<id>[A-Za-z0-9_-]{11})"'
+    r'.{0,1200}?"title":\{"runs":\[\{"text":"(?P<title>.*?)"\}\]'
+    r'.{0,1500}?"longBylineText":\{"runs":\[\{"text":"(?P<channel>.*?)"', re.S)
+
+
+def parse_search_results(html):
+    """Hits on a YouTube results page, in page order, as dicts with id, title, channel and views."""
+    results = []
+    seen = set()
+
+    def unescape(raw):
+        try:
+            return json.loads('"' + raw + '"')
+        except ValueError:
+            return raw
+
+    for start in re.finditer(r'"videoRenderer":\{"videoId":"[A-Za-z0-9_-]{11}"', html):
+        window = html[start.start():start.start() + 12000]
+        match = _VIDEO_RE.match(window)
+        if not match:
+            continue
+        video_id = match.group('id')
+        if video_id in seen:
+            continue
+        seen.add(video_id)
+        rest = window[match.end():match.end() + 4000]
+        count = re.search(r'"viewCountText":\{"simpleText":"([\d,]+) views"', rest)
+        results.append({
+            'id': video_id,
+            'title': unescape(match.group('title')),
+            'channel': unescape(match.group('channel')),
+            'views': int(count.group(1).replace(',', '')) if count else 0,
+        })
+    return results
+
+
+_UNHELPFUL_WORDS = frozenset((
+    'the', 'and', 'feat', 'ft', 'with', 'from', 'for', 'official', 'video', 'lyric',
+    'lyrics', 'audio', 'visualizer', 'remastered', 'remaster', 'version', 'live', 'edit',
+))
+
+
+def song_words(name):
+    """Distinct words of a song title, without bracketed parts and filler words."""
+    plain = re.sub(r'\([^)]*\)', ' ', name or '')
+    words = []
+    for word in re.findall(r'[^\W_]+', plain.casefold(), re.UNICODE):
+        if len(word) >= 3 and word not in _UNHELPFUL_WORDS and word not in words:
+            words.append(word)
+    return words
+
+
+def title_matches(name, title):
+    """True when at least half of the song's words appear in the result's title."""
+    words = song_words(name)
+    if not words:
+        return False
+    present = set(re.findall(r'[^\W_]+', (title or '').casefold(), re.UNICODE))
+    return sum(1 for word in words if word in present) * 2 >= len(words)
+
+
+def search_query(item):
+    plain = re.sub(r'\([^)]*\)', ' ', item.get('title') or '')
+    return '%s %s official video' % (item.get('artist') or '', ' '.join(plain.split()))
+
+
+_UNOFFICIAL_WORDS = frozenset((
+    'lyric', 'lyrics', 'reaction', 'react', 'reacts', 'review', 'analysis', 'cover', 'fanmade',
+    'tutorial', 'interview', 'explained', 'parody', 'karaoke', 'instrumental', 'nightcore',
+    'slowed', 'sped', 'teaser', 'trailer', 'behind', 'snippet',
+))
+_NEUTRAL_WORDS = frozenset(('official', 'music', 'video', 'mv', 'hd', '4k', 'audio', 'visualiser'))
+MIN_HIT_SCORE = 3.0   # the whole title matches and it is official, or the title is only artist and song
+
+
+def hit_score(name, artist, title):
+    """How well a search hit is the song's own video. Below 0 it is not the song."""
+    words = song_words(name)
+    if not words:
+        return -1.0
+    tokens = set(re.findall(r'[^\W_]+', (title or '').casefold(), re.UNICODE))
+    ratio = sum(1 for word in words if word in tokens) / len(words)
+    if ratio < 0.5:
+        return -1.0
+    score = 2.0 * ratio
+    if 'official' in tokens:
+        score += 1.0
+    if 'music' in tokens and 'video' in tokens:
+        score += 1.0
+    artist_words = {w for w in re.findall(r'[^\W_]+', (artist or '').casefold(), re.UNICODE) if len(w) >= 2}
+    if artist_words and artist_words <= tokens:
+        score += 0.5
+    bad = tokens & _UNOFFICIAL_WORDS
+    score -= 3.0 * len(bad)
+    # A plain upload whose title is only artist and song counts as the video too, as long as
+    # it carries no other words (an interview that quotes the title does not qualify).
+    if ratio == 1.0 and not bad:
+        extra = tokens - set(words) - artist_words - _UNHELPFUL_WORDS - _NEUTRAL_WORDS
+        if len(extra) <= 2:
+            score = max(score, 3.0)
+    return score
+
+
+MIN_VIEWS_FOR_OTHER_CHANNEL = 200000   # a hit not on the artist's own channel must be widely watched
+
+
+_FAN_CHANNEL_WORDS = ('stan', 'fanclub', 'fan page', 'edits', 'edit', 'reaction', 'update', 'news', 'daily')
+
+
+def own_channel(artist, channel):
+    """True for the artist's channel or a VEVO label channel. The word "official" alone is not
+    enough: many small re-upload channels carry it in their name."""
+    text = re.sub(r'\s+', ' ', (channel or '').casefold()).strip()
+    collapsed = re.sub(r'[^\w]', '', text)
+    if any(word in text for word in _FAN_CHANNEL_WORDS):
+        return False
+    if 'vevo' in collapsed:
+        return True
+    # Any one act of a collaboration is enough: "Drake" is the channel of "Drake & Don Toliver".
+    acts = re.split(r'&|,|;|\band\b|\bund\b|\bx\b', (artist or '').casefold())
+    for act in acts:
+        words = {w for w in re.findall(r'[^\W_]+', act, re.UNICODE) if len(w) >= 4}
+        if words and all(w in collapsed for w in words):
+            return True
+    return False
+
+
+def pick_hit(name, artist, results):
+    """The best hit for a song as {'id', 'title', ...}, or None when none of them is it.
+
+    Hits on the artist's own channel win, and there the most watched one is taken (a re-upload
+    may call itself "official" in its title; the artist's real upload has the views). A hit
+    elsewhere is taken only when it passes the same title checks and has been watched widely.
+    """
+    ranked = []
+    for position, hit in enumerate(results):
+        score = hit_score(name, artist, hit.get('title'))
+        if score < MIN_HIT_SCORE:
+            continue
+        own = own_channel(artist, hit.get('channel'))
+        if not own and (score < 3.5 or hit.get('views', 0) < MIN_VIEWS_FOR_OTHER_CHANNEL):
+            continue
+        ranked.append(((((1, hit.get('views', 0), score)) if own else (0, score, hit.get('views', 0), -position)), hit))
+    if not ranked:
+        return None
+    ranked.sort(key=lambda pair: pair[0], reverse=True)
+    return ranked[0][1]
+
+
+def find_video(item, fetch=fetch_bytes):
+    """Search YouTube for a chart entry and return the video id of its official video."""
+    url = 'https://%s/results?%s' % (YOUTUBE_SEARCH_HOST, urllib.parse.urlencode(
+        {'search_query': search_query(item), 'sp': YOUTUBE_SEARCH_FILTER}))
+    page = fetch(url, browser=True).decode('utf-8', 'replace')
+    results = parse_search_results(page)
+    hit = pick_hit(item.get('title'), item.get('artist'), results)
+    # YouTube now and then answers with a page that carries no videos; ask again before giving up.
+    for attempt in range(2):
+        if hit is not None or len(results) >= 5:
+            break
+        time.sleep(1 + attempt)
+        page = fetch(url, browser=True).decode('utf-8', 'replace')
+        results = parse_search_results(page)
+        hit = pick_hit(item.get('title'), item.get('artist'), results)
+    if hit is None:
+        raise SourceError('YouTube search found no matching video')
+    return hit['id']
+
+
+def youtube_chart_tiles(fetch=fetch_bytes, need=NEED_TILES, rankings=None):
+    """Thumbnails of the videos on the worldwide music-video chart, in chart order.
+
+    A video that cannot be found, or whose thumbnail is too dark, is skipped. Any remaining
+    slots are filled from the fixed list. Each tile: {'url', 'label', 'source'}.
+    """
+    if rankings is None:
+        rankings = apple_rankings(kind='music-videos')
+    chart = score_albums(rankings, limit=need + 8)
+
+    def one(item):
+        video_id = find_video(item, fetch=fetch)
+        data, url = choose_thumbnail(video_id, fetch=fetch)
+        return video_id, url, data
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(one, item) for item in chart]
+        found = []
+        for item, future in zip(chart, futures):
+            try:
+                found.append((item,) + future.result())
+            except Exception as exc:  # noqa: BLE001 - skip one unfound video
+                print('YouTube: could not find a charting video (' + type(exc).__name__ + ')')
+
+    tiles, used = [], set()
+    for item, video_id, url, data in found:
+        if video_id in used:
+            continue
+        used.add(video_id)
+        if mean_brightness(data) < MIN_BRIGHTNESS:
+            continue
+        tiles.append({'url': url, 'label': item['label'], 'source': 'chart'})
+    from_chart = len(tiles)
+    if len(tiles) < need:
+        for item in youtube_tiles(fetch=fetch, need=need):
+            if len(tiles) >= need:
+                break
+            if item['label'] not in used:
+                tiles.append(dict(item, source='fixed'))
+    if len(tiles) < need:
+        raise SourceError('YouTube produced too few thumbnails')
+    print('YouTube: %d from the chart, %d from the fixed list'
+          % (from_chart, len(tiles) - from_chart))
+    return tiles[:need]
 
 
 # --------------------------------------------------------------------------
@@ -439,7 +672,8 @@ def seed_tiles():
     films = ['seed://nuvio/%02d.jpg' % i for i in (0, 2, 4, 6, 8, 10)]
     series = ['seed://nuvio/%02d.jpg' % i for i in (1, 3, 5, 7, 9, 11)]
     return {
-        'nuvio': interleave(films, series, NEED_TILES),        'googletv': ['seed://googletv/%02d.jpg' % i for i in range(12)],
+        'nuvio': interleave(films, series, NEED_TILES),
+        'googletv': ['seed://googletv/%02d.jpg' % i for i in range(12)],
         'ytmusic': ['seed://music/%02d.jpg' % i for i in range(12)],
         'youtube': ['seed://yt/%02d.jpg' % i for i in range(12)],
     }
@@ -655,10 +889,10 @@ def gather_online():
         print('Music: not enough albums')
 
     try:
-        videos = youtube_tiles()
+        videos = youtube_chart_tiles()
         plan['youtube'] = ([item['url'] for item in videos],
                            [item['label'] for item in videos])
-        print('YouTube: %d bright videos' % len(videos))
+        print('YouTube: %d videos' % len(videos))
     except Exception as exc:  # noqa: BLE001 - fall back to previous tiles
         print('YouTube: unavailable (' + type(exc).__name__ + '); using fallback')
     return plan

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Offline unit tests for build_covers.py. No network, no browser, no build."""
 import hashlib
+import io
 import json
 import tempfile
 import unittest
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -99,6 +101,147 @@ class SelectionTests(unittest.TestCase):
             Image.new('RGB', (10, 10), (255, 255, 255)).save(light)
             self.assertLess(bc.mean_brightness(dark.read_bytes()), bc.MIN_BRIGHTNESS)
             self.assertGreater(bc.mean_brightness(light.read_bytes()), 250)
+
+
+class YouTubeChartTests(unittest.TestCase):
+    def _page(self, rows):
+        return ''.join(
+            '"videoRenderer":{"videoId":"%s","thumbnail":{},"title":{"runs":[{"text":"%s"}]},'
+            '"longBylineText":{"runs":[{"text":"%s"},"navigationEndpoint":{"x":1}],'
+            '"viewCountText":{"simpleText":"%d views"}' % (vid, title, channel, views)
+            for vid, title, channel, views in rows)
+
+    def test_parses_search_results_in_order_without_duplicates(self):
+        page = 'x' + self._page([('aaaaaaaaaaa', 'Song One (Official Video)', 'SingerVEVO', 1200000),
+                                 ('aaaaaaaaaaa', 'dup', 'SingerVEVO', 1),
+                                 ('bbbbbbbbbbb', 'Song \" Two', 'Someone', 900)])
+        self.assertEqual(bc.parse_search_results(page), [
+            {'id': 'aaaaaaaaaaa', 'title': 'Song One (Official Video)', 'channel': 'SingerVEVO',
+             'views': 1200000},
+            {'id': 'bbbbbbbbbbb', 'title': 'Song " Two', 'channel': 'Someone', 'views': 900}])
+
+    def test_title_needs_half_the_songs_words(self):
+        self.assertTrue(bc.title_matches('Blinding Lights', 'Blinding Lights (Official Video)'))
+        self.assertTrue(bc.title_matches('Die With A Smile', 'Lady Gaga & Bruno Mars - Die With A Smile'))
+        self.assertTrue(bc.title_matches('Song (feat. Someone)', 'Song'))
+        self.assertFalse(bc.title_matches('Blinding Lights', 'Some Other Clip'))
+        self.assertFalse(bc.title_matches('(feat. x)', 'anything'))
+
+    def test_query_drops_bracketed_parts(self):
+        self.assertEqual(bc.search_query({'title': 'Hit (feat. Friend)', 'artist': 'A B'}),
+                         'A B Hit official video')
+
+    def test_hit_score_prefers_the_official_video(self):
+        self.assertGreaterEqual(bc.hit_score('petal in the pavement', 'Ariana Grande',
+                                             'Ariana Grande - petal in the pavement (official music video)'), 3.5)
+        self.assertGreaterEqual(bc.hit_score('In der Weihnachtsbäckerei', 'Rolf Zuckowski',
+                                             'Rolf Zuckowski | In der Weihnachtsbäckerei'), bc.MIN_HIT_SCORE)
+        self.assertLess(bc.hit_score('petal in the pavement', 'Ariana Grande',
+                                     'Ariana Grande - petal in the pavement (Lyric Video)'), 0)
+        self.assertLess(bc.hit_score('petal in the pavement', 'Ariana Grande',
+                                     'REACTION: Ariana Grande - petal in the pavement'), 0)
+        # an interview that merely mentions the song title is not the song's video
+        self.assertLess(bc.hit_score('Hit Song', 'A B', 'How A B Wrote "Hit Song" | Pitchfork'),
+                        bc.MIN_HIT_SCORE)
+        self.assertLess(bc.hit_score('Hit Song', 'A B', 'A B - Some Other Clip'), 0)
+
+    def test_own_channel_matches_the_artist_or_a_label_channel(self):
+        self.assertTrue(bc.own_channel('Drake', 'DrakeVEVO'))
+        self.assertFalse(bc.own_channel('ILLIT', 'HYBE LABELS Official'))       # judged by views instead
+        self.assertFalse(bc.own_channel('Drake', 'Lion Rapper Official Music'))
+        self.assertTrue(bc.own_channel('Shakira & Burna Boy', 'shakiraVEVO'))
+        self.assertTrue(bc.own_channel('Drake & Don Toliver', 'Drake'))
+        self.assertTrue(bc.own_channel('Rolf Zuckowski und seine Freunde', 'Rolf Zuckowski - Musik für Kinder'))
+        self.assertFalse(bc.own_channel('Drake', 'THE NIGHT WATCH'))
+        self.assertFalse(bc.own_channel('Ariana Grande', 'Ariana Grande Stan Fan'))
+
+    def test_pick_hit_prefers_the_artists_channel_over_re_uploads(self):
+        own = {'id': 'aaaaaaaaaaa', 'title': 'Drake - Quebec', 'channel': 'DrakeVEVO', 'views': 17000000}
+        reupload = {'id': 'bbbbbbbbbbb', 'title': 'DRAKE - QUEBEC (OFFICIAL VIDEO)',
+                    'channel': 'THE NIGHT WATCH', 'views': 912000}
+        small = {'id': 'ccccccccccc', 'title': 'Drake - Quebec (Official Music Video)',
+                 'channel': 'Rap Village', 'views': 41000}
+        self.assertEqual(bc.pick_hit('Quebec', 'Drake', [reupload, small, own])['id'], 'aaaaaaaaaaa')
+        # on the artist's own channel the most watched upload wins, not the one saying "official"
+        real = dict(own, views=17000000, title='Drake, Don Toliver - Solar Eclipse')
+        louder = dict(own, id='ddddddddddd', views=900000, title='Drake, Don Toliver - Solar Eclipse (Official Video)')
+        self.assertEqual(bc.pick_hit('Solar Eclipse', 'Drake & Don Toliver', [louder, real])['id'],
+                         'aaaaaaaaaaa')
+        # no official channel found: a widely watched full-title match is taken, a small one is not
+        self.assertEqual(bc.pick_hit('Quebec', 'Drake', [small, reupload])['id'], 'bbbbbbbbbbb')
+        self.assertIsNone(bc.pick_hit('Quebec', 'Drake', [small]))
+
+    def test_pick_hit_takes_the_best_match_and_nothing_when_none_qualifies(self):
+        def hit(vid, title, views=1000000):
+            return {'id': vid, 'title': title, 'channel': 'ArianaGrandeVevo', 'views': views}
+        results = [hit('aaaaaaaaaaa', 'Ariana Grande - petal'),
+                   hit('bbbbbbbbbbb', 'Ariana Grande - petal in the pavement (official music video)'),
+                   hit('ccccccccccc', 'petal in the pavement (Lyric Video)')]
+        self.assertEqual(bc.pick_hit('petal in the pavement', 'Ariana Grande', results)['id'],
+                         'bbbbbbbbbbb')
+        self.assertIsNone(bc.pick_hit('Hit Song', 'A B', [hit('aaaaaaaaaaa', 'A B - Other Song (Official Video)'),
+                                                          hit('bbbbbbbbbbb', 'How A B wrote Hit Song | interview')]))
+        self.assertIsNone(bc.pick_hit('Hit Song', 'A B', []))
+
+    def _tiles(self, page_for, thumbs, rankings):
+        def fake(url, timeout=20, attempts=3, browser=False):
+            if browser:
+                return page_for[url].encode()
+            return thumbs[url]
+        return fake
+
+    def test_chart_tiles_follow_the_chart_and_fill_from_the_fixed_list(self):
+        from PIL import Image
+        bright, dark = Image.new('RGB', (8, 8), (255, 255, 255)), Image.new('RGB', (8, 8), (0, 0, 0))
+        bright_bytes, dark_bytes = io.BytesIO(), io.BytesIO()
+        bright.save(bright_bytes, 'JPEG'); dark.save(dark_bytes, 'JPEG')
+        rankings = {'us': [{'name': 'Hit %d' % i, 'artistName': 'Singer',
+                            'artworkUrl100': 'https://x/100x100bb.jpg'} for i in range(8)]}
+        chart = bc.score_albums(rankings, limit=20)
+        ids = {item['label']: 'vid%08d' % i for i, item in enumerate(chart)}      # 11 characters
+        pages = {}
+        for i, item in enumerate(chart):
+            # every query finds its video first, except entry 0, whose first hit is a wrong clip
+            pairs = ([('zzzzzzzzzzz', 'Wrong clip', 'Someone Else', 5)] if i == 0 else [])
+            pairs.append((ids[item['label']], item['title'] + ' (Official Video)', 'SingerVEVO', 2000000))
+            pages[bc.search_query(item)] = self._page(pairs)
+        thumbs = {}
+        for i, item in enumerate(chart):
+            for url in bc.thumbnail_urls(ids[item['label']]):
+                thumbs[url] = dark_bytes.getvalue() if i == 1 else bright_bytes.getvalue()
+        fetched = []
+
+        def fake(url, timeout=20, attempts=3, browser=False):
+            fetched.append(url)
+            if browser:
+                for query, page in pages.items():
+                    if urllib.parse.quote_plus(query) in url:
+                        return page.encode()
+                raise RuntimeError('unexpected search')
+            return thumbs.get(url, bright_bytes.getvalue())       # fixed-list thumbnails are bright
+
+        tiles = bc.youtube_chart_tiles(fetch=fake, need=10, rankings=rankings)
+        self.assertEqual(len(tiles), 10)
+        self.assertEqual([t['source'] for t in tiles], ['chart'] * 7 + ['fixed'] * 3)
+        # entry 1 is too dark and skipped; the others keep their chart order
+        self.assertEqual([t['label'] for t in tiles[:7]],
+                         [chart[0]['label']] + [item['label'] for item in chart[2:8]])
+        # entry 0 was found through its second hit
+        self.assertIn(bc.thumbnail_urls(ids[chart[0]['label']])[0], fetched)
+
+    def test_chart_is_empty_when_nothing_can_be_found(self):
+        def fake(url, timeout=20, attempts=3, browser=False):
+            if browser:
+                return b'<html>sign in</html>'
+            raise RuntimeError('no thumbnails')
+        rankings = {'us': [{'name': 'Hit', 'artistName': 'S', 'artworkUrl100': 'https://x/100x100bb.jpg'}]}
+        with self.assertRaises(bc.SourceError):
+            bc.youtube_chart_tiles(fetch=fake, rankings=rankings)
+
+    def test_youtube_search_host_is_allow_listed_and_gated_to_https(self):
+        bc.check_url('https://www.youtube.com/results?search_query=x')
+        with self.assertRaises(ValueError):
+            bc.check_url('http://www.youtube.com/results?search_query=x')
 
 
 class ManifestTests(unittest.TestCase):
