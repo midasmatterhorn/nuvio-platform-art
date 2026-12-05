@@ -20,6 +20,8 @@
   .fan img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; background: #16181d; }
   .cover .fan { left: -260px; top: 262px; width: 1200px; }
   .fan.p { grid-template-columns: repeat(4, 204px); grid-auto-rows: 309px; }
+  /* Smaller posters, same overall width as .p so more titles fit in view. */
+  .fan.p5 { grid-template-columns: repeat(5, 160px); grid-auto-rows: 242px; }
   .fan.s { grid-template-columns: repeat(4, 224px); grid-auto-rows: 224px; }
   /* Four columns: with three, the tilted right edge stopped short of the bottom-right corner. */
   .fan.l { grid-template-columns: repeat(4, 250px); grid-auto-rows: 140px; }
@@ -37,7 +39,7 @@
   // cover key -> fan shape, official logo, tile count, default wordmark.
   // Counts match cover-source.html exactly.
   const COVERS = {
-    nuvio:    { cls: 'p', logo: 'logos/nuvio.png',    mark: 'Nuvio',     count: 32, small: false },
+    nuvio:    { cls: 'p5', logo: 'logos/nuvio.png',   mark: 'Nuvio',     count: 40, small: false },
     youtube:  { cls: 'l', logo: 'logos/youtube.png',  mark: 'YouTube',   count: 36, small: false },
     ytmusic:  { cls: 's', logo: 'logos/ytmusic.png',  mark: 'Music',     count: 32, small: false },
     googletv: { cls: 'p', logo: 'logos/googletv.png', mark: 'Google TV', count: 32, small: true  },
