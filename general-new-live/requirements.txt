@@ -1,0 +1,6 @@
+# Runtime dependencies for the compositor and the live selector.
+# The selector itself is standard library; these are for image decoding and
+# pixel composition.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0

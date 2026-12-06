@@ -1,0 +1,172 @@
+name: Refresh general live covers (12h)
+
+# Production publisher for the 83 Genres / Themes / World Cinema covers.
+#
+# Install this file at .github/workflows/general-live.yml in
+# midasmatterhorn/nuvio-platform-art and install the staged general-new-live/
+# directory beside it (see DEPLOYMENT.md in work/general-cover-publisher-png).
+#
+# The job rebuilds the shared English cover set from each folder's own live
+# New Movies / New Series DISCOVER source, composites only the four proved
+# poster slots, independently verifies the layout, and commits ONLY the 83
+# lossless PNG composites to general-new-live/covers/.  The stable public URLs
+# are
+# https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/<folder-id>.png
+#
+# The PNG is the canonical lossless output.  Before any commit, the validator
+# proves every published PNG is pixel-exact against the pinned original outside
+# the four proved poster masks.  A JPEG delivery copy cannot pass that proof
+# because re-encoding changes thousands of pixels across the canvas.
+#
+# It never writes a Nuvio profile.  Selection evidence, downloaded posters,
+# checks, the TMDB credential and local paths are never committed.
+
+on:
+  schedule:
+    # Every 12 hours, staggered from the other published-art workflows
+    # (07/17/37/47).  The shared concurrency group serialises actual writes.
+    - cron: "27 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render, validate and upload for review, but do not commit or push
+        type: boolean
+        default: false
+      max_image_checks:
+        description: Poster candidates checked per folder
+        required: false
+        default: "24"
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with live-platforms.yml, animation-live.yml, decades-live.yml,
+  # ranking-covers.yml and refresh-catalogs.yml, so two publishing jobs cannot
+  # overlap.  cancel-in-progress stays false: a running refresh is allowed to
+  # finish and the next one queues.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: "1"
+      MAX_IMAGE_CHECKS: ${{ github.event.inputs.max_image_checks || '24' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: general-new-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement general-new-live/requirements.txt
+
+      - name: Offline integration tests
+        working-directory: general-new-live
+        run: python -m unittest discover -s tests -v
+
+      - name: Require the TMDB secret (never printed)
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to refresh."
+            exit 1
+          fi
+          echo "NUVIO_TMDB_API_KEY is configured (value not printed)."
+
+      - name: Prepare pinned assets
+        run: python general-new-live/run.py prepare
+
+      - name: Validate the proved geometry
+        run: python general-new-live/run.py geometry
+
+      - name: Live refresh + compose + verify
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          set -euo pipefail
+          TODAY="$(date -u +%F)"
+          python general-new-live/run.py refresh \
+            --today "${TODAY}" \
+            --max-pages 3 \
+            --max-image-checks "${MAX_IMAGE_CHECKS}" \
+            --env-var TMDB_API_KEY \
+            --no-publish
+
+      - name: Write the run summary
+        run: python general-new-live/run.py summary
+
+      - name: Copy only verified lossless PNG covers into the published directory
+        run: |
+          python general-new-live/sync_covers.py \
+            --integration-dir general-new-live \
+            --report "$RUNNER_TEMP/general-live-sync.json"
+
+      - name: Validate the exact files and prove outside-mask pixel exactness
+        run: |
+          python general-new-live/validate_covers.py general-new-live/covers \
+            --assets general-new-live/assets \
+            --require-pixel-proof
+
+      - name: Show cover changes
+        run: git status --short -- general-new-live/covers
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          lines = ["### General live covers", ""]
+          report_path = Path(os.environ["RUNNER_TEMP"]) / "general-live-sync.json"
+          if report_path.is_file():
+              data = json.loads(report_path.read_text(encoding="utf-8"))
+              summary = data["summary"]
+              lines.append(
+                  f"Published set **{summary['expected']}**; "
+                  f"updated **{summary['updated']}**; "
+                  f"unchanged **{summary['unchanged']}**; "
+                  f"kept last good **{summary['preserved_last_good']}**; "
+                  f"bootstrapped **{summary['bootstrapped']}**; "
+                  f"pixel proof **{'PASS' if summary.get('pixel_proof') else 'SKIPPED'}**."
+              )
+          else:
+              lines.append("No publisher sync report was written.")
+          summary_file = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          with summary_file.open("a", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Upload rendered covers for review
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: general-live-covers-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            general-new-live/covers/*.png
+            ${{ runner.temp }}/general-live-sync.json
+
+      - name: Publish changed covers
+        if: >-
+          success() &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        run: bash general-new-live/publish_covers.sh

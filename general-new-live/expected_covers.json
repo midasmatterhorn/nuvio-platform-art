@@ -1,0 +1,590 @@
+{
+  "schema": "nuvio-general-live-publisher/expected-covers-png-v1",
+  "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers",
+  "format": "png",
+  "content_type": "image/png",
+  "count": 83,
+  "covers": [
+    {
+      "folder_id": "folder-g0",
+      "file": "folder-g0.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g0.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g1",
+      "file": "folder-g1.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g1.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g10",
+      "file": "folder-g10.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g10.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g11",
+      "file": "folder-g11.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g11.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g12",
+      "file": "folder-g12.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g12.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g13",
+      "file": "folder-g13.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g13.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g14",
+      "file": "folder-g14.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g14.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g15",
+      "file": "folder-g15.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g15.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g16",
+      "file": "folder-g16.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g16.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g17",
+      "file": "folder-g17.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g17.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g2",
+      "file": "folder-g2.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g2.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g3",
+      "file": "folder-g3.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g3.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g4",
+      "file": "folder-g4.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g4.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g5",
+      "file": "folder-g5.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g5.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g6",
+      "file": "folder-g6.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g6.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g7",
+      "file": "folder-g7.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g7.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g8",
+      "file": "folder-g8.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g8.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-g9",
+      "file": "folder-g9.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-g9.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-016eb6",
+      "file": "folder-v2-016eb6.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-016eb6.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-07d4a4",
+      "file": "folder-v2-07d4a4.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-07d4a4.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-0fa138",
+      "file": "folder-v2-0fa138.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-0fa138.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-12f58c",
+      "file": "folder-v2-12f58c.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-12f58c.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-154a74",
+      "file": "folder-v2-154a74.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-154a74.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-163a1a",
+      "file": "folder-v2-163a1a.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-163a1a.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-1ba216",
+      "file": "folder-v2-1ba216.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-1ba216.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-2061e1",
+      "file": "folder-v2-2061e1.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-2061e1.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-233af0",
+      "file": "folder-v2-233af0.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-233af0.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-324af7",
+      "file": "folder-v2-324af7.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-324af7.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-372eb9",
+      "file": "folder-v2-372eb9.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-372eb9.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-397de8",
+      "file": "folder-v2-397de8.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-397de8.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-3d5486",
+      "file": "folder-v2-3d5486.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-3d5486.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-3dd1a8",
+      "file": "folder-v2-3dd1a8.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-3dd1a8.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-42b44c",
+      "file": "folder-v2-42b44c.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-42b44c.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-44ada3",
+      "file": "folder-v2-44ada3.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-44ada3.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-463350",
+      "file": "folder-v2-463350.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-463350.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-503ee9",
+      "file": "folder-v2-503ee9.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-503ee9.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-53d569",
+      "file": "folder-v2-53d569.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-53d569.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-58fd19",
+      "file": "folder-v2-58fd19.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-58fd19.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-596470",
+      "file": "folder-v2-596470.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-596470.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-5a0cd7",
+      "file": "folder-v2-5a0cd7.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-5a0cd7.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-6242ec",
+      "file": "folder-v2-6242ec.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-6242ec.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-64f3fe",
+      "file": "folder-v2-64f3fe.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-64f3fe.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-665cf2",
+      "file": "folder-v2-665cf2.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-665cf2.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-67e903",
+      "file": "folder-v2-67e903.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-67e903.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-75b925",
+      "file": "folder-v2-75b925.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-75b925.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-77284d",
+      "file": "folder-v2-77284d.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-77284d.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-7fa7a5",
+      "file": "folder-v2-7fa7a5.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-7fa7a5.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-82a2f9",
+      "file": "folder-v2-82a2f9.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-82a2f9.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-82c0b5",
+      "file": "folder-v2-82c0b5.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-82c0b5.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-8c70fd",
+      "file": "folder-v2-8c70fd.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-8c70fd.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-ac5549",
+      "file": "folder-v2-ac5549.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-ac5549.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-af27cb",
+      "file": "folder-v2-af27cb.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-af27cb.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-b14f5c",
+      "file": "folder-v2-b14f5c.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-b14f5c.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-ba63f5",
+      "file": "folder-v2-ba63f5.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-ba63f5.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-c66ca1",
+      "file": "folder-v2-c66ca1.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-c66ca1.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-ca0fd0",
+      "file": "folder-v2-ca0fd0.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-ca0fd0.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-cd9589",
+      "file": "folder-v2-cd9589.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-cd9589.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-d90acf",
+      "file": "folder-v2-d90acf.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-d90acf.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-e1c156",
+      "file": "folder-v2-e1c156.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-e1c156.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-e7af55",
+      "file": "folder-v2-e7af55.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-e7af55.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-e92ccd",
+      "file": "folder-v2-e92ccd.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-e92ccd.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-f37042",
+      "file": "folder-v2-f37042.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-f37042.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-f85157",
+      "file": "folder-v2-f85157.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-f85157.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-v2-fa7b16",
+      "file": "folder-v2-fa7b16.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-v2-fa7b16.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-ar",
+      "file": "folder-wc-ar.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-ar.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-br",
+      "file": "folder-wc-br.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-br.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-cn",
+      "file": "folder-wc-cn.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-cn.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-de",
+      "file": "folder-wc-de.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-de.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-dk",
+      "file": "folder-wc-dk.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-dk.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-es",
+      "file": "folder-wc-es.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-es.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-fr",
+      "file": "folder-wc-fr.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-fr.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-gb",
+      "file": "folder-wc-gb.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-gb.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-hk",
+      "file": "folder-wc-hk.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-hk.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-in",
+      "file": "folder-wc-in.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-in.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-ir",
+      "file": "folder-wc-ir.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-ir.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-it",
+      "file": "folder-wc-it.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-it.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-jp",
+      "file": "folder-wc-jp.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-jp.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-kr",
+      "file": "folder-wc-kr.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-kr.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-mx",
+      "file": "folder-wc-mx.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-mx.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-pl",
+      "file": "folder-wc-pl.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-pl.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-ru",
+      "file": "folder-wc-ru.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-ru.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-se",
+      "file": "folder-wc-se.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-se.png",
+      "format": "png",
+      "content_type": "image/png"
+    },
+    {
+      "folder_id": "folder-wc-th",
+      "file": "folder-wc-th.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/general-new-live/covers/folder-wc-th.png",
+      "format": "png",
+      "content_type": "image/png"
+    }
+  ]
+}

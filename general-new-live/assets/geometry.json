@@ -1,0 +1,86 @@
+{
+  "schema": "nuvio-general-new-live-integration/geometry-v1",
+  "rotation_deg": -21.9,
+  "corner_radius": 8.0,
+  "canvas": [
+    700,
+    394
+  ],
+  "slots": {
+    "snow": {
+      "id": "snow",
+      "x0": 352.3,
+      "y0": -35.0,
+      "x1": 500.9,
+      "y1": 187.9
+    },
+    "robin": {
+      "id": "robin",
+      "x0": 352.5,
+      "y0": 201.7,
+      "x1": 501.0,
+      "y1": 424.5
+    },
+    "dracula": {
+      "id": "dracula",
+      "x0": 514.8,
+      "y0": 265.0,
+      "x1": 677.5,
+      "y1": 488.4
+    },
+    "disney": {
+      "id": "disney",
+      "x0": 352.5,
+      "y0": 439.0,
+      "x1": 501.0,
+      "y1": 685.0
+    }
+  },
+  "protected_rects": [
+    [
+      0,
+      310,
+      345,
+      394
+    ],
+    [
+      0,
+      0,
+      60,
+      394
+    ]
+  ],
+  "left_fade_u": 350.0,
+  "mask_records": {
+    "snow": {
+      "file": "assets/masks/mask_snow.png",
+      "sha256": "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b",
+      "pixels": 11304,
+      "upstream_source": "work/decade-mask-proof/masks/mask_snow.png"
+    },
+    "robin": {
+      "file": "assets/masks/mask_robin.png",
+      "sha256": "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f",
+      "pixels": 33032,
+      "upstream_source": "work/decade-mask-proof/masks/mask_robin.png"
+    },
+    "dracula": {
+      "file": "assets/masks/mask_dracula.png",
+      "sha256": "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb",
+      "pixels": 36294,
+      "upstream_source": "work/decade-mask-proof/masks/mask_dracula.png"
+    },
+    "disney": {
+      "file": "assets/masks/mask_disney.png",
+      "sha256": "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741",
+      "pixels": 14428,
+      "upstream_source": "work/decade-mask-proof/masks/mask_disney.png"
+    }
+  },
+  "provenance": {
+    "copy": "work/general-cover-masks/config/geometry.json",
+    "upstream_geometry_sha256": "fe5c51785b756f6142752a539294b11eb7d83bce95899696cdac43ae8fa6cdc7",
+    "proof": "work/decade-mask-proof (corrected English decades proof)",
+    "note": "Geometry and masks are copied read-only; the originals are not modified."
+  }
+}

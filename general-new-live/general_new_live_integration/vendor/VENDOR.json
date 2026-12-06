@@ -1,0 +1,48 @@
+{
+  "schema": "nuvio-general-new-live-integration/vendor-v1",
+  "upstream": "work/new-cover-source-selectors/new_cover_source_selectors",
+  "copy_policy": "byte-identical copy; never edited in place",
+  "files": {
+    "__init__.py": {
+      "sha256": "6c1d1d9a4cf47305a82927c4cbf16099902cafe5c2ed043c8c02d811d9b80c0a",
+      "bytes": 2350
+    },
+    "cli.py": {
+      "sha256": "664262b9ce8f12fa8cfecf7d87038fad70a83c0552fb3477b120b26211114667",
+      "bytes": 8630
+    },
+    "credentials.py": {
+      "sha256": "241d974309895fb1a5a6c03c37d524e16b42adf8c5594f96245dc7e36d5d8445",
+      "bytes": 6273
+    },
+    "errors.py": {
+      "sha256": "bb8c72248b8ba1915f3035b164c1a445e24d1a2db691b88889503de5c9da4f10",
+      "bytes": 1158
+    },
+    "filters.py": {
+      "sha256": "a42fe5a04f28c2a220e6d30feb80fd9f0fda870c8185971f23395d61c85ed039",
+      "bytes": 4448
+    },
+    "integration.py": {
+      "sha256": "c6cc8968cabab6bf28bc7f80cf0bccef91b98c1b985d6f8f84b6e0618d2a6cfe",
+      "bytes": 6846
+    },
+    "selector.py": {
+      "sha256": "aacf44708fc0a559dd6f9b5fe69f6b8f1ad5f40164ca109a770fc45e478610d6",
+      "bytes": 27687
+    },
+    "source_map.py": {
+      "sha256": "74befdbc1ad5a3aa2a5655dd7f578b7c6314066b35e7a9fe8e4eb083d3d5b217",
+      "bytes": 12993
+    },
+    "tmdb.py": {
+      "sha256": "fbd5f586f3f2b2e9e5957ce54b956af38879b2f9076743ce430894823ff866ae",
+      "bytes": 15153
+    },
+    "transport.py": {
+      "sha256": "64116948e433542e9ec4ba36e93bec89ee5b6cf42a0d31d84b63325457c7416c",
+      "bytes": 2612
+    }
+  },
+  "upstream_readme_sha256": "1b752f6c5257462c836a3c957926a64bdf044ab2432c8d92489e32b091c326a7"
+}
