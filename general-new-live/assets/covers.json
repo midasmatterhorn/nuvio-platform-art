@@ -1,498 +1,664 @@
 [
   {
     "folder_id": "folder-g0",
+    "folder": "folder-g0",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-action.jpg",
     "cover_sha256": "c4760417026144fdcf8ce6827766869f3a33d990e51416b4719adc3d81aa9b63",
     "cover_bytes": 97195
   },
   {
     "folder_id": "folder-g1",
+    "folder": "folder-g1",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-adventure.jpg",
     "cover_sha256": "7fefaf7f35918737989b5af033840dab26b4c466cc48fea39bce2bfc6aabfffa",
     "cover_bytes": 104408
   },
   {
     "folder_id": "folder-g10",
+    "folder": "folder-g10",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-horror.jpg",
     "cover_sha256": "66acbf5604c3d711d55acd62882e68cc321b65f7814869b212b76b13d70583bd",
     "cover_bytes": 82594
   },
   {
     "folder_id": "folder-g11",
+    "folder": "folder-g11",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-music.jpg",
     "cover_sha256": "e3453d721f0a91e52b67cb6f37fa29add18b2fc37e2ce9128f14da0901493400",
     "cover_bytes": 91189
   },
   {
     "folder_id": "folder-g12",
+    "folder": "folder-g12",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-mystery.jpg",
     "cover_sha256": "9aef76948b1ebb1fc0126a1fb550aa193c93906b53a94ab88f906c5d149a152e",
     "cover_bytes": 83267
   },
   {
     "folder_id": "folder-g13",
+    "folder": "folder-g13",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-romance.jpg",
     "cover_sha256": "0ab0606ca333561720f11e7bc34ff8340e12e14d59e886b81eedd68b3832c11d",
     "cover_bytes": 96989
   },
   {
     "folder_id": "folder-g14",
+    "folder": "folder-g14",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-sci-fi.jpg",
     "cover_sha256": "15df8cf9931f4cee002454faa92b08242c79449c61f8cb3ad492b9cde52bf983",
     "cover_bytes": 93411
   },
   {
     "folder_id": "folder-g15",
+    "folder": "folder-g15",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-thriller.jpg",
     "cover_sha256": "e195a1991c5f168ef88168083541be9c81d91ec52374e08befa6171d0b7a5bc9",
     "cover_bytes": 82463
   },
   {
     "folder_id": "folder-g16",
+    "folder": "folder-g16",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-war.jpg",
     "cover_sha256": "a8e2bd64ed187a18e6832894bdaba8ae61a0622f120581b8aa70d93ff9244111",
     "cover_bytes": 99023
   },
   {
     "folder_id": "folder-g17",
+    "folder": "folder-g17",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-western.jpg",
     "cover_sha256": "6ba7e10b8e347f32d7da0fb52a086b1a6bdf2feca1c622aa55c492ea5772f679",
     "cover_bytes": 90788
   },
   {
     "folder_id": "folder-g2",
+    "folder": "folder-g2",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-animation.jpg",
     "cover_sha256": "63efd8c95113d5cd1a314fd32ac460675fc86398f88f78ff0be2865d4b3f56a7",
     "cover_bytes": 131937
   },
   {
     "folder_id": "folder-g3",
+    "folder": "folder-g3",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-comedy.jpg",
     "cover_sha256": "2f3b6285f4d16331a1441624d1dff08cdcb64861cd41e78d6511e2aaa3c695e4",
     "cover_bytes": 106150
   },
   {
     "folder_id": "folder-g4",
+    "folder": "folder-g4",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-crime.jpg",
     "cover_sha256": "01dd3cd52de3d06b1a4c115ef387908e390a2f8a7e92751e1ada032dbbff8714",
     "cover_bytes": 87023
   },
   {
     "folder_id": "folder-g5",
+    "folder": "folder-g5",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-documentary.jpg",
     "cover_sha256": "0433bb1e680502ab20ad39c7f0e3037f1bb245120209edfd574bb2446968aed8",
     "cover_bytes": 85378
   },
   {
     "folder_id": "folder-g6",
+    "folder": "folder-g6",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-drama.jpg",
     "cover_sha256": "74da159cc4f384c2e137c4e828197133d39e4784c74b2d8cc7089bf9791f57f0",
     "cover_bytes": 84022
   },
   {
     "folder_id": "folder-g7",
+    "folder": "folder-g7",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-family.jpg",
     "cover_sha256": "9114c0560340b3aec690fc539f60d4ea3a9491af3f715fdf7d87d3b0dcf4120a",
     "cover_bytes": 112381
   },
   {
     "folder_id": "folder-g8",
+    "folder": "folder-g8",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-fantasy.jpg",
     "cover_sha256": "42224be86b53df3e425ca2630c24d170fe2cd321d59112a39a9bfac3320f047d",
     "cover_bytes": 111567
   },
   {
     "folder_id": "folder-g9",
+    "folder": "folder-g9",
+    "collection": "Genres",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/genres-history.jpg",
     "cover_sha256": "5ab26615c9a994f7693757cef70acb9a11e9ae6d70c152ed0484ad63cf39aaea",
     "cover_bytes": 86117
   },
   {
     "folder_id": "folder-v2-016eb6",
+    "folder": "folder-v2-016eb6",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-serial-killers.jpg",
     "cover_sha256": "799bdafe820cd4b1e6cc2b9dc8cfd89cc71a9073a3b9bf33d6828e6c72b1e0e1",
     "cover_bytes": 84476
   },
   {
     "folder_id": "folder-v2-07d4a4",
+    "folder": "folder-v2-07d4a4",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-amnesia.jpg",
     "cover_sha256": "031f5177e5696cb916a21bb82b424d97b50f87cb73b994f0a164b8ed35e31092",
     "cover_bytes": 95386
   },
   {
     "folder_id": "folder-v2-0fa138",
+    "folder": "folder-v2-0fa138",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-martial-arts.jpg",
     "cover_sha256": "e5e6ad613ff5548b4d29a28ceb1e0770974871ac7ddb7aea958385e2771f6b53",
     "cover_bytes": 94267
   },
   {
     "folder_id": "folder-v2-12f58c",
+    "folder": "folder-v2-12f58c",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-ancient-world.jpg",
     "cover_sha256": "d74b7cd828754fa83adb48782b2c3ef72e5dadfb83d7e6ef395e4dbad51c11d5",
     "cover_bytes": 94913
   },
   {
     "folder_id": "folder-v2-154a74",
+    "folder": "folder-v2-154a74",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-mind-games.jpg",
     "cover_sha256": "b949fae6423787ae213c00d5906fbdcc11a462a0d4ea7d6d70b3e9ddf94024c9",
     "cover_bytes": 86018
   },
   {
     "folder_id": "folder-v2-163a1a",
+    "folder": "folder-v2-163a1a",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-sports.jpg",
     "cover_sha256": "9fccdb945c265068a7b830f759bebd06843da6e4b251ce0256b3c06a79b91045",
     "cover_bytes": 95785
   },
   {
     "folder_id": "folder-v2-1ba216",
+    "folder": "folder-v2-1ba216",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-witchcraft.jpg",
     "cover_sha256": "6e1e56c7f7dff6c7e3a16907ec5eb2eb56ca554f4cc1e185b2354947cd187527",
     "cover_bytes": 72248
   },
   {
     "folder_id": "folder-v2-2061e1",
+    "folder": "folder-v2-2061e1",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-assassins.jpg",
     "cover_sha256": "d7e7628b1b8962d20552390844a6ed2f38bc6aafb2c7b207275ade3246f8dcbb",
     "cover_bytes": 97954
   },
   {
     "folder_id": "folder-v2-233af0",
+    "folder": "folder-v2-233af0",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-secret-societies.jpg",
     "cover_sha256": "c13652eff7d0521b7767d49ae78f3a61a0647fb3ea6fb066e7a36feb042dff56",
     "cover_bytes": 89784
   },
   {
     "folder_id": "folder-v2-324af7",
+    "folder": "folder-v2-324af7",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-space-aliens.jpg",
     "cover_sha256": "e02285308f8c3d7d58404421c444833e43fb1ee1a9eaba300a8aa19d7c976381",
     "cover_bytes": 111821
   },
   {
     "folder_id": "folder-v2-372eb9",
+    "folder": "folder-v2-372eb9",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-disasters.jpg",
     "cover_sha256": "ff96f82e7fe579fe098f6907c966ffbac6bbf9469a936e28b54c1b9a62925056",
     "cover_bytes": 73995
   },
   {
     "folder_id": "folder-v2-397de8",
+    "folder": "folder-v2-397de8",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-heist.jpg",
     "cover_sha256": "3eda74ad1f4727c3560de2da89bfb9df850742ee4f27e3a58de127d023dcd4c5",
     "cover_bytes": 95959
   },
   {
     "folder_id": "folder-v2-3d5486",
+    "folder": "folder-v2-3d5486",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-shipwrecks.jpg",
     "cover_sha256": "5345763a6acec391aa0d9457ac8653c8b53f35cec568c2c0cb46dacfa8bb8129",
     "cover_bytes": 82119
   },
   {
     "folder_id": "folder-v2-3dd1a8",
+    "folder": "folder-v2-3dd1a8",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-world-war-ii.jpg",
     "cover_sha256": "ce03aeb9eff2e6cdb91fef7ae8379ea68e276cb3c94eb6b00fd30be165d4419c",
     "cover_bytes": 79856
   },
   {
     "folder_id": "folder-v2-42b44c",
+    "folder": "folder-v2-42b44c",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-supervillains.jpg",
     "cover_sha256": "71c7c0948b96aaaf5750797344b6f26aacfeb8d9c58f7f3ffdc5184e4378697c",
     "cover_bytes": 102685
   },
   {
     "folder_id": "folder-v2-44ada3",
+    "folder": "folder-v2-44ada3",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-based-on-a-true-story.jpg",
     "cover_sha256": "a71d5f9cb23dc36b117a2329dc4b9f111d3ee8e869b74702d1e80e452a05f350",
     "cover_bytes": 86795
   },
   {
     "folder_id": "folder-v2-463350",
+    "folder": "folder-v2-463350",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-mafia.jpg",
     "cover_sha256": "ac8ca932fabfbd76e1e1b714e6a441843a61afad1fab1e53fc28507fd243ced1",
     "cover_bytes": 110900
   },
   {
     "folder_id": "folder-v2-503ee9",
+    "folder": "folder-v2-503ee9",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-devil.jpg",
     "cover_sha256": "dd42a5229c2242bf919d91232c0910171593164263d5e0d19fa189cb218479ac",
     "cover_bytes": 80919
   },
   {
     "folder_id": "folder-v2-53d569",
+    "folder": "folder-v2-53d569",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-wilderness.jpg",
     "cover_sha256": "489607629e3668d249cc84023361c830bbf42fcda375f6ba2f72ffd97ef04a29",
     "cover_bytes": 83000
   },
   {
     "folder_id": "folder-v2-58fd19",
+    "folder": "folder-v2-58fd19",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-parallel-universes.jpg",
     "cover_sha256": "86f68e6df4deb56cc750061d1c5c9b63fd9b3c5cb4e74cc3114d829fd9ae8db9",
     "cover_bytes": 126769
   },
   {
     "folder_id": "folder-v2-596470",
+    "folder": "folder-v2-596470",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-book-adaptations.jpg",
     "cover_sha256": "e44b1df6d4cb84ae1cbc21ce752c0c81903ee227b5c804f70973685b7c31adca",
     "cover_bytes": 94228
   },
   {
     "folder_id": "folder-v2-5a0cd7",
+    "folder": "folder-v2-5a0cd7",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-plane-crashes.jpg",
     "cover_sha256": "edb3ad59403136dd34bbaaed58e3c581ba276800cb61690b59d6e9cccd1bbf20",
     "cover_bytes": 87510
   },
   {
     "folder_id": "folder-v2-6242ec",
+    "folder": "folder-v2-6242ec",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-cars-racing.jpg",
     "cover_sha256": "689b6178bcdc4bdd64193c8889ab2db8178a70a8eed82a3aca9a1dfb16a49b50",
     "cover_bytes": 89724
   },
   {
     "folder_id": "folder-v2-64f3fe",
+    "folder": "folder-v2-64f3fe",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-deserted-island.jpg",
     "cover_sha256": "447dea622c9dd7a6f521ed68e54f9d034ea24e7b421b699b3ef63d697b513a22",
     "cover_bytes": 96256
   },
   {
     "folder_id": "folder-v2-665cf2",
+    "folder": "folder-v2-665cf2",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-escape.jpg",
     "cover_sha256": "a3eb357749b4a638344ef90f3c5237abfe30d1616254f93f47e05a6968022caf",
     "cover_bytes": 89893
   },
   {
     "folder_id": "folder-v2-67e903",
+    "folder": "folder-v2-67e903",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-spies.jpg",
     "cover_sha256": "0ccdcc08ccb585ffd808527319b6adb5648a49fc3e1264cfb8de5879ad244743",
     "cover_bytes": 103250
   },
   {
     "folder_id": "folder-v2-75b925",
+    "folder": "folder-v2-75b925",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-time-travel-loops.jpg",
     "cover_sha256": "b22770504ad315cfbe078cb5c68b78819cda1734d06cf0400691e495cdaa5f77",
     "cover_bytes": 120398
   },
   {
     "folder_id": "folder-v2-77284d",
+    "folder": "folder-v2-77284d",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-epidemic.jpg",
     "cover_sha256": "683c60a9cb288c58313732b86bbb476b852ca39e62dbebea39efa3092e584b5e",
     "cover_bytes": 100404
   },
   {
     "folder_id": "folder-v2-7fa7a5",
+    "folder": "folder-v2-7fa7a5",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-video-games.jpg",
     "cover_sha256": "de1b8f146ebe25a22cf11942b57db7315788528bc6f7ecbed03e238d8f424785",
     "cover_bytes": 109125
   },
   {
     "folder_id": "folder-v2-82a2f9",
+    "folder": "folder-v2-82a2f9",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-conspiracy.jpg",
     "cover_sha256": "a8da35490dddf8445bb25da90319d133a065fc4d2573ab863eb1e67e3875a90c",
     "cover_bytes": 96098
   },
   {
     "folder_id": "folder-v2-82c0b5",
+    "folder": "folder-v2-82c0b5",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-pirates.jpg",
     "cover_sha256": "9c3345a18a8e35bdaf67f7c0a3e5351da7c62360d4bb151cf9d17d1d85474d28",
     "cover_bytes": 124980
   },
   {
     "folder_id": "folder-v2-8c70fd",
+    "folder": "folder-v2-8c70fd",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-end-of-the-world.jpg",
     "cover_sha256": "3a61c883218525a4fc0b4952a9a35d436cc3cdf037f1e31cbbbf21be41fdf9b0",
     "cover_bytes": 102057
   },
   {
     "folder_id": "folder-v2-ac5549",
+    "folder": "folder-v2-ac5549",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-monsters.jpg",
     "cover_sha256": "11dfce38987e75c38d9120fc89a7b8ac2d5d4a20ad58a57a1d3fc1a54b8747f4",
     "cover_bytes": 80358
   },
   {
     "folder_id": "folder-v2-af27cb",
+    "folder": "folder-v2-af27cb",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-zombies.jpg",
     "cover_sha256": "fcf8c8f26d071179d0c55e4662081f6093c1d41a96dea5b3e8f9201b502d1a8b",
     "cover_bytes": 92727
   },
   {
     "folder_id": "folder-v2-b14f5c",
+    "folder": "folder-v2-b14f5c",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-curses.jpg",
     "cover_sha256": "349ff71f06545b644e31a794bc1c944654bc854104e26e4521111c84d16a4321",
     "cover_bytes": 78529
   },
   {
     "folder_id": "folder-v2-ba63f5",
+    "folder": "folder-v2-ba63f5",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-vampires.jpg",
     "cover_sha256": "95f77323f45c85182206014e09f8ffde4674cf7d3192146290caac35e898527b",
     "cover_bytes": 87513
   },
   {
     "folder_id": "folder-v2-c66ca1",
+    "folder": "folder-v2-c66ca1",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-survival.jpg",
     "cover_sha256": "5bae967d6ba00d190772fe84bd9179774fb36bd5d70761019a223fb62a855281",
     "cover_bytes": 95678
   },
   {
     "folder_id": "folder-v2-ca0fd0",
+    "folder": "folder-v2-ca0fd0",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-ai-robots.jpg",
     "cover_sha256": "9daf8a9eb57b851bff27d31fc0eb79485f9fff73e11a260ad2405e1d584c3d67",
     "cover_bytes": 109159
   },
   {
     "folder_id": "folder-v2-cd9589",
+    "folder": "folder-v2-cd9589",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-prison.jpg",
     "cover_sha256": "f6483000cc8a2908024706990cd5ff4d0ccc48507aa7f6844dcf884c869129a6",
     "cover_bytes": 98719
   },
   {
     "folder_id": "folder-v2-d90acf",
+    "folder": "folder-v2-d90acf",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-experiments.jpg",
     "cover_sha256": "55fc05ac9fddc6c69bc3c43c0640d444fe9cc952e18978bd51467bec4a3fb94c",
     "cover_bytes": 104461
   },
   {
     "folder_id": "folder-v2-e1c156",
+    "folder": "folder-v2-e1c156",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-superheroes.jpg",
     "cover_sha256": "098dee5ebddd53617b7a233e67112734f98dd72ed04396b67c0d122f2c227898",
     "cover_bytes": 114468
   },
   {
     "folder_id": "folder-v2-e7af55",
+    "folder": "folder-v2-e7af55",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-kings-palaces.jpg",
     "cover_sha256": "54d875d8d4f9ea9ffba218d31425358a73b7aafbcf135d612a30e71358cd15cf",
     "cover_bytes": 97905
   },
   {
     "folder_id": "folder-v2-e92ccd",
+    "folder": "folder-v2-e92ccd",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-virtual-reality.jpg",
     "cover_sha256": "dc238e4f363af723b8baf696672f4be01bdb460fee5f79250333525481b99d99",
     "cover_bytes": 102379
   },
   {
     "folder_id": "folder-v2-f37042",
+    "folder": "folder-v2-f37042",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-forbidden-love.jpg",
     "cover_sha256": "aeaf62e6c3774a29ccecd3d95d7228f3a87de746e8c54a895c7cd19c37384111",
     "cover_bytes": 84705
   },
   {
     "folder_id": "folder-v2-f85157",
+    "folder": "folder-v2-f85157",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-post-apocalyptic-dystopian.jpg",
     "cover_sha256": "d944aaf88977b13dea04db636fa1545f392247ae09c99a8e18d0b4c217f0b8a4",
     "cover_bytes": 105010
   },
   {
     "folder_id": "folder-v2-fa7b16",
+    "folder": "folder-v2-fa7b16",
+    "collection": "Themes",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/themes-new-journey.jpg",
     "cover_sha256": "3e8cd4aa2819a906b9b8c74aceee04a524581f4a7fe1283fa2fdd565318dc9d4",
     "cover_bytes": 98047
   },
   {
     "folder_id": "folder-wc-ar",
+    "folder": "folder-wc-ar",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-argentina.jpg",
     "cover_sha256": "bb0264852f634c1e51782e4689eaeb2a504703ff262ec2df67baa080edb32b1f",
     "cover_bytes": 86298
   },
   {
     "folder_id": "folder-wc-br",
+    "folder": "folder-wc-br",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-brazil.jpg",
     "cover_sha256": "9b3cb0718a09dc028b4124bbd0da3f86edced8040b6fd3a55c837ee38d76c921",
     "cover_bytes": 90263
   },
   {
     "folder_id": "folder-wc-cn",
+    "folder": "folder-wc-cn",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-china.jpg",
     "cover_sha256": "4ae959cd3140a79009c7e37120e4bccf6205e549afd544077b5b8a76b69113ff",
     "cover_bytes": 100755
   },
   {
     "folder_id": "folder-wc-de",
+    "folder": "folder-wc-de",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-germany.jpg",
     "cover_sha256": "3eecdd00145250fbf9faac33808bac45effbbd2d55864cbcc6ed0c6a01c13c42",
     "cover_bytes": 90961
   },
   {
     "folder_id": "folder-wc-dk",
+    "folder": "folder-wc-dk",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-denmark.jpg",
     "cover_sha256": "e28d9f70831371905ab55e9dc90ec478866711e85157650c1929a0a7b4820788",
     "cover_bytes": 85705
   },
   {
     "folder_id": "folder-wc-es",
+    "folder": "folder-wc-es",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-spain.jpg",
     "cover_sha256": "e4f9fa345dc0cfd8351fc8b97bb690e72305f669b4dd65095ee6afe59417de56",
     "cover_bytes": 100554
   },
   {
     "folder_id": "folder-wc-fr",
+    "folder": "folder-wc-fr",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-france.jpg",
     "cover_sha256": "fc78319517d94a613f4f3a9e5b044efca526218896089d2bc26326dd0894c633",
     "cover_bytes": 88179
   },
   {
     "folder_id": "folder-wc-gb",
+    "folder": "folder-wc-gb",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-united-kingdom.jpg",
     "cover_sha256": "4e3167bd8a64b48505633638ad4338be330ea98e216fa44320a3c1449f5bb4d5",
     "cover_bytes": 92821
   },
   {
     "folder_id": "folder-wc-hk",
+    "folder": "folder-wc-hk",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-hong-kong.jpg",
     "cover_sha256": "ce727627e328d2a4daa992155a3eb2b1e323683d7a500bb1a218ec7a37c8fef7",
     "cover_bytes": 88841
   },
   {
     "folder_id": "folder-wc-in",
+    "folder": "folder-wc-in",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-india.jpg",
     "cover_sha256": "c2b5dd98bbad1e1f2bcc1b412d76d260c4ab0d759a07b0ac69c392ba9313710a",
     "cover_bytes": 88186
   },
   {
     "folder_id": "folder-wc-ir",
+    "folder": "folder-wc-ir",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-iran.jpg",
     "cover_sha256": "79c898bcde0270ed38088c01639a7d894ee262cbb0b0feac96f6c3207a614100",
     "cover_bytes": 74339
   },
   {
     "folder_id": "folder-wc-it",
+    "folder": "folder-wc-it",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-italy.jpg",
     "cover_sha256": "86665c31d57b1024fb1aee3f28a92b3a588bf70ac8acfab1f347946021bc5231",
     "cover_bytes": 80111
   },
   {
     "folder_id": "folder-wc-jp",
+    "folder": "folder-wc-jp",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-japan.jpg",
     "cover_sha256": "02727748815e66d3e4f61eb7687235fc8ccc42189c509f43659ee23b8be9b1df",
     "cover_bytes": 108019
   },
   {
     "folder_id": "folder-wc-kr",
+    "folder": "folder-wc-kr",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-south-korea.jpg",
     "cover_sha256": "8e6de38b91497b95ba2dae3867317c8902f9ee691357c9e5b1364e9dd268b713",
     "cover_bytes": 90787
   },
   {
     "folder_id": "folder-wc-mx",
+    "folder": "folder-wc-mx",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-mexico.jpg",
     "cover_sha256": "481c5999d46cf49bd01084813eb66ded310c9b760a180014efb7fbe9ff050aa7",
     "cover_bytes": 100234
   },
   {
     "folder_id": "folder-wc-pl",
+    "folder": "folder-wc-pl",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-poland.jpg",
     "cover_sha256": "0f807219e475d4b06e6b5f256daf85c1c00ffcff9ba28e0be1b4b34e95191437",
     "cover_bytes": 77457
   },
   {
     "folder_id": "folder-wc-ru",
+    "folder": "folder-wc-ru",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-russia.jpg",
     "cover_sha256": "817921cfe818f04163dcce3660e1bf5e69cc810388a7cce0ea0fa5f20b130f54",
     "cover_bytes": 87165
   },
   {
     "folder_id": "folder-wc-se",
+    "folder": "folder-wc-se",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-sweden.jpg",
     "cover_sha256": "2a7af800bbcb560569cc447b8f345b1d077657233df04bef2879f6c817359d4d",
     "cover_bytes": 93281
   },
   {
     "folder_id": "folder-wc-th",
+    "folder": "folder-wc-th",
+    "collection": "World Cinema",
     "cover_url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/world-cinema-thailand.jpg",
     "cover_sha256": "cc40adff1e99e515f129fe6876c8f2aec055f08aac9a83a824112b1b2148a3f8",
     "cover_bytes": 92112
