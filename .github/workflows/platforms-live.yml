@@ -1,0 +1,114 @@
+name: Refresh platforms + new releases covers (12h)
+
+# Rebuilds the ten 700x394 English covers (nine Platforms + New Releases) from
+# each folder's own date-descending New Movies / New Series source, and commits
+# only lossless PNGs. It never edits a Nuvio profile, never calls a Nuvio API,
+# and never force-pushes.
+#
+# Copy to .github/workflows/platforms-live.yml in
+# midasmatterhorn/nuvio-platform-art.
+
+on:
+  schedule:
+    # Every 12 hours at 00:57 and 12:57 UTC. GitHub can delay scheduled runs;
+    # the job is idempotent and shares the repository-wide write lock.
+    - cron: "57 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and validate without committing or publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with live-platforms.yml, general-live.yml, animation-live.yml,
+  # decades-live.yml, ranking-covers.yml and refresh-catalogs.yml.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: platforms-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement platforms-live/requirements.txt
+
+      - name: Re-derive and prove the poster masks
+        run: python platforms-live/scripts/derive_masks.py
+
+      - name: Offline contract tests
+        run: python -m unittest discover -s platforms-live/tests -v
+
+      - name: Require the TMDB credential
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to guess artwork."
+            exit 1
+          fi
+
+      - name: Select the newest English posters
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          python platforms-live/scripts/select_posters.py \
+            --today "$(date -u +%F)"
+
+      - name: Composite the proved poster slots
+        run: python platforms-live/scripts/build.py
+
+      - name: Independent integration verifier
+        run: python platforms-live/scripts/verify.py
+
+      - name: Sync verified PNGs (preserve last good on sparse/error)
+        run: |
+          python platforms-live/sync_covers.py \
+            --package-dir platforms-live
+
+      - name: Independent pre-publish validation + pixel proof
+        run: |
+          python platforms-live/validate_covers.py \
+            platforms-live/covers \
+            --package-dir platforms-live \
+            --report platforms-live/checks/publisher-sync.json
+
+      - name: Show cover changes
+        run: git status --short -- platforms-live/covers
+
+      - name: Upload validated covers for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: platforms-live-covers-${{ github.run_id }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            platforms-live/covers/*.png
+            platforms-live/checks/publisher-sync.json
+
+      - name: Publish changed covers
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        env:
+          COVER_COMMIT_MESSAGE: Refresh platforms and new releases covers (${{ github.run_id }})
+        run: bash platforms-live/publish_covers.sh

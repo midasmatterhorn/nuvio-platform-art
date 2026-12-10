@@ -1,0 +1,802 @@
+[
+  {
+    "folder_id": "folder-5r1u6e",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-5r1u6e",
+      "2": "folder-5r1u6e"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "15",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "15",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-e99ym9",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-e99ym9",
+      "2": "folder-e99ym9"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "11",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "11",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-feift3",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-feift3",
+      "2": "folder-feift3"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "2303",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "2303",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-n0eoke",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-n0eoke",
+      "2": "folder-n0eoke"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "387",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "387",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-np-new",
+    "collections": {
+      "1": "New & Popular"
+    },
+    "labels": {
+      "1": "folder-np-new",
+      "2": "folder-np-new"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": null,
+          "voteCountGte": 10,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2020-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": null,
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": null,
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2020-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": null,
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-p0",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-p0",
+      "2": "folder-p0"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "8",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "8",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-p1",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-p1",
+      "2": "folder-p1"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "337",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "337",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-p2",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-p2",
+      "2": "folder-p2"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "9|119",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "9|119",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-p3",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-p3",
+      "2": "folder-p3"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "1899",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "1899",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  },
+  {
+    "folder_id": "folder-p4",
+    "collections": {
+      "1": "Platforms"
+    },
+    "labels": {
+      "1": "folder-p4",
+      "2": "folder-p4"
+    },
+    "sources": [
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Movies",
+        "sortBy": "primary_release_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 20,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "350",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "MOVIE",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      },
+      {
+        "type": null,
+        "genre": null,
+        "title": "New Series",
+        "sortBy": "first_air_date.desc",
+        "tmdbId": null,
+        "addonId": null,
+        "filters": {
+          "year": null,
+          "withGenres": null,
+          "watchRegion": "US",
+          "voteCountGte": 5,
+          "withKeywords": null,
+          "withNetworks": null,
+          "withCompanies": null,
+          "withoutGenres": null,
+          "releaseDateGte": "2023-01-01",
+          "releaseDateLte": null,
+          "voteAverageGte": null,
+          "voteAverageLte": null,
+          "withoutKeywords": null,
+          "withoutCompanies": null,
+          "withOriginCountry": null,
+          "withWatchProviders": "350",
+          "withOriginalLanguage": null,
+          "withoutWatchProviders": null
+        },
+        "sortHow": null,
+        "provider": "tmdb",
+        "catalogId": null,
+        "mediaType": "TV",
+        "traktListId": null,
+        "tmdbSourceType": "DISCOVER"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+# Generated at refresh time; never committed to the public art repo.
+checks/
+evidence/
+reports/
+dist/
+out/
+work/
+source/posters/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store

@@ -1,0 +1,329 @@
+{
+  "schema": "nuvio-cover-publisher/expected-png-v1",
+  "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers",
+  "format": "png",
+  "content_type": "image/png",
+  "count": 10,
+  "covers": [
+    {
+      "folder_id": "folder-5r1u6e",
+      "slug": "hulu",
+      "file": "folder-5r1u6e.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-5r1u6e.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/hulu.jpg",
+      "original_sha256": "7988558f3bf154ba6986ec672779e109e20542ea4722ccce3eccb5b69e5c1930",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-e99ym9",
+      "slug": "mubi",
+      "file": "folder-e99ym9.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-e99ym9.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/mubi.jpg",
+      "original_sha256": "204ee624267e2714038c5b7c19386dcf90a8dabdf58eb4894d8b60e09cbab45f",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-feift3",
+      "slug": "paramount",
+      "file": "folder-feift3.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-feift3.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/paramount.jpg",
+      "original_sha256": "c8f96d202dd5fa403923d8147f321a877b51e3575f652f063113b85beecff400",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-n0eoke",
+      "slug": "peacock",
+      "file": "folder-n0eoke.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-n0eoke.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/peacock.jpg",
+      "original_sha256": "701a8a8b43cf978a461463e662e691d372afefef6e292311e9481898a608033a",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-np-new",
+      "slug": "new-releases",
+      "file": "folder-np-new.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-np-new.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/new-releases.jpg",
+      "original_sha256": "a3740db6f7b14137dd66feffe71e28be96b0a05320a358f29e1e6b5207e030f0",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/new-releases-snow.png",
+        "source/masks/new-releases-robin.png",
+        "source/masks/new-releases-dracula.png",
+        "source/masks/new-releases-disney.png"
+      ],
+      "mask_sha256": [
+        "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b",
+        "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f",
+        "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb",
+        "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741"
+      ]
+    },
+    {
+      "folder_id": "folder-p0",
+      "slug": "netflix",
+      "file": "folder-p0.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-p0.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/netflix.jpg",
+      "original_sha256": "9a1f1dc0a02f3866b2b2903c839e644b468a7db33f9a98ca7897457467cdd9a5",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-p1",
+      "slug": "disney",
+      "file": "folder-p1.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-p1.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/disney.jpg",
+      "original_sha256": "71f7d05bf92f1680fa3bd3a9a974aaeac6421007994f77c3d8dd708a98dfaa09",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-p2",
+      "slug": "prime-video",
+      "file": "folder-p2.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-p2.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/prime-video.jpg",
+      "original_sha256": "160708e33dbea221938d7fdab5493b104957da07ae21754980b7200652ff6b88",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-p3",
+      "slug": "hbo-max",
+      "file": "folder-p3.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-p3.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/hbo-max.jpg",
+      "original_sha256": "e0cea1d8b1ecbe6e18438f58c1e5ebf710abdd686d888cb68b81f9bee75ad7bb",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    },
+    {
+      "folder_id": "folder-p4",
+      "slug": "apple-tv",
+      "file": "folder-p4.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/platforms-live/covers/folder-p4.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "source/covers/apple-tv.jpg",
+      "original_sha256": "a0705c768442acca28bc7cbfaa45f81efac6724713afa3c5b3088700d096cbe1",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "source/masks/platform-snow.png",
+        "source/masks/platform-robin.png",
+        "source/masks/platform-dracula.png",
+        "source/masks/platform-disney.png"
+      ],
+      "mask_sha256": [
+        "a29bf97678e2d77fc42e69180806ffbaea38af24a329a32ddea36c149642ba41",
+        "5472dcc21ed89671cd3067032301315ac44c7311538b981e53825050734b9653",
+        "3540b140e5ee48692a23b50cc573e018f10398308feaf489f16fe835fd483a53",
+        "818c43d7e79e1876f6ba028fdf4e81e649768a493e97c829ca60cc1793649596"
+      ]
+    }
+  ]
+}

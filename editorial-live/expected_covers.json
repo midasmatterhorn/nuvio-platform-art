@@ -1,0 +1,137 @@
+{
+  "schema": "nuvio-cover-publisher/expected-png-v1",
+  "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers",
+  "format": "png",
+  "content_type": "image/png",
+  "count": 4,
+  "covers": [
+    {
+      "folder_id": "folder-byitt4",
+      "slug": "top-picks",
+      "file": "folder-byitt4.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers/folder-byitt4.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        1400,
+        788
+      ],
+      "original": "assets/covers/top-picks.png",
+      "original_sha256": "346e96e62a59f24fdbc284b2d49cbd6f4b091983076c3ae7b17506e6b8f4d339",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "assets/masks/scale2/mask_snow.png",
+        "assets/masks/scale2/mask_robin.png",
+        "assets/masks/scale2/mask_dracula.png",
+        "assets/masks/scale2/mask_disney.png"
+      ],
+      "mask_sha256": [
+        "1d7360e1ebb70626874573b9ab0a77949bef2c47e1d570b1cfef24a4c13aa0a3",
+        "7ed1dd4a434f63518328bbac37e38bddd1eea4cb72e6b02065717b9eeedee3e5",
+        "36253f471c7f22ebd36b4a2de32fa793934e3999a2199603a8adb2b21a433a13",
+        "58f0cc782f8d6f1c8c9ca1d076071d23fc580363b295a7ca04314bbced539e52"
+      ]
+    },
+    {
+      "folder_id": "folder-np-pop",
+      "slug": "trending-now",
+      "file": "folder-np-pop.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers/folder-np-pop.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "assets/covers/trending-now.jpg",
+      "original_sha256": "e4b95257914ef3a683c6f2c2d3a77bb72ee65511e9acf0de56ce554686dca540",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "assets/masks/mask_snow.png",
+        "assets/masks/mask_robin.png",
+        "assets/masks/mask_dracula.png",
+        "assets/masks/mask_disney.png"
+      ],
+      "mask_sha256": [
+        "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b",
+        "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f",
+        "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb",
+        "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741"
+      ]
+    },
+    {
+      "folder_id": "folder-np-seri",
+      "slug": "movie-series",
+      "file": "folder-np-seri.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers/folder-np-seri.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "assets/covers/movie-series.jpg",
+      "original_sha256": "3aac94a9da4d1fce5f8052a74ffc3bb9d439000c5032f00d4a09c87fbeb57cb1",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "assets/masks/mask_snow.png",
+        "assets/masks/mask_robin.png",
+        "assets/masks/mask_dracula.png",
+        "assets/masks/mask_disney.png"
+      ],
+      "mask_sha256": [
+        "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b",
+        "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f",
+        "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb",
+        "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741"
+      ]
+    },
+    {
+      "folder_id": "folder-np-top",
+      "slug": "top-rated",
+      "file": "folder-np-top.png",
+      "url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers/folder-np-top.png",
+      "format": "png",
+      "content_type": "image/png",
+      "canvas": [
+        700,
+        394
+      ],
+      "original": "assets/covers/top-rated.jpg",
+      "original_sha256": "eb351f6f28cc9f43087da91381d4fc8649cdc1eb3290d27092686ffb3e14182c",
+      "mask_slots": [
+        "snow",
+        "robin",
+        "dracula",
+        "disney"
+      ],
+      "mask_files": [
+        "assets/masks/mask_snow.png",
+        "assets/masks/mask_robin.png",
+        "assets/masks/mask_dracula.png",
+        "assets/masks/mask_disney.png"
+      ],
+      "mask_sha256": [
+        "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b",
+        "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f",
+        "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb",
+        "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741"
+      ]
+    }
+  ]
+}

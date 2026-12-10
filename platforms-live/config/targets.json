@@ -1,0 +1,205 @@
+{
+  "language": "en",
+  "tiles_per_cover": 4,
+  "targets": [
+    {
+      "slug": "apple-tv",
+      "folder_id": "folder-p4",
+      "label": "Apple TV+",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/apple-tv.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          48,
+          126,
+          265,
+          224
+        ]
+      ]
+    },
+    {
+      "slug": "hbo-max",
+      "folder_id": "folder-p3",
+      "label": "HBO Max",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/hbo-max.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          55,
+          110,
+          255,
+          242
+        ]
+      ]
+    },
+    {
+      "slug": "mubi",
+      "folder_id": "folder-e99ym9",
+      "label": "MUBI",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/mubi.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          45,
+          142,
+          352,
+          242
+        ]
+      ]
+    },
+    {
+      "slug": "netflix",
+      "folder_id": "folder-p0",
+      "label": "Netflix",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/netflix.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          45,
+          135,
+          405,
+          268
+        ]
+      ]
+    },
+    {
+      "slug": "prime-video",
+      "folder_id": "folder-p2",
+      "label": "Prime Video",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/prime-video.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          38,
+          142,
+          400,
+          270
+        ]
+      ]
+    },
+    {
+      "slug": "hulu",
+      "folder_id": "folder-5r1u6e",
+      "label": "Hulu",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/hulu.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          50,
+          148,
+          243,
+          242
+        ],
+        [
+          230,
+          180,
+          290,
+          238
+        ]
+      ]
+    },
+    {
+      "slug": "paramount",
+      "folder_id": "folder-feift3",
+      "label": "Paramount+",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/paramount.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          42,
+          108,
+          320,
+          278
+        ]
+      ]
+    },
+    {
+      "slug": "disney",
+      "folder_id": "folder-p1",
+      "label": "Disney+",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/disney.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          45,
+          128,
+          316,
+          238
+        ]
+      ]
+    },
+    {
+      "slug": "peacock",
+      "folder_id": "folder-n0eoke",
+      "label": "Peacock",
+      "collection": "Platforms",
+      "family": "platform",
+      "cover": "source/covers/peacock.jpg",
+      "source_titles": {
+        "movie": "New Movies",
+        "tv": "New Series"
+      },
+      "logo_guards": [
+        [
+          45,
+          128,
+          398,
+          250
+        ]
+      ]
+    },
+    {
+      "slug": "new-releases",
+      "folder_id": "folder-np-new",
+      "label": "New Releases",
+      "collection": "New & Popular",
+      "family": "new-releases",
+      "cover": "source/covers/new-releases.jpg",
+      "source_titles": {
+        "movie": "Movies",
+        "tv": "Series"
+      },
+      "logo_guards": []
+    }
+  ]
+}

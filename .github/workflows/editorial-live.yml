@@ -1,0 +1,122 @@
+name: Refresh editorial covers (12h)
+
+# Rebuilds Trending Now, Top Picks, Top Rated on IMDb and Movie Series from each
+# folder's own source, and commits only lossless PNGs. It never edits a Nuvio
+# profile, never calls a Nuvio API, and never force-pushes.
+#
+# Copy to .github/workflows/editorial-live.yml in
+# midasmatterhorn/nuvio-platform-art.
+
+on:
+  schedule:
+    # Every 12 hours at 00:02 and 12:02 UTC. GitHub can delay scheduled runs;
+    # the job is idempotent and shares the repository-wide write lock.
+    - cron: "2 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build and validate without committing or publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with live-platforms.yml, platforms-live.yml, general-live.yml,
+  # animation-live.yml, decades-live.yml, ranking-covers.yml and
+  # refresh-catalogs.yml.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: editorial-live
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: editorial-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement requirements.txt
+
+      - name: Offline contract tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Plan the four covers
+        run: python run.py plan
+
+      - name: Require the TMDB credential
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to guess artwork."
+            exit 1
+          fi
+
+      - name: Check the private addon secret
+        env:
+          NUVIO_STREMLIST_MANIFEST_URL: ${{ secrets.NUVIO_STREMLIST_MANIFEST_URL }}
+        run: |
+          if [ -z "${NUVIO_STREMLIST_MANIFEST_URL:-}" ]; then
+            echo "::warning::NUVIO_STREMLIST_MANIFEST_URL is not configured; IMDb Top Rated will keep its last published cover."
+          fi
+
+      - name: Select the newest released posters
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          NUVIO_STREMLIST_MANIFEST_URL: ${{ secrets.NUVIO_STREMLIST_MANIFEST_URL }}
+        run: |
+          python run.py --today "$(date -u +%F)" select
+
+      - name: Build canonical lossless PNGs
+        run: python run.py build
+
+      - name: Independent integration verifier
+        run: python run.py verify
+
+      - name: Sync verified PNGs (preserve last good on sparse/error)
+        run: python sync_covers.py --package-dir .
+
+      - name: Independent pre-publish validation + pixel proof
+        run: |
+          python validate_covers.py covers \
+            --package-dir . \
+            --report checks/publisher-sync.json
+
+      - name: Show cover changes
+        run: git -C "$GITHUB_WORKSPACE" status --short -- editorial-live/covers
+
+      - name: Upload validated covers for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-live-covers-${{ github.run_id }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            editorial-live/covers/*.png
+            editorial-live/checks/publisher-sync.json
+
+      - name: Publish changed covers
+        if: >-
+          github.ref == 'refs/heads/main' &&
+          (github.event_name != 'workflow_dispatch' ||
+          github.event.inputs.dry_run != 'true')
+        env:
+          COVER_COMMIT_MESSAGE: Refresh editorial covers (${{ github.run_id }})
+        run: bash publish_covers.sh

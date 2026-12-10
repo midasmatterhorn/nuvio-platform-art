@@ -1,0 +1,79 @@
+{
+  "source_map": {
+    "file": "assets/source-map.json",
+    "sha256": "39ac14803cf0f097959e9c2349fe3f777bd7b84ffcaffcbcf96e7ac7634e4a2f",
+    "full_sha256": "e16b333eaf9a7c3690860ed92fce0444a9b27edd304d5fbfa4301fb9fe2803e8",
+    "sanitized": true,
+    "target_folders": 4
+  },
+  "masks": {
+    "snow": {
+      "file": "assets/masks/mask_snow.png",
+      "sha256": "2bad919cac7fd8439982f5d83bad80db9c7f794ac2a1b330f734dcb94b23d32b"
+    },
+    "robin": {
+      "file": "assets/masks/mask_robin.png",
+      "sha256": "7bfff3375dba0ad10b5941379d9c7dbdfb0af41d694c5f2f756f3e55d72c397f"
+    },
+    "dracula": {
+      "file": "assets/masks/mask_dracula.png",
+      "sha256": "e5555034d5b72f3118a6289676a557d82f896a4ca41e5219d54cf7f5d99284bb"
+    },
+    "disney": {
+      "file": "assets/masks/mask_disney.png",
+      "sha256": "ec1ab5e7748bffc7d80e6f962670193a7f475689f1fa17e50e8df3b691ed9741"
+    }
+  },
+  "covers": {
+    "trending-now.jpg": {
+      "file": "assets/covers/trending-now.jpg",
+      "sha256": "e4b95257914ef3a683c6f2c2d3a77bb72ee65511e9acf0de56ce554686dca540"
+    },
+    "top-rated.jpg": {
+      "file": "assets/covers/top-rated.jpg",
+      "sha256": "eb351f6f28cc9f43087da91381d4fc8649cdc1eb3290d27092686ffb3e14182c"
+    },
+    "movie-series.jpg": {
+      "file": "assets/covers/movie-series.jpg",
+      "sha256": "3aac94a9da4d1fce5f8052a74ffc3bb9d439000c5032f00d4a09c87fbeb57cb1"
+    },
+    "top-picks.png": {
+      "file": "assets/covers/top-picks.png",
+      "sha256": "346e96e62a59f24fdbc284b2d49cbd6f4b091983076c3ae7b17506e6b8f4d339"
+    }
+  },
+  "scaled_masks": {
+    "snow": {
+      "file": "assets/masks/scale2/mask_snow.png",
+      "sha256": "1d7360e1ebb70626874573b9ab0a77949bef2c47e1d570b1cfef24a4c13aa0a3",
+      "canvas": [
+        1400,
+        788
+      ]
+    },
+    "robin": {
+      "file": "assets/masks/scale2/mask_robin.png",
+      "sha256": "7ed1dd4a434f63518328bbac37e38bddd1eea4cb72e6b02065717b9eeedee3e5",
+      "canvas": [
+        1400,
+        788
+      ]
+    },
+    "dracula": {
+      "file": "assets/masks/scale2/mask_dracula.png",
+      "sha256": "36253f471c7f22ebd36b4a2de32fa793934e3999a2199603a8adb2b21a433a13",
+      "canvas": [
+        1400,
+        788
+      ]
+    },
+    "disney": {
+      "file": "assets/masks/scale2/mask_disney.png",
+      "sha256": "58f0cc782f8d6f1c8c9ca1d076071d23fc580363b295a7ca04314bbced539e52",
+      "canvas": [
+        1400,
+        788
+      ]
+    }
+  }
+}

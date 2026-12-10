@@ -1,0 +1,96 @@
+{
+  "captured_at": "2026-12-06T00:00:00Z",
+  "origin": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/",
+  "covers": [
+    {
+      "slug": "apple-tv",
+      "folder_id": "folder-p4",
+      "file": "source/covers/apple-tv.jpg",
+      "sha256": "a0705c768442acca28bc7cbfaa45f81efac6724713afa3c5b3088700d096cbe1",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-apple-tv.jpg"
+    },
+    {
+      "slug": "hbo-max",
+      "folder_id": "folder-p3",
+      "file": "source/covers/hbo-max.jpg",
+      "sha256": "e0cea1d8b1ecbe6e18438f58c1e5ebf710abdd686d888cb68b81f9bee75ad7bb",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-hbo-max.jpg"
+    },
+    {
+      "slug": "mubi",
+      "folder_id": "folder-e99ym9",
+      "file": "source/covers/mubi.jpg",
+      "sha256": "204ee624267e2714038c5b7c19386dcf90a8dabdf58eb4894d8b60e09cbab45f",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-mubi.jpg"
+    },
+    {
+      "slug": "netflix",
+      "folder_id": "folder-p0",
+      "file": "source/covers/netflix.jpg",
+      "sha256": "9a1f1dc0a02f3866b2b2903c839e644b468a7db33f9a98ca7897457467cdd9a5",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-netflix.jpg"
+    },
+    {
+      "slug": "prime-video",
+      "folder_id": "folder-p2",
+      "file": "source/covers/prime-video.jpg",
+      "sha256": "160708e33dbea221938d7fdab5493b104957da07ae21754980b7200652ff6b88",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-prime-video.jpg"
+    },
+    {
+      "slug": "hulu",
+      "folder_id": "folder-5r1u6e",
+      "file": "source/covers/hulu.jpg",
+      "sha256": "7988558f3bf154ba6986ec672779e109e20542ea4722ccce3eccb5b69e5c1930",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-hulu.jpg"
+    },
+    {
+      "slug": "paramount",
+      "folder_id": "folder-feift3",
+      "file": "source/covers/paramount.jpg",
+      "sha256": "c8f96d202dd5fa403923d8147f321a877b51e3575f652f063113b85beecff400",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-paramount.jpg"
+    },
+    {
+      "slug": "disney",
+      "folder_id": "folder-p1",
+      "file": "source/covers/disney.jpg",
+      "sha256": "71f7d05bf92f1680fa3bd3a9a974aaeac6421007994f77c3d8dd708a98dfaa09",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-disney.jpg"
+    },
+    {
+      "slug": "peacock",
+      "folder_id": "folder-n0eoke",
+      "file": "source/covers/peacock.jpg",
+      "sha256": "701a8a8b43cf978a461463e662e691d372afefef6e292311e9481898a608033a",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/platforms-peacock.jpg"
+    },
+    {
+      "slug": "new-releases",
+      "folder_id": "folder-np-new",
+      "file": "source/covers/new-releases.jpg",
+      "sha256": "a3740db6f7b14137dd66feffe71e28be96b0a05320a358f29e1e6b5207e030f0",
+      "width": 700,
+      "height": 394,
+      "url": "https://raw.githubusercontent.com/izlemeli/nuvio/refs/heads/main/collections/x/new-popular-new-releases.jpg"
+    }
+  ]
+}

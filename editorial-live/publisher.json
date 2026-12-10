@@ -1,0 +1,11 @@
+{
+  "schema": "nuvio-cover-publisher/config-v1",
+  "name": "editorial-live",
+  "integration": "editorial-live-refresh",
+  "image_format": "png",
+  "expected_index": "expected_covers.json",
+  "expected_count": 4,
+  "published_directory": "covers",
+  "repo_published_directory": "editorial-live/covers",
+  "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/editorial-live/covers"
+}
