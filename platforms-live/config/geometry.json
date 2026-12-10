@@ -14,8 +14,13 @@
       }
     },
     "platform": {
-      "provenance": "calibrated at build time from the nine 700x394 Platforms originals (median reliable edge); off-canvas edges inferred",
-      "template": null
+      "provenance": "calibrated 2026-12-10 from the nine 700x394 Platforms originals (median reliable edge); off-canvas edges inferred. Pinned here so CI rasterises the exact committed masks instead of a platform-dependent float recalibration.",
+      "template": {
+        "snow": [350.216, -35.0, 500.829, 185.76],
+        "robin": [350.522, 199.903, 500.956, 425.876],
+        "dracula": [515.173, 263.622, 679.824, 489.872],
+        "disney": [350.864, 439.99, 501.195, 685.0]
+      }
     }
   },
   "edge_probes": {
