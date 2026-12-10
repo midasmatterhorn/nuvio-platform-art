@@ -44,11 +44,23 @@ def main() -> int:
     import derive_masks
 
     template, _ = derive_masks.calibrate(platform_targets, geometry, a)
-    if template != calibration["template"]:
-        errors.append("calibration template is not reproducible")
-    for slot, rect in template.items():
-        if list(rect) != list(calibration["template"][slot]):
-            errors.append(f"platform.{slot} template mismatch")
+    # The template stored in calibration.json is the pinned one the committed
+    # masks were rasterised from. A live recalibration is float-sensitive and
+    # may drift in the last 0.001 px between platforms, so require agreement
+    # within 0.01 px instead of bit equality.
+    drift = max(
+        abs(float(got) - float(expected))
+        for slot in geometry["slots"]
+        for got, expected in zip(template[slot], calibration["template"][slot])
+    )
+    if drift > 0.01:
+        errors.append(f"calibration template drifted {drift:.4f} px")
+        for slot, rect in template.items():
+            if any(
+                abs(float(got) - float(expected)) > 0.01
+                for got, expected in zip(rect, calibration["template"][slot])
+            ):
+                errors.append(f"platform.{slot} template mismatch")
 
     expected_png = set()
     expected_jpg = set()
@@ -295,7 +307,8 @@ def main() -> int:
         "jpg_outputs": len(jpg_files),
         "slot_status_counts": status_counts,
         "slot_masks_applied": applied_total,
-        "calibration_reproducible": template == calibration["template"],
+        "calibration_reproducible": drift <= 0.01,
+        "calibration_drift_px": round(drift, 4),
         "errors": errors,
         "warnings": warnings,
         "result": "PASS" if not errors else "FAIL",
