@@ -22,6 +22,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="${COVER_REPO_ROOT:-$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)}"
 cd "$REPO_ROOT"
 
+# A rebase rewrites the commit and therefore needs a committer identity, which
+# a GitHub runner does not configure globally. Export it for the whole script
+# instead of passing it to `git commit` only.
+export GIT_AUTHOR_NAME="${COVER_GIT_NAME:-github-actions[bot]}"
+export GIT_AUTHOR_EMAIL="${COVER_GIT_EMAIL:-41898282+github-actions[bot]@users.noreply.github.com}"
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME"
+export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
 PACKAGE_DIR="${COVER_PACKAGE_DIR:-$SCRIPT_DIR}"
 PYTHON="${COVER_PYTHON:-python3}"
 PUBLISH_DIR="${COVER_PUBLISH_DIR:-$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1]))["repo_published_directory"])' "$PACKAGE_DIR/publisher.json")}"
