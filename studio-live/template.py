@@ -1,103 +1,81 @@
-"""Pixel renderer for the live Nuvio 'brand' cover template (1600x900 WebP).
+"""Studio cover renderer on the collection-cover reference wall.
 
-The layout constants below are transcribed from the public generator that made
-the live covers (`mali-king/nuvio-collections`, `build/covers.py`, function
-``brand``). Nothing is redesigned: the 7-column poster wall, -11 deg rotation,
-1.02 scale, poster grade, tint/shade/edge layers, logo sizing, drop shadow and
-2 px frame are the original CSS values.
+This replaces the old "centered brand logo on a 7x3 wall at -11 deg" studio
+template with the collection-cover layout used by the live New Releases /
+Trending / Top Picks folders:
 
-CSS filters are specified in linearRGB, so the poster grade is evaluated in
-linear light. Blending (hue/color, alpha compositing, noise overlay) stays in
-sRGB, which is what a browser does.
+  * 700x394 reference canvas (rendered here at 1600x900, scale 16/7);
+  * a cascading poster wall at -21.9 deg, measured from
+    work/decade-mask-proof/checks/edge_geometry.json and the live
+    work/remaining-cover-deploy/repo/platforms-live/covers/folder-np-new.png:
+      - poster card            148.5 x 222.8 px at 700w (2:3)
+      - corner radius          8 px at 700w
+      - column pitch           162.3 px  (gap 13.8)
+      - row pitch              236.7 px  (gap 13.9)
+      - per-column phase       +63.2 px down for each column to the right
+      - wall rotation          -21.9 deg (CSS) == cv2 rectification -21.9
+  * the same left->right + bottom scrim, corner falloff and 5% grain as the
+    reference family;
+  * the true studio mark, fitted at the left middle in its own colours
+    (near-black marks are rendered as their official white inverse so they
+    stay legible on the dark scrim - hue is never invented or tinted);
+  * no outer frame.
 
-Only Pillow + numpy are needed; no browser, Playwright or font is used.
+Only Pillow + numpy are used. The renderer is deterministic: the same posters,
+logo and seed always produce byte-identical pixels.
 """
 from __future__ import annotations
 
 import math
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
-W, H = 1600, 900
-BG = (9, 9, 13)
+# -- output -----------------------------------------------------------------
+W, H = 1600, 900                     # 16:9, same as the published studio covers
+REF_W, REF_H = 700, 394              # measured reference family canvas
+SS = 2                               # supersample before the final downscale
 
-# -- poster wall (covers.py: .wall / .p) --------------------------------------
-WALL_W = 2350.0
-COLS = 7
-GAP = 22.0
-RADIUS = 14.0
-ROTATE = 11.0          # CSS rotate(-11deg); PIL rotates the other way
-SCALE = 1.02
-TILES = 21             # 7 x 3, template pads/repeats to this count
-POSTER_SAT = 0.9
-POSTER_BRIGHT = 0.6
-SHADOW_DY, SHADOW_BLUR, SHADOW_ALPHA = 18, 40, 0.5
-COL_W = (WALL_W - (COLS - 1) * GAP) / COLS
-TILE_H = COL_W * 3 / 2
-WALL_H = 3 * TILE_H + 2 * GAP
+# -- measured reference wall geometry (700x394 space) -----------------------
+ROTATION_CV = -21.9                  # cv2.getRotationMatrix2D angle for rect
+CARD_W, CARD_H = 148.5, 222.8        # 2:3 poster card
+CARD_RADIUS = 8.0                    # measured at 700w
+COL_PITCH = 162.3                    # column pitch (gap 13.8)
+ROW_PITCH = 236.7                    # row pitch (gap 13.9)
+COL_SHIFT = 63.2                     # cascade: each column down 63.2 px
+ANCHOR_COL, ANCHOR_LEFT, ANCHOR_TOP = 1, 352.5, 201.7   # measured "robin" card
+COL_RANGE = (-2, 6)                  # columns drawn (clipped by the canvas)
+ROW_RANGE = (-2, 3)                  # cards per column
+CARD_STROKE = 1.0                    # 1 px light card edge at 700w
 
-# -- overlay layers (covers.py: .shade / .edge / .tint) ----------------------
+# -- poster grade (reference looks natural, not the dark brand wall) --------
+POSTER_SAT = 1.0
+POSTER_BRIGHT = 1.0
+POSTER_CONTRAST = 1.02
+SHADOW_DY, SHADOW_BLUR, SHADOW_ALPHA = 12.0, 26.0, 0.42
+BG = (7, 7, 10)
+
+# -- reference overlay layers (scene template of the collection covers) -----
 INK = np.array([6, 6, 9], dtype=np.float32) / 255.0
-SHADE = ((0.58 * W, 0.64 * H), [(0.0, 0.82), (0.55, 0.60), (1.0, 0.40)])
-EDGE = [(0.0, 0.65), (0.32, 0.0), (0.68, 0.0), (1.0, 0.55)]
-TINT_RADIAL = ((0.52 * W, 0.62 * H),
-               [(0.0, 0x66 / 255), (0.48, 0x26 / 255), (0.78, 0.0)])
-NEUTRAL = np.array([170, 180, 200], dtype=np.float32) / 255.0
-NEUTRAL_RADIAL = ((0.52 * W, 0.62 * H),
-                  [(0.0, 0.16), (0.75, 0.0)])
+G1 = [(0.00, 0.90), (0.32, 0.62), (0.62, 0.12), (0.76, 0.00)]
+G2 = [(0.00, 0.90), (0.40, 0.35), (0.64, 0.00)]
+G3_CENTER = (1.0, 0.0)
+G3_RADIUS = (1.20, 0.90)
+G3 = [(0.00, 0.00), (0.45, 0.00), (1.00, 0.30)]
+NOISE_ALPHA = 0.05
 
-# -- logo (covers.py: .center / .logo) --------------------------------------
-LOGO_AREA = 230000.0
-LOGO_MAX_W, LOGO_MAX_H = 1000, 380
-LOGO_DY, LOGO_BLUR, LOGO_ALPHA = 12, 40, 0.75
-FRAME_ALPHA = 0.06
+# -- studio mark (left middle, authentic colours) ---------------------------
+LOGO_LEFT = 96.0                     # reference text left edge at 1600w
+LOGO_CENTER_Y = 450.0
+LOGO_AREA = 105_000.0                # optical area at 1600w
+LOGO_MAX_W, LOGO_MAX_H = 500, 230
+LOGO_DY, LOGO_BLUR, LOGO_ALPHA = 10.0, 34.0, 0.62
+DARK_INK_LUMA = 0.30                 # below this a mark is flipped to white
 
 
 def _hex(value: str) -> np.ndarray:
     v = value.lstrip("#")
     return np.array([int(v[i:i + 2], 16) for i in (0, 2, 4)], dtype=np.float32) / 255.0
-
-
-def _hsl(rgb: np.ndarray):
-    mx = rgb.max(2)
-    mn = rgb.min(2)
-    light = (mx + mn) / 2.0
-    delta = mx - mn
-    sat = np.where(delta > 1e-9, delta / np.maximum(1 - np.abs(2 * light - 1), 1e-9), 0.0)
-    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
-    hue = np.zeros_like(light)
-    m = delta > 1e-9
-    rm, gm, bm = m & (mx == r), m & (mx == g), m & (mx == b)
-    hue[rm] = ((g[rm] - b[rm]) / delta[rm]) % 6
-    hue[gm] = (b[gm] - r[gm]) / delta[gm] + 2
-    hue[bm] = (r[bm] - g[bm]) / delta[bm] + 4
-    return hue / 6.0, sat, light
-
-
-def _rgb_from_hsl(hue: np.ndarray, sat: np.ndarray, light: np.ndarray) -> np.ndarray:
-    chroma = (1 - np.abs(2 * light - 1)) * sat
-    hp = (hue % 1.0) * 6.0
-    x = chroma * (1 - np.abs(hp % 2 - 1))
-    r = np.zeros_like(hue)
-    g = np.zeros_like(hue)
-    b = np.zeros_like(hue)
-    for i in range(6):
-        m = (hp >= i) & (hp < i + 1)
-        if i == 0:
-            r[m], g[m], b[m] = chroma[m], x[m], 0
-        elif i == 1:
-            r[m], g[m], b[m] = x[m], chroma[m], 0
-        elif i == 2:
-            r[m], g[m], b[m] = 0, chroma[m], x[m]
-        elif i == 3:
-            r[m], g[m], b[m] = 0, x[m], chroma[m]
-        elif i == 4:
-            r[m], g[m], b[m] = x[m], 0, chroma[m]
-        else:
-            r[m], g[m], b[m] = chroma[m], 0, x[m]
-    base = light - chroma / 2
-    return np.stack([r + base, g + base, b + base], axis=-1)
 
 
 def _srgb_to_linear(x: np.ndarray) -> np.ndarray:
@@ -109,29 +87,23 @@ def _linear_to_srgb(x: np.ndarray) -> np.ndarray:
 
 
 def grade_poster(im: Image.Image, sat: float = POSTER_SAT,
-                 bright: float = POSTER_BRIGHT) -> Image.Image:
-    """CSS filter:saturate(.9) brightness(.6), evaluated in linearRGB."""
+                 bright: float = POSTER_BRIGHT,
+                 contrast: float = POSTER_CONTRAST) -> Image.Image:
+    """saturate/brightness/contrast in linear light (CSS filter order)."""
     x = np.asarray(im.convert("RGB"), dtype=np.float32) / 255.0
     lin = _srgb_to_linear(x)
     r, g, b = lin[..., 0], lin[..., 1], lin[..., 2]
     nr = (0.213 + 0.787 * sat) * r + (0.715 - 0.715 * sat) * g + (0.072 - 0.072 * sat) * b
     ng = (0.213 - 0.213 * sat) * r + (0.715 + 0.285 * sat) * g + (0.072 - 0.072 * sat) * b
     nb = (0.213 - 0.213 * sat) * r + (0.715 - 0.715 * sat) * g + (0.072 + 0.928 * sat) * b
-    out = np.clip(np.stack([nr, ng, nb], axis=-1) * bright, 0, 1)
-    out = np.clip(_linear_to_srgb(out), 0, 1)
+    out = np.stack([nr, ng, nb], axis=-1) * bright
+    out = (out - 0.5) * contrast + 0.5
+    out = np.clip(_linear_to_srgb(np.clip(out, 0, 1)), 0, 1)
     return Image.fromarray((out * 255 + 0.5).astype(np.uint8))
 
 
-def _rounded_mask(w: int, h: int, radius: float, ss: int = 1) -> Image.Image:
-    m = Image.new("L", (w * ss, h * ss), 0)
-    ImageDraw.Draw(m).rounded_rectangle(
-        [0, 0, w * ss - 1, h * ss - 1], radius=radius * ss, fill=255
-    )
-    return m.resize((w, h), Image.LANCZOS) if ss > 1 else m
-
-
-def _cover_resize(im: Image.Image, w: int, h: int) -> Image.Image:
-    """CSS background-size: cover."""
+def _cover_fit(im: Image.Image, w: int, h: int) -> Image.Image:
+    """CSS background-size: cover, biased slightly to the top for posters."""
     ar_img = im.width / im.height
     ar_box = w / h
     if ar_img > ar_box:
@@ -142,189 +114,258 @@ def _cover_resize(im: Image.Image, w: int, h: int) -> Image.Image:
         new_h = max(h, int(round(w / ar_img)))
     im = im.resize((new_w, new_h), Image.LANCZOS)
     left = (new_w - w) // 2
-    top = (new_h - h) // 2
+    top = int(round((new_h - h) * 0.40))
     return im.crop((left, top, left + w, top + h))
 
 
-def build_wall(posters: list[Image.Image], ss: int = 2) -> Image.Image:
+def _rounded_mask(w: int, h: int, radius: float) -> Image.Image:
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+    return m
+
+
+def reference_affine(width: int = REF_W, height: int = REF_H):
+    """Source -> rectified affine for the reference wall (centred, expanded)."""
+    cx, cy = width / 2.0, height / 2.0
+    ang = math.radians(ROTATION_CV)
+    ca, sa = math.cos(ang), math.sin(ang)
+    m = np.array([[ca, sa, (1 - ca) * cx - sa * cy],
+                  [-sa, ca, sa * cx + (1 - ca) * cy]], dtype=np.float64)
+    rect_w = int(height * abs(sa) + width * abs(ca))
+    rect_h = int(width * abs(sa) + height * abs(ca))
+    m[0, 2] += rect_w / 2.0 - cx
+    m[1, 2] += rect_h / 2.0 - cy
+    return m, rect_w, rect_h
+
+
+def inverse_affine(m: np.ndarray) -> np.ndarray:
+    top = np.array([[m[0, 0], m[0, 1]], [m[1, 0], m[1, 1]]], dtype=np.float64)
+    inv = np.linalg.inv(top)
+    t = np.array([m[0, 2], m[1, 2]], dtype=np.float64)
+    out = np.zeros((2, 3), dtype=np.float64)
+    out[:, :2] = inv
+    out[:, 2] = -inv @ t
+    return out
+
+
+def build_wall(posters: list[Image.Image], width: int, height: int) -> Image.Image:
+    """Render the cascading, tilted poster wall at (width, height).
+
+    Cards are laid out on the measured rectified grid and each one is mapped to
+    the output canvas and rotated +21.9 deg (PIL), which is the reference look
+    (Hough edges at -21.9 deg). Drawing the cards individually avoids the
+    clipped-corner holes a single whole-image warp leaves at the canvas edge.
+    """
     if not posters:
         raise ValueError("at least one poster is required")
-    wall = Image.new("RGBA", (int(round(WALL_W * ss)), int(round(WALL_H * ss))), BG + (255,))
-    tw, th = int(round(COL_W * ss)), int(round(TILE_H * ss))
-    for i in range(TILES):
-        col, row = i % COLS, i // COLS
-        x = int(round(col * (COL_W + GAP) * ss))
-        y = int(round(row * (TILE_H + GAP) * ss))
-        poster = _cover_resize(posters[i % len(posters)], tw, th)
-        graded = grade_poster(poster)
-        mask = _rounded_mask(tw, th, RADIUS * ss)
+    k = width / float(REF_W)
+    m, _, _ = reference_affine()
+    minv = inverse_affine(m)
 
-        pad, dy = 60 * ss, SHADOW_DY * ss
-        sh = Image.new("RGBA", (tw + 2 * pad, th + 2 * pad + dy), (0, 0, 0, 0))
-        sm = Image.new("L", sh.size, 0)
-        ImageDraw.Draw(sm).rounded_rectangle(
-            [pad, pad, pad + tw - 1, pad + th - 1], radius=RADIUS * ss,
-            fill=int(round(SHADOW_ALPHA * 255)),
-        )
-        sh.putalpha(sm.filter(ImageFilter.GaussianBlur(SHADOW_BLUR * ss / 2)))
-        wall.alpha_composite(sh, (x - pad, y - pad + dy))
+    wall = Image.new("RGBA", (width, height), BG + (255,))
+    cw, ch = int(round(CARD_W * k)), int(round(CARD_H * k))
+    radius = CARD_RADIUS * k
+    pad = max(10, int(round(SHADOW_BLUR * k)))
+    stroke = max(1, int(round(CARD_STROKE * k)))
 
-        tile = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
-        tile.paste(graded, (0, 0), mask)
-        wall.alpha_composite(tile, (x, y))
+    def to_out(u: float, v: float) -> tuple[float, float]:
+        x = minv[0, 0] * u + minv[0, 1] * v + minv[0, 2]
+        y = minv[1, 0] * u + minv[1, 1] * v + minv[1, 2]
+        return x * k, y * k
 
-    wall = wall.resize(
-        (int(round(wall.width * SCALE / ss)), int(round(wall.height * SCALE / ss))),
-        Image.LANCZOS,
-    )
-    rotated = wall.rotate(ROTATE, resample=Image.BICUBIC, expand=True)
-    canvas = Image.new("RGBA", (W, H), BG + (255,))
-    canvas.alpha_composite(rotated, ((W - rotated.width) // 2, (H - rotated.height) // 2))
-    return canvas
+    # Every card has the same size and rotation, so build each unique poster
+    # card (and the shared shadow) once and reuse it across the wall.
+    card_mask = _rounded_mask(cw, ch, radius)
+    tiles = []
+    for poster in posters:
+        tile = _cover_fit(poster, cw, ch)
+        tile = grade_poster(tile)
+        card = Image.new("RGBA", tile.size, (0, 0, 0, 0))
+        card.paste(tile, (0, 0), card_mask)
+        if stroke > 0:
+            ImageDraw.Draw(card).rounded_rectangle(
+                [stroke // 2, stroke // 2, card.width - 1 - stroke // 2,
+                 card.height - 1 - stroke // 2],
+                radius=radius, outline=(255, 255, 255, 38), width=stroke)
+        tiles.append(card.rotate(21.9, resample=Image.BICUBIC, expand=True))
+
+    sh = Image.new("RGBA", (tiles[0].width + 2 * pad, tiles[0].height + 2 * pad), (0, 0, 0, 0))
+    sm = Image.new("L", sh.size, 0)
+    sm.paste(tiles[0].split()[3], (pad, pad))
+    sm = sm.filter(ImageFilter.GaussianBlur(SHADOW_BLUR * k / 2))
+    alpha = (np.asarray(sm, dtype=np.float32) * SHADOW_ALPHA).astype(np.uint8)
+    shadow = Image.new("RGBA", sh.size, (0, 0, 0, 255))
+    shadow.putalpha(Image.fromarray(alpha))
+
+    shadow_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    cells = []
+    for col in range(COL_RANGE[0], COL_RANGE[1] + 1):
+        left = ANCHOR_LEFT + (col - ANCHOR_COL) * COL_PITCH
+        top0 = ANCHOR_TOP + (col - ANCHOR_COL) * COL_SHIFT
+        for row in range(ROW_RANGE[0], ROW_RANGE[1] + 1):
+            top = top0 + row * ROW_PITCH
+            cu, cv = left + CARD_W / 2.0, top + CARD_H / 2.0
+            cells.append(to_out(cu, cv))
+
+    # All shadows behind all cards, so a neighbour's shadow never washes the
+    # poster art (the reference cards stay bright).
+    for ox, oy in cells:
+        bx = int(round(ox - shadow.width / 2)) + 0
+        by = int(round(oy - shadow.height / 2)) + int(round(SHADOW_DY * k))
+        shadow_layer.alpha_composite(shadow, (bx, by))
+    wall.alpha_composite(shadow_layer)
+
+    # Stride 7 is coprime with the 18-poster selection, so a poster never
+    # repeats in an adjacent cell and every poster appears on the wall.
+    stride = 7 if len(tiles) != 7 else 3
+    for index, (ox, oy) in enumerate(cells):
+        tile = tiles[(index * stride) % len(tiles)]
+        wall.alpha_composite(tile, (int(round(ox - tile.width / 2)),
+                                    int(round(oy - tile.height / 2))))
+    return wall
 
 
-def _radial_alpha(rx: float, ry: float, stops: list[tuple[float, float]]) -> np.ndarray:
-    yy, xx = np.mgrid[0:H, 0:W]
-    d = np.sqrt(((xx - W / 2) / rx) ** 2 + ((yy - H / 2) / ry) ** 2)
-    return np.interp(d, [s[0] for s in stops] + [1e9],
-                     [s[1] for s in stops] + [stops[-1][1]])
+def _overlay(canvas: Image.Image) -> Image.Image:
+    """Left->right scrim, bottom scrim, top-right falloff and 5% grain."""
+    w, h = canvas.size
+    arr = np.asarray(canvas.convert("RGB"), dtype=np.float32) / 255.0
+
+    xs = (np.arange(w, dtype=np.float32) + 0.5) / w
+    a1 = np.interp(xs, [s[0] for s in G1], [s[1] for s in G1])[None, :]
+    arr = arr * (1 - a1[..., None]) + INK * a1[..., None]
+
+    ys = (np.arange(h, dtype=np.float32) + 0.5) / h
+    a2 = np.interp(1.0 - ys, [s[0] for s in G2], [s[1] for s in G2])[:, None]
+    arr = arr * (1 - a2[..., None]) + INK * a2[..., None]
+
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dx = (xx / w - G3_CENTER[0]) / G3_RADIUS[0]
+    dy = (yy / h - G3_CENTER[1]) / G3_RADIUS[1]
+    d = np.sqrt(dx * dx + dy * dy)
+    a3 = np.interp(d, [s[0] for s in G3], [s[1] for s in G3])
+    arr = arr * (1 - a3[..., None])
+
+    arr = _apply_noise(arr, NOISE_ALPHA)
+    return Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
 
 
-def _edge_alpha() -> np.ndarray:
-    t = np.mgrid[0:H, 0:W][0] / (H - 1)
-    return np.interp(t, [s[0] for s in EDGE], [s[1] for s in EDGE])
-
-
-def _noise_tile(seed: int = 20261206, size: int = 160) -> np.ndarray:
-    """Deterministic fractal value noise, an approximation of the CSS SVG grain."""
+def _noise_tile(seed: int = 20261211, size: int = 160) -> np.ndarray:
     rng = np.random.default_rng(seed)
     out = np.zeros((size, size), dtype=np.float32)
     total = 0.0
     for cell, weight in ((4, 1.0), (8, 0.6), (16, 0.35), (32, 0.2)):
         small = rng.random((cell, cell)).astype(np.float32)
-        grid = Image.fromarray((small * 255).astype(np.uint8)).resize(
-            (size, size), Image.BICUBIC
-        )
+        grid = Image.fromarray((small * 255).astype(np.uint8)).resize((size, size), Image.BICUBIC)
         out += weight * (np.asarray(grid, dtype=np.float32) / 255.0)
         total += weight
     return out / total
 
 
-def _apply_noise(arr: np.ndarray, alpha: float = 0.05, seed: int = 20261206) -> np.ndarray:
-    tile = _noise_tile(seed)
-    noise = np.tile(tile, (H // tile.shape[0] + 1, W // tile.shape[1] + 1))[:H, :W]
+def _apply_noise(arr: np.ndarray, alpha: float) -> np.ndarray:
+    h, w = arr.shape[:2]
+    tile = _noise_tile()
+    noise = np.tile(tile, (h // tile.shape[0] + 1, w // tile.shape[1] + 1))[:h, :w]
     src = noise[..., None]
     blended = np.where(arr <= 0.5, 2 * arr * src, 1 - 2 * (1 - arr) * (1 - src))
     return arr * (1 - alpha) + blended * alpha
 
 
-def fit_logo(im: Image.Image, scale: float = 1.0) -> tuple[Image.Image, dict]:
-    """covers.py fit(): size by ink area, not bounding box."""
+def logo_ink(im: Image.Image) -> tuple[float, float, float]:
+    """(median luma, saturated fraction, coverage) of the mark's opaque ink."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32) / 255.0
+    mask = a[..., 3] > 0.5
+    if not mask.any():
+        return 0.0, 0.0, 0.0
+    rgb = a[..., :3][mask]
+    luma = 0.2126 * rgb[:, 0] + 0.7152 * rgb[:, 1] + 0.0722 * rgb[:, 2]
+    mx, mn = rgb.max(1), rgb.min(1)
+    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
+    coloured = float(((sat > 0.25) & (mx > 0.2)).mean())
+    return float(np.median(luma)), coloured, float(mask.mean())
+
+
+def fit_logo(im: Image.Image, area: float = LOGO_AREA,
+             max_w: int = LOGO_MAX_W, max_h: int = LOGO_MAX_H) -> Image.Image:
+    """Size by optical ink area, preserving the mark's aspect ratio."""
     alpha = np.asarray(im)[:, :, 3]
     ys, xs = np.where(alpha > 12)
     if not len(xs):
         raise ValueError("logo is empty after trim")
     im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
-    cov = float((np.asarray(im)[:, :, 3] > 128).mean())
-    area = LOGO_AREA * scale ** 2
+    cov = float((np.asarray(im)[:, :, 3] > 128).mean()) or 1.0
     area *= min(1.7, max(0.8, (0.42 / cov) ** 0.6))
     ar = im.width / max(im.height, 1)
     fw, fh = math.sqrt(area * ar), math.sqrt(area / ar)
-    k = min(1.0, LOGO_MAX_W / fw, LOGO_MAX_H / fh)
-    w, h = int(fw * k), int(fh * k)
-    return im.resize((w, h), Image.LANCZOS), {"w": w, "h": h, "cov": round(cov, 4)}
+    k = min(1.0, max_w / fw, max_h / fh)
+    return im.resize((max(1, int(fw * k)), max(1, int(fh * k))), Image.LANCZOS)
 
 
-def apply_logo(canvas: Image.Image, logo: Image.Image, mode: str = "color",
-               scale: float = 1.0, dy: int = 0, dx: int = 0) -> tuple[Image.Image, dict]:
-    lg, meta = fit_logo(logo, scale)
-    if mode == "white":
-        a = np.asarray(lg).copy()
-        a[:, :, :3] = 255
-        lg = Image.fromarray(a)
-    elif mode == "invert":
-        a = np.asarray(lg).copy()
-        a[:, :, :3] = 255 - a[:, :, :3]
-        lg = Image.fromarray(a)
-    lw, lh = lg.size
+def prepare_logo(im: Image.Image, area: float = LOGO_AREA) -> tuple[Image.Image, dict]:
+    """Fit the mark and choose authentic colour vs the official white inverse."""
+    luma, coloured, _ = logo_ink(im)
+    logo = fit_logo(im, area)
+    mode = "color"
+    if luma < DARK_INK_LUMA and coloured < 0.15:
+        a = np.asarray(logo).copy()
+        a[..., :3] = 255
+        logo = Image.fromarray(a)
+        mode = "white"
+    return logo, {"mode": mode, "ink_luma": round(luma, 3), "coloured": round(coloured, 3)}
 
-    pad = 80
+
+def apply_logo(canvas: Image.Image, logo: Image.Image) -> dict:
+    w, h = canvas.size
+    lw, lh = logo.size
+    x = int(round(LOGO_LEFT * w / W))
+    y = int(round(LOGO_CENTER_Y * h / H - lh / 2))
+
+    # Soft, borderless scrim behind the mark: keeps every mark legible over the
+    # wall without a plate or frame.
+    scrim = Image.new("L", (w, h), 0)
+    sd = ImageDraw.Draw(scrim)
+    sd.ellipse([x - int(lw * 0.28) - 40, y - int(lh * 0.60) - 30,
+                x + lw + int(lw * 0.28) + 40, y + lh + int(lh * 0.60) + 30],
+               fill=int(0.52 * 255))
+    scrim = scrim.filter(ImageFilter.GaussianBlur(int(80 * w / W)))
+    dark = Image.new("RGBA", (w, h), (4, 4, 6, 255))
+    dark.putalpha(scrim)
+    canvas.alpha_composite(dark)
+
+    pad = 70
     shadow = Image.new("RGBA", (lw + 2 * pad, lh + 2 * pad), (0, 0, 0, 0))
     sm = Image.new("L", shadow.size, 0)
-    sm.paste(lg.split()[3], (pad, pad))
+    sm.paste(logo.split()[3], (pad, pad))
     sm = sm.filter(ImageFilter.GaussianBlur(LOGO_BLUR / 2))
     alpha = (np.asarray(sm, dtype=np.float32) * LOGO_ALPHA).astype(np.uint8)
     black = Image.new("RGBA", shadow.size, (0, 0, 0, 255))
     black.putalpha(Image.fromarray(alpha))
-    x = (W - lw) // 2 + dx
-    y = (H - lh) // 2 + dy
-    canvas.alpha_composite(black, (x - pad, y - pad + LOGO_DY))
-    canvas.alpha_composite(lg, (x, y))
-    meta.update({"x": x, "y": y, "mode": mode})
-    return canvas, meta
+    canvas.alpha_composite(black, (x - pad, y - pad + int(LOGO_DY * h / H)))
+    canvas.alpha_composite(logo, (x, y))
+    return {"x": x, "y": y, "w": lw, "h": lh}
 
 
-def render_cover(posters: list[Image.Image], logo: Image.Image, tint: str | None,
-                 logo_mode: str = "color", logo_scale: float = 1.0,
-                 noise: bool = True, seed: int = 20261206) -> tuple[Image.Image, dict]:
-    """Render one 1600x900 cover. Returns (RGB image, metadata)."""
-    canvas = build_wall(posters)
-    arr = np.asarray(canvas.convert("RGB"), dtype=np.float32) / 255.0
+def render_cover(posters: list[Image.Image], logo: Image.Image,
+                 seed: int = 20261211) -> tuple[Image.Image, dict]:
+    """Render one 1600x900 studio cover on the reference wall."""
+    big_w, big_h = W * SS, H * SS
+    canvas = build_wall(posters, big_w, big_h).convert("RGB")
+    canvas = _overlay(canvas).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
 
-    if tint:
-        tr = _hex(tint)
-        th, ts, _ = _hsl(tr.reshape(1, 1, 3))
-        _, _, light = _hsl(arr)
-        blend = _rgb_from_hsl(np.full_like(light, th[0, 0]),
-                              np.full_like(light, ts[0, 0]), light)
-        arr = 0.32 * blend + 0.68 * arr
-        stops = TINT_RADIAL[1]
-        tint_rgb = tr
-    else:
-        stops = NEUTRAL_RADIAL[1]
-        tint_rgb = NEUTRAL
+    logo, logo_meta = prepare_logo(logo)
+    box = apply_logo(canvas, logo)
 
-    rx, ry = SHADE[0]
-    a = _radial_alpha(rx, ry, SHADE[1])
-    arr = arr * (1 - a[..., None]) + INK * a[..., None]
-
-    ae = _edge_alpha()
-    arr = arr * (1 - ae[..., None]) + INK * ae[..., None]
-
-    rx, ry = TINT_RADIAL[0]
-    at = _radial_alpha(rx, ry, stops)
-    arr = arr * (1 - at[..., None]) + tint_rgb * at[..., None]
-
-    if noise:
-        arr = _apply_noise(arr, seed=seed)
-
-    out = Image.fromarray((np.clip(arr, 0, 1) * 255 + 0.5).astype(np.uint8)).convert("RGBA")
-    out, meta = apply_logo(out, logo, mode=logo_mode, scale=logo_scale)
-
-    frame = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(frame).rectangle(
-        [0, 0, W - 1, H - 1], outline=(255, 255, 255, int(FRAME_ALPHA * 255)), width=2
-    )
-    out.alpha_composite(frame)
-    meta.update({"tint": tint, "noise": noise, "canvas": [W, H]})
-    return out.convert("RGB"), meta
-
-
-# -- geometry masks for verification ---------------------------------------
-def wall_mask(ss: int = 2) -> Image.Image:
-    """255 where the flat wall background (gaps, rounded corners) is visible."""
-    wall = Image.new("L", (int(round(WALL_W * ss)), int(round(WALL_H * ss))), 255)
-    d = ImageDraw.Draw(wall)
-    for i in range(TILES):
-        col, row = i % COLS, i // COLS
-        x, y = col * (COL_W + GAP), row * (TILE_H + GAP)
-        d.rounded_rectangle(
-            [x * ss, y * ss, (x + COL_W) * ss - 1, (y + TILE_H) * ss - 1],
-            radius=RADIUS * ss, fill=0,
-        )
-    wall = wall.resize((int(round(wall.width * SCALE / ss)),
-                        int(round(wall.height * SCALE / ss))), Image.LANCZOS)
-    wall = wall.rotate(ROTATE, resample=Image.BICUBIC, expand=True)
-    canvas = Image.new("L", (W, H), 255)
-    canvas.paste(wall, ((W - wall.width) // 2, (H - wall.height) // 2))
-    return canvas
+    out = canvas.convert("RGB")
+    meta = {
+        "canvas": [W, H],
+        "aspect": "16:9",
+        "rotation_deg": ROTATION_CV,
+        "card": [CARD_W, CARD_H],
+        "radius_px_at_700w": CARD_RADIUS,
+        "column_pitch": COL_PITCH,
+        "row_pitch": ROW_PITCH,
+        "column_shift": COL_SHIFT,
+        "frame": None,
+        "logo": {"box": box, **logo_meta},
+        "seed": seed,
+    }
+    return out, meta

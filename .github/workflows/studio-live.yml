@@ -5,17 +5,20 @@
 # beside this workflow. See studio-live/README.md for the exact steps.
 #
 # Each run selects the newest *released* titles from each studio's own TMDB
-# company source, keeps 18 unique real posters, renders only the proven
-# poster-interior mask of the shipped cover with the conservative v2 exact
-# artwork mask, keeps the mark, English label, 2 px frame and gaps bit-exact,
-# validates every staged cover independently at 8x, and commits only:
+# company source, keeps 18 unique real posters, renders the 1600x900 cover on
+# the collection-cover reference wall (-21.9 deg cascade, 2:3 cards, no outer
+# frame) with the true studio mark at the left middle in its own colours,
+# validates the complete prospective 14-cover set independently (orientation,
+# coverage, no frame, mark position), and commits only:
 #
 #   covers/studios/<slug>.webp        (14 files)
 #
-# A studio with fewer than 18 usable released titles, a bad poster, an API
-# error or a failed invariant keeps its previously published file byte for
-# byte. When no studio can be refreshed the job fails without writing, and a
-# hard error or a failed independent validation publishes nothing.
+# A studio with fewer than 18 usable released titles or a bad poster keeps its
+# previously published new-layout file byte for byte. When no studio can be
+# refreshed the job fails without writing, and a hard error or a failed
+# independent validation publishes nothing. A preserved cover that is still on
+# the old design fails the complete pre-validation, so a mixed-design set is
+# never published.
 #
 # It never edits a Nuvio profile, never calls a Nuvio API and never
 # force-pushes.

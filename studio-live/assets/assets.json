@@ -1,0 +1,61 @@
+{
+ "logos": {
+  "20th-century": {
+   "path": "assets/logos/20th-century.png",
+   "sha256": "a44045a79cf6e5d0950182b8d61238e182c0012f62d23181a318719cce7aeed3"
+  },
+  "a24": {
+   "path": "assets/logos/a24.png",
+   "sha256": "642ba3402a67e9120a9e995e6c3ea22fab688a4534ee65f34a7e7cc3ded8cdf6"
+  },
+  "blumhouse": {
+   "path": "assets/logos/blumhouse.png",
+   "sha256": "ee77e9a2c60a3d5169354ac258d3a3dc979703c4a4939cbf5e6d5c2dd7fc9c78"
+  },
+  "dc": {
+   "path": "assets/logos/dc.png",
+   "sha256": "6610ee9cf2103a5ab7ddc1a0b5522bc6d0d803d36f682de0a2cb71134f6caf93"
+  },
+  "lionsgate": {
+   "path": "assets/logos/lionsgate.png",
+   "sha256": "d40a2b3545bee82369697bf4240b9c803ec7a3733a51523a9b9e5b7b79aef8d0"
+  },
+  "lucasfilm": {
+   "path": "assets/logos/lucasfilm.png",
+   "sha256": "98b190098c50366623dc5e23b24ab1575c7ea26215ccc1067da5766dae966e72"
+  },
+  "marvel-studios": {
+   "path": "assets/logos/marvel-studios.png",
+   "sha256": "6c06f514b511a7719e94c95ce9074579dc6f81da7283485925f8dae3ebf38b17"
+  },
+  "paramount": {
+   "path": "assets/logos/paramount.png",
+   "sha256": "a4c419d6d9a3a583e64d396b3987253f56ff9b09b8555e4fa8a1e89afb052a73"
+  },
+  "pixar": {
+   "path": "assets/logos/pixar.png",
+   "sha256": "eef16a9ef4997ef0e7ca96e81771f4b73bb8a440be20e2675793a621e91a5f60"
+  },
+  "searchlight": {
+   "path": "assets/logos/searchlight.png",
+   "sha256": "479de7c746df1d37640f64638c8ae068e06f6e4daedc7e9e175a5a7f4a2a159b"
+  },
+  "sony-pictures": {
+   "path": "assets/logos/sony-pictures.png",
+   "sha256": "1bd5f71e319f69a874b4223abe1d80dd88fc9f835f386836ee7bf94cfb4b1e8b"
+  },
+  "studio-ghibli": {
+   "path": "assets/logos/studio-ghibli.png",
+   "sha256": "acd5e1415980514311a5efaac039114e2143d40c6d7b51a1e6847ff54879c043"
+  },
+  "universal": {
+   "path": "assets/logos/universal.png",
+   "sha256": "fb33b754927222e0a0c797e86792574937b057f2d83f8d0b81ba404469e91ac4"
+  },
+  "warner-bros": {
+   "path": "assets/logos/warner-bros.png",
+   "sha256": "e17a2fb58f900b775ead1944d5ee495eaea72941e5b788c16ade6d3d69b6affb"
+  }
+ },
+ "schema": "nuvio-studio-live/assets-v2"
+}

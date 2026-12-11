@@ -1,8 +1,9 @@
 {
- "schema": "nuvio-studio-live/publisher-v1",
+ "schema": "nuvio-studio-live/publisher-v2",
  "name": "studio-live",
  "image_format": "webp",
  "expected_count": 14,
+ "layout": "collection-cover reference wall (-21.9 deg cascade, 2:3 cards, no frame, mark left middle)",
  "repo_published_directory": "covers/studios",
  "repo_published_branch": "main",
  "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/covers/studios",

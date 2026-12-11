@@ -158,7 +158,8 @@ committed=1
 for attempt in 1 2 3; do
   git fetch --quiet origin "$ALLOWED_BRANCH"
 
-  if ! git rebase "origin/$ALLOWED_BRANCH"; then
+  if ! git -c user.name="$GIT_AUTHOR_NAME" -c user.email="$GIT_AUTHOR_EMAIL" \
+      rebase "origin/$ALLOWED_BRANCH"; then
     git rebase --abort || true
     echo "Could not rebase onto origin/$ALLOWED_BRANCH; refusing to publish over concurrent work." >&2
     exit 1

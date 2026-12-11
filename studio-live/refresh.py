@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Studio cover refresh: 14 covers, newest released TMDB posters, 12h CI.
+"""Studio cover refresh: 14 covers on the collection-cover reference wall.
 
 Pipeline (fail closed, never half-written):
 
-  1. verify the vendored pinned originals against ``assets/originals.json``;
+  1. verify the vendored logo marks and the cover set against their hashes;
   2. for each studio, ask TMDB discover for its company's newest released
      titles, keep 18 unique real posters (fewer => preserve that cover);
-  3. download the posters, validate them as real portrait JPEGs;
-  4. render the wall and replace ONLY the proven poster-interior mask of the
-     pinned original (conservative exact mask; logo, label, frame and gaps
-     stay byte-identical);
-  5. validate every staged cover with an independent 8x geometry check;
-  6. install only verified covers, atomically; every other studio keeps its
-     previously published file byte for byte.
+  3. download the posters and validate them as real portrait JPEGs;
+  4. render the reference poster wall (-21.9 deg cascade, 2:3 cards, no outer
+     frame) with the true studio mark at the left middle in its own colours;
+  5. validate the complete prospective 14-cover set independently (orientation,
+     coverage, no frame, mark position) before anything is replaced;
+  6. install only verified covers atomically; every studio that could not be
+     refreshed keeps its previous new-layout file byte for byte.
 
-No logo or label is ever re-rendered, so the English labels cannot change.
-No profile, Nuvio API or non-studio path is touched. The TMDB key is read
-from ``TMDB_API_KEY`` (or ``--tmdb-key-file``) and is never printed, hashed
-into a filename, or written to a report.
+A preserved studio whose published file is still the old design fails the
+complete pre-validation, so a design-mixed set is never published.
+
+The TMDB key is read from ``TMDB_API_KEY`` (or ``--tmdb-key-file``) and is
+never printed, hashed into a filename, or written to a report.
 """
 from __future__ import annotations
 
@@ -28,26 +29,23 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 import traceback
 
 import numpy as np
 from PIL import Image
 
-import independent_masks as im
 import selection
 import studios
-import studio_masks
 import sync_covers
+import template
 from tmdb_client import TMDB, TMDBError
 from validate_covers import validate
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORIGINALS = os.path.join(HERE, "assets", "original")
-ORIGINALS_JSON = os.path.join(HERE, "assets", "originals.json")
 LOGOS_JSON = os.path.join(HERE, "assets", "logos.json")
-LABELS_JSON = os.path.join(HERE, "assets", "labels.json")
-PINS_JSON = os.path.join(HERE, "assets", "mask_pins.json")
-UA = {"User-Agent": "nuvio-studio-live/1.0"}
+ASSETS_JSON = os.path.join(HERE, "assets", "assets.json")
+UA = {"User-Agent": "nuvio-studio-live/2.0"}
 
 EXIT_OK = 0
 EXIT_NOTHING_REFRESHED = 1
@@ -85,26 +83,19 @@ def _read_json(path: str):
         return json.load(f)
 
 
-def load_pins() -> dict:
-    return _read_json(PINS_JSON)["covers"]
-
-
 def verify_pinned_inputs() -> dict:
-    with open(ORIGINALS_JSON) as f:
+    """The logo marks and the vendored asset manifest must be unchanged."""
+    with open(ASSETS_JSON) as f:
         manifest = json.load(f)
     problems = []
-    if sorted(manifest) != sorted(s.slug for s in studios.STUDIOS):
-        problems.append("originals manifest does not list exactly the 14 studios")
-    for slug, row in manifest.items():
+    for slug, row in manifest["logos"].items():
         path = os.path.join(HERE, row["path"])
         if not os.path.isfile(path):
-            problems.append(f"{slug}: pinned original missing")
+            problems.append(f"{slug}: vendored mark missing")
         elif sha_file(path) != row["sha256"]:
-            problems.append(f"{slug}: pinned original sha256 changed")
-    with open(LABELS_JSON) as f:
-        labels = json.load(f)
-    if labels != {s.slug: s.title for s in studios.STUDIOS}:
-        problems.append("English labels changed or missing")
+            problems.append(f"{slug}: vendored mark sha256 changed")
+    if sorted(manifest["logos"]) != sorted(s.slug for s in studios.STUDIOS):
+        problems.append("asset manifest does not list exactly the 14 studios")
     if problems:
         raise SystemExit("pinned inputs are not trustworthy: " + "; ".join(problems))
     return manifest
@@ -119,8 +110,7 @@ def _validate_poster(path: str) -> None:
         w, h = probe.size
         if w < 300 or h < 450 or w >= h:
             raise InsufficientData(
-                f"poster {os.path.basename(path)} has implausible size {w}x{h}"
-            )
+                f"poster {os.path.basename(path)} has implausible size {w}x{h}")
 
 
 def download_posters(tmdb: TMDB, studio: studios.Studio, chosen: list[dict],
@@ -135,46 +125,62 @@ def download_posters(tmdb: TMDB, studio: studios.Studio, chosen: list[dict],
         except Exception as exc:
             raise InsufficientData(
                 f"{studio.slug}: poster download failed "
-                f"({type(exc).__name__} for {row['poster_path']})"
-            ) from None
-        records.append({**row, "file": os.path.relpath(dest, dest_dir),
+                f"({type(exc).__name__} for {row['poster_path']})") from None
+        records.append({**row, "file": os.path.basename(dest),
                         "sha256": sha_file(dest)})
     if len(records) != selection.WANT:
         raise InsufficientData(f"{studio.slug}: only {len(records)} posters")
     return records
 
 
+def _load_logo(slug: str):
+    with open(LOGOS_JSON) as f:
+        path = os.path.join(HERE, json.load(f)[slug]["path"])
+    return Image.open(path).convert("RGBA")
+
+
 def render_studio(studio: studios.Studio, records: list[dict], poster_dir: str,
-                  logos: dict, cov: np.ndarray, dest: str) -> dict:
-    base = Image.open(os.path.join(ORIGINALS, studio.slug + ".webp")).convert("RGB")
+                  dest: str) -> dict:
     posters = [Image.open(os.path.join(poster_dir, r["file"])).convert("RGB")
                for r in records]
-    wall = studio_masks.render_wall(posters, logos[studio.slug]["tint"])
-    fit, box, info, A, S, protect = studio_masks.protection(logos[studio.slug])
-    mask = studio_masks.replacement_mask(cov, protect)
-    final, report = studio_masks.compose(
-        np.asarray(base), wall, mask, S, protect, cov, studio.slug
-    )
+    final, meta = template.render_cover(posters, _load_logo(studio.slug))
     tmp = dest + ".tmp"
-    Image.fromarray(final).save(tmp, format="WEBP", lossless=True, quality=100, method=6)
+    final.save(tmp, format="WEBP", lossless=True, quality=100, method=6)
     os.replace(tmp, dest)
     with Image.open(dest) as probe:
         decoded = np.asarray(probe.convert("RGB"))
-    if decoded.shape != (im.H, im.W, 3):
+    if decoded.shape != (template.H, template.W, 3):
         raise AssertionError(f"{studio.slug}: encoded cover is not 1600x900")
-    if pixel_sha(decoded) != pixel_sha(final):
+    if pixel_sha(decoded) != pixel_sha(np.asarray(final)):
         raise AssertionError(f"{studio.slug}: lossless WebP did not round-trip")
-    report.update({
+    return {
         "status": "refreshed",
         "output_sha256": sha_file(dest),
-        "pixel_sha256": pixel_sha(final),
-        "logo_box": {"x": box[0], "y": box[1], "w": box[2], "h": box[3]},
-        "selection": None,
+        "pixel_sha256": pixel_sha(decoded),
+        "geometry": {k: meta[k] for k in
+                     ("canvas", "aspect", "rotation_deg", "card",
+                      "radius_px_at_700w", "column_pitch", "row_pitch",
+                      "column_shift", "frame")},
+        "logo": meta["logo"],
         "posters": [{k: r[k] for k in ("id", "title", "release_date",
                                        "vote_count", "poster_path", "sha256")}
                     for r in records],
-    })
-    return report
+    }
+
+
+def _candidate_set(staged_dir: str, publish_dir: str, refreshed: list[str],
+                   expected: list[str], work_dir: str) -> str:
+    """Refreshed staged files + preserved published files, for a full check."""
+    cand = os.path.join(work_dir, "candidate")
+    shutil.rmtree(cand, ignore_errors=True)
+    os.makedirs(cand)
+    for slug in expected:
+        src = (os.path.join(staged_dir, slug + ".webp") if slug in refreshed
+               else os.path.join(publish_dir, slug + ".webp"))
+        if not os.path.isfile(src):
+            raise sync_covers.SyncError(f"{slug}: no candidate cover to validate")
+        shutil.copyfile(src, os.path.join(cand, slug + ".webp"))
+    return cand
 
 
 def run(args) -> int:
@@ -187,9 +193,6 @@ def run(args) -> int:
     os.makedirs(cache_dir, exist_ok=True)
 
     verify_pinned_inputs()
-    with open(LOGOS_JSON) as f:
-        logos = json.load(f)
-    pins = load_pins()
 
     key = os.environ.get("TMDB_API_KEY", "")
     if not key and args.tmdb_key_file:
@@ -207,18 +210,24 @@ def run(args) -> int:
         print(f"refusing to refresh: {exc}", file=sys.stderr)
         return EXIT_HARD_ERROR
 
-    cov = studio_masks.tile_coverage()
     status = {
-        "schema": "nuvio-studio-live/status-v1",
+        "schema": "nuvio-studio-live/status-v2",
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "today": today.isoformat(),
         "expected": len(expected),
         "selection_rule": "newest released per studio company source (not popularity)",
         "min_posters_required": selection.MIN_REQUIRED,
-        "mask": {"ss": studio_masks.MASK_SS, "erode_px": studio_masks.ERODE_PX,
-                 "frame_px": studio_masks.FRAME_PX,
-                 "ink_dilate_px": studio_masks.INK_DILATE_PX},
-        "labels": _read_json(LABELS_JSON),
+        "layout": {
+            "template": "collection-cover reference wall",
+            "rotation_deg": template.ROTATION_CV,
+            "card": [template.CARD_W, template.CARD_H],
+            "radius_px_at_700w": template.CARD_RADIUS,
+            "column_pitch": template.COL_PITCH,
+            "row_pitch": template.ROW_PITCH,
+            "column_shift": template.COL_SHIFT,
+            "frame": None,
+            "logo_anchor": "left middle",
+        },
         "covers": {},
         "refreshed": [], "preserved": [], "errors": [],
         "hard_errors": [], "dry_run": bool(args.dry_run),
@@ -233,36 +242,30 @@ def run(args) -> int:
             poster_dir = os.path.join(work_dir, "posters", today.isoformat(), slug)
             records = download_posters(tmdb, studio, chosen, poster_dir)
             dest = os.path.join(staged_dir, slug + ".webp")
-            report = render_studio(studio, records, poster_dir, logos, cov, dest)
+            report = render_studio(studio, records, poster_dir, dest)
             report["selection"] = sel_report
-            report["pinned_replaced_px"] = pins[slug]["replaced_px"]
-            if report["replaced_px"] != pins[slug]["replaced_px"]:
-                raise AssertionError(f"{slug}: mask geometry drifted from the pin")
             status["covers"][slug] = report
             status["refreshed"].append(slug)
-            print(f"  {slug:16s} refreshed  {len(records)} posters  "
+            print(f"  {slug:18s} refreshed  {len(records)} posters  "
                   f"{records[0]['release_date']} .. {records[-1]['release_date']}")
         except (selection.SelectionError, InsufficientData) as exc:
             status["covers"][slug] = {"status": "preserved", "reason": str(exc)}
             status["preserved"].append(slug)
-            print(f"  {slug:16s} PRESERVED: {exc}")
+            print(f"  {slug:18s} PRESERVED: {exc}")
         except TMDBError as exc:
-            # An API/auth/network failure is not studio-specific: abort the
-            # whole run and publish nothing.
             hard_errors.append(f"TMDB: {exc}")
             status["covers"][slug] = {"status": "error", "reason": str(exc)}
             status["errors"].append(slug)
-            print(f"  {slug:16s} ERROR: {exc}")
+            print(f"  {slug:18s} ERROR: {exc}")
             break
         except Exception as exc:
             hard_errors.append(f"{slug}: {type(exc).__name__}: {exc}")
             status["covers"][slug] = {"status": "error",
                                       "reason": f"{type(exc).__name__}: {exc}"}
             status["errors"].append(slug)
-            print(f"  {slug:16s} ERROR: {type(exc).__name__}: {exc}")
+            print(f"  {slug:18s} ERROR: {type(exc).__name__}: {exc}")
             traceback.print_exc()
 
-    # Studios not attempted (only/abort) are preserved, never dropped.
     for slug in expected:
         if slug not in status["covers"]:
             status["covers"][slug] = {"status": "preserved",
@@ -287,18 +290,26 @@ def run(args) -> int:
     missing = [s for s in status["preserved"] if pre_hashes.get(s) is None]
     if missing:
         status["problems"] = [
-            "preserved studio has no last good published cover: " + ", ".join(missing)
-        ]
+            "preserved studio has no published cover: " + ", ".join(missing)]
         finish(args, status,
                op_problem="cannot guarantee a complete published set; nothing was written")
         return EXIT_HARD_ERROR
 
-    pre_validate = validate(staged_dir, slugs=status["refreshed"], status=status)
+    try:
+        candidate = _candidate_set(staged_dir, args.publish_dir,
+                                   status["refreshed"], expected, work_dir)
+    except Exception as exc:
+        status["problems"] = [f"candidate set failed: {type(exc).__name__}: {exc}"]
+        finish(args, status, op_problem="could not build the prospective set; nothing was written")
+        return EXIT_HARD_ERROR
+
+    pre_validate = validate(candidate, require_complete=True, status=status)
     status["pre_validate"] = {"ok": pre_validate["ok"],
                               "problems": pre_validate["problems"]}
     if not pre_validate["ok"]:
         status["problems"] = pre_validate["problems"]
-        finish(args, status, op_problem="staged covers failed independent validation; nothing was written")
+        finish(args, status,
+               op_problem="prospective covers failed independent validation; nothing was written")
         return EXIT_VERIFY_FAILED
 
     try:
@@ -319,7 +330,7 @@ def run(args) -> int:
         for slug in status["preserved"]:
             path = os.path.join(args.publish_dir, slug + ".webp")
             if pre_hashes.get(slug) is None:
-                problems.append(f"{slug}: preserved but had no last good cover")
+                problems.append(f"{slug}: preserved but had no published cover")
             elif sha_file(path) != pre_hashes[slug]:
                 problems.append(f"{slug}: preserved cover changed on disk")
         if problems:
@@ -339,6 +350,7 @@ def finish(args, status: dict, op_problem: str | None = None) -> None:
         write_json(args.report, {
             "generated": status["generated"], "today": status["today"],
             "selection_rule": status["selection_rule"],
+            "layout": status["layout"],
             "refreshed": status["refreshed"], "preserved": status["preserved"],
             "problems": status.get("problems", []),
             "covers": {k: {kk: vv for kk, vv in v.items() if kk != "selection"}
@@ -354,9 +366,8 @@ def finish(args, status: dict, op_problem: str | None = None) -> None:
                     + ("; dry run" if status["dry_run"] else "") + ".\n")
             if status["refreshed"]:
                 f.write("\nRefreshed: " + ", ".join(status["refreshed"]) + "\n")
-            preserved = [s for s in status["preserved"]]
-            if preserved:
-                f.write("\nKept last good: " + ", ".join(preserved) + "\n")
+            if status["preserved"]:
+                f.write("\nKept last good: " + ", ".join(status["preserved"]) + "\n")
             for problem in status.get("problems", []):
                 f.write(f"\n- {problem}\n")
 
@@ -378,6 +389,10 @@ def main(argv=None) -> int:
                    help="render and validate, but do not write covers")
     args = p.parse_args(argv)
     os.makedirs(os.path.dirname(os.path.abspath(args.status)), exist_ok=True)
+    # local import so tests can monkeypatch template constants
+    global template
+    import template as _template
+    template = _template
     return run(args)
 
 
