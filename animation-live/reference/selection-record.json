@@ -1,0 +1,1373 @@
+{
+  "generated_at": "2026-12-05",
+  "requested": 15,
+  "succeeded": 15,
+  "failed": 0,
+  "results": [
+    {
+      "folder": "Morning cartoons",
+      "file": "work/animation-live-refresh/generated/cartoons-morning-cartoons.jpg",
+      "sha256": "31bde9e7e714343460b8a28b55eac1ce40ffec651288e63bc13392ba9ff0150a",
+      "titles": [
+        {
+          "title": "Regular Show: The Lost Tapes",
+          "date": "2026-05-11",
+          "media_type": "tv",
+          "poster_path": "/jqY3dj70ffSqKpM8XVUEToOEeLG.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Wylde Pak",
+          "date": "2025-06-06",
+          "media_type": "tv",
+          "poster_path": "/jnrR6NqTxyNHARpth1glmA37vAo.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Iyanu",
+          "date": "2025-04-05",
+          "media_type": "tv",
+          "poster_path": "/tiiEuCEaxE5FfkB3Dt42BWhodak.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "StuGo",
+          "date": "2025-01-01",
+          "media_type": "tv",
+          "poster_path": "/9wFxvTx9ge2Ge8AAnrztTQ9oKXZ.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Zombies: The Re-Animated Series",
+          "date": "2024-09-22",
+          "media_type": "tv",
+          "poster_path": "/qbFotNJ3vg2ak2bS3Nd0n2qYlKO.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Primos",
+          "date": "2024-07-25",
+          "media_type": "tv",
+          "poster_path": "/3jiIJgCUT2btYJLASV11t9vxPn6.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Disney Junior Ariel",
+          "date": "2024-06-27",
+          "media_type": "tv",
+          "poster_path": "/wJ1yJzicptseeCyCVYvk2Dz74b4.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "The Fairly OddParents: A New Wish",
+          "date": "2024-05-17",
+          "media_type": "tv",
+          "poster_path": "/ePgVXUAo1z8Bs2iLewcZ5ZH2wBR.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Rock, Paper, Scissors",
+          "date": "2024-02-12",
+          "media_type": "tv",
+          "poster_path": "/2DZI8fK4eFlKqAsroe3YlPCaXEo.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Total Drama Island",
+          "date": "2023-10-21",
+          "media_type": "tv",
+          "poster_path": "/xtOeHsRgirpqM1VfWdkbbGeVaIs.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Jessica's Big Little World",
+          "date": "2023-10-02",
+          "media_type": "tv",
+          "poster_path": "/zrpQmt7Qtas0PkSfJOVzMMtzD96.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Tiny Toons Looniversity",
+          "date": "2023-09-09",
+          "media_type": "tv",
+          "poster_path": "/siC9LhWsSTpUvuSGNsCQZGE8zcI.jpg",
+          "origin": "New Series"
+        }
+      ]
+    },
+    {
+      "folder": "Disney",
+      "file": "work/animation-live-refresh/generated/cartoons-disney.jpg",
+      "sha256": "7a503d4caccd3e56f16553c01b21ff3c05aa9f6125ef0672846f0fbbbb0603dd",
+      "titles": [
+        {
+          "title": "StuGo",
+          "date": "2025-01-01",
+          "media_type": "tv",
+          "poster_path": "/9wFxvTx9ge2Ge8AAnrztTQ9oKXZ.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Zombies: The Re-Animated Series",
+          "date": "2024-09-22",
+          "media_type": "tv",
+          "poster_path": "/qbFotNJ3vg2ak2bS3Nd0n2qYlKO.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Primos",
+          "date": "2024-07-25",
+          "media_type": "tv",
+          "poster_path": "/3jiIJgCUT2btYJLASV11t9vxPn6.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Disney Junior Ariel",
+          "date": "2024-06-27",
+          "media_type": "tv",
+          "poster_path": "/wJ1yJzicptseeCyCVYvk2Dz74b4.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Hailey's On It!",
+          "date": "2023-06-08",
+          "media_type": "tv",
+          "poster_path": "/tvsCloZWT4o9erWNOi643I265R3.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Kiff",
+          "date": "2023-03-10",
+          "media_type": "tv",
+          "poster_path": "/h7xhJ1uWu7FurJ3W5iKzrfiPF3K.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Marvel's Moon Girl and Devil Dinosaur",
+          "date": "2023-02-10",
+          "media_type": "tv",
+          "poster_path": "/1oFkjiF9fT2asKWjRiJtlbhu3hn.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Firebuds",
+          "date": "2022-09-21",
+          "media_type": "tv",
+          "poster_path": "/ecC0ktG9yp2SzeOe7DOyOF4XA8m.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Hamster & Gretel",
+          "date": "2022-08-12",
+          "media_type": "tv",
+          "poster_path": "/7Mm4oQbsCbHbop7YQ9t0arXi9Ov.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Chibiverse",
+          "date": "2022-07-30",
+          "media_type": "tv",
+          "poster_path": "/n7yxY2PuaoqGURpQEApaCfclE6s.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "The Proud Family: Louder and Prouder",
+          "date": "2022-02-23",
+          "media_type": "tv",
+          "poster_path": "/iCJm3sBf6QfRwJvSJSGvn5GdPZN.jpg",
+          "origin": "Walt Disney TV Shows"
+        },
+        {
+          "title": "The Ghost and Molly McGee",
+          "date": "2021-10-01",
+          "media_type": "tv",
+          "poster_path": "/u86g1KKPwsysQx6gA9LJt93xrtA.jpg",
+          "origin": "Popular Series"
+        }
+      ]
+    },
+    {
+      "folder": "Nickolodeon",
+      "file": "work/animation-live-refresh/generated/cartoons-nickolodeon.jpg",
+      "sha256": "bffecdfc1da2d6ef7767d4ccb1a7cb80db9dde0dda79a18cd0a1917fd213d5ad",
+      "titles": [
+        {
+          "title": "Wylde Pak",
+          "date": "2025-06-06",
+          "media_type": "tv",
+          "poster_path": "/jnrR6NqTxyNHARpth1glmA37vAo.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Ren & Stimpy",
+          "date": "2024-07-13",
+          "media_type": "tv",
+          "poster_path": "/pl2xNFSvWjJGRSbHdyymDDNhrla.jpg",
+          "origin": "Nickolodeon"
+        },
+        {
+          "title": "The Fairly OddParents: A New Wish",
+          "date": "2024-05-17",
+          "media_type": "tv",
+          "poster_path": "/ePgVXUAo1z8Bs2iLewcZ5ZH2wBR.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Rock, Paper, Scissors",
+          "date": "2024-02-12",
+          "media_type": "tv",
+          "poster_path": "/2DZI8fK4eFlKqAsroe3YlPCaXEo.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Rubble & Crew",
+          "date": "2023-02-03",
+          "media_type": "tv",
+          "poster_path": "/5MA1tqT0yI57IlPBy0KRN6G2mhN.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Monster High",
+          "date": "2022-10-06",
+          "media_type": "tv",
+          "poster_path": "/fuf98MRlB2Adc7eaacNcWusgDbU.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Kung Fu Panda: The Dragon Knight",
+          "date": "2022-07-14",
+          "media_type": "tv",
+          "poster_path": "/7C9TKvU5dNyhvoG9kQvRFsg6vlA.jpg",
+          "origin": "Nickolodeon"
+        },
+        {
+          "title": "The Patrick Star Show",
+          "date": "2021-07-09",
+          "media_type": "tv",
+          "poster_path": "/44zbV1t35gxgcSN7sTlkUY85GC9.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "Middlemost Post",
+          "date": "2021-07-09",
+          "media_type": "tv",
+          "poster_path": "/4YYG6xn24XwEAvgQVgg6K1Gmhpy.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "Rugrats",
+          "date": "2021-05-27",
+          "media_type": "tv",
+          "poster_path": "/bk5bqkQVYC32lozZO6Z0ZLw32jv.jpg",
+          "origin": "Nickolodeon"
+        },
+        {
+          "title": "Baby Shark's Big Show!",
+          "date": "2021-03-26",
+          "media_type": "tv",
+          "poster_path": "/sMItBBMl7jKdnplM551nD00adWr.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "LEGO Jurassic World: Double Trouble",
+          "date": "2020-08-23",
+          "media_type": "tv",
+          "poster_path": "/poJNxIVBwURqgvtbqHp0GYIgd6b.jpg",
+          "origin": "Popular Series"
+        }
+      ]
+    },
+    {
+      "folder": "Cartoon Network",
+      "file": "work/animation-live-refresh/generated/cartoons-cartoon-network.jpg",
+      "sha256": "fb086e62bfee9f8b0122eede583008c621694fc0128e817e58036eeb0cf9ad42",
+      "titles": [
+        {
+          "title": "Regular Show: The Lost Tapes",
+          "date": "2026-05-11",
+          "media_type": "tv",
+          "poster_path": "/jqY3dj70ffSqKpM8XVUEToOEeLG.jpg",
+          "origin": "Cartoon Network"
+        },
+        {
+          "title": "Iyanu",
+          "date": "2025-04-05",
+          "media_type": "tv",
+          "poster_path": "/tiiEuCEaxE5FfkB3Dt42BWhodak.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Total Drama Island",
+          "date": "2023-10-21",
+          "media_type": "tv",
+          "poster_path": "/xtOeHsRgirpqM1VfWdkbbGeVaIs.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Jessica's Big Little World",
+          "date": "2023-10-02",
+          "media_type": "tv",
+          "poster_path": "/zrpQmt7Qtas0PkSfJOVzMMtzD96.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Tiny Toons Looniversity",
+          "date": "2023-09-09",
+          "media_type": "tv",
+          "poster_path": "/siC9LhWsSTpUvuSGNsCQZGE8zcI.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Batwheels",
+          "date": "2022-10-15",
+          "media_type": "tv",
+          "poster_path": "/nDNUuNNoFaZFNjSwWCG5XwaOf9f.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Bugs Bunny Builders",
+          "date": "2022-07-25",
+          "media_type": "tv",
+          "poster_path": "/llYAgSgJBH1EnC17e2d5WnxgP5K.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "We Baby Bears",
+          "date": "2022-01-01",
+          "media_type": "tv",
+          "poster_path": "/cXJ1m6f8KORhoIcrPSOYap56aAe.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Lucas the Spider",
+          "date": "2021-09-18",
+          "media_type": "tv",
+          "poster_path": "/jX4n2tVNHb5gfgsVaQD9uxmImIl.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "ThunderCats Roar",
+          "date": "2020-02-22",
+          "media_type": "tv",
+          "poster_path": "/ixXYN0ODQ1NtObDYXVfh6enuxbo.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "Steven Universe Future",
+          "date": "2019-12-07",
+          "media_type": "tv",
+          "poster_path": "/WtYiQk6432J0jCi61UQzLFtCCX.jpg",
+          "origin": "Popular Series"
+        },
+        {
+          "title": "Power Players",
+          "date": "2019-09-21",
+          "media_type": "tv",
+          "poster_path": "/nM24X1sYoi1uXKFAhgiSJWhpCzi.jpg",
+          "origin": "Popular Series"
+        }
+      ]
+    },
+    {
+      "folder": "Adult Animation",
+      "file": "work/animation-live-refresh/generated/cartoons-adult-animation.jpg",
+      "sha256": "fca3d13a74cd8f117cd2557db4f7bcc0313c6cc2b46b124792af540e1da5c812",
+      "titles": [
+        {
+          "title": "GET JIRO",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/li3TH09EF6JyHPVoTvub4nPOfwU.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "President Curtis",
+          "date": "2026-07-26",
+          "media_type": "tv",
+          "poster_path": "/lc9riW73Oee2pBxi1UrDPgyQjEr.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Rooster Fighter",
+          "date": "2026-03-15",
+          "media_type": "tv",
+          "poster_path": "/iCtbr0sIdaKZjhQH3Wr7hW6A1IU.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "The Mighty Nein",
+          "date": "2025-11-19",
+          "media_type": "tv",
+          "poster_path": "/qJTZanXDiJKABLNGRM9LmSg8YT7.jpg",
+          "origin": "Adult Animation"
+        },
+        {
+          "title": "Haha, You Clowns",
+          "date": "2025-10-19",
+          "media_type": "tv",
+          "poster_path": "/5baap1Y3pED0HltMRnUDW6w9Bny.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Women Wearing Shoulder Pads",
+          "date": "2025-08-18",
+          "media_type": "tv",
+          "poster_path": "/osET9RSyPGwdUQMQEW4tTCnmNBV.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Lazarus",
+          "date": "2025-04-06",
+          "media_type": "tv",
+          "poster_path": "/8ViqUWPWh6aPZGQA57FMRVmaXZ1.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Common Side Effects",
+          "date": "2025-02-02",
+          "media_type": "tv",
+          "poster_path": "/a8X5XXP49DHrySTXJMUIN5HI1Wz.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Invincible Fight Girl",
+          "date": "2024-11-03",
+          "media_type": "tv",
+          "poster_path": "/t9lcNmzb5XMksUfUq3rtxYVbQnv.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Uzumaki",
+          "date": "2024-09-29",
+          "media_type": "tv",
+          "poster_path": "/wtQIgqEQEIQnNqLVGTShUf7qLap.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Rick and Morty: The Anime",
+          "date": "2024-08-16",
+          "media_type": "tv",
+          "poster_path": "/kQFPw9W3EO6ZLhg3TI782edq9Fr.jpg",
+          "origin": "New Series"
+        },
+        {
+          "title": "Sausage Party: Foodtopia",
+          "date": "2024-07-11",
+          "media_type": "tv",
+          "poster_path": "/cPLk5uvh0Am0UQlxRP4xqNcVQD3.jpg",
+          "origin": "Adult Animation"
+        }
+      ]
+    },
+    {
+      "folder": "NICKTOONS",
+      "file": "work/animation-live-refresh/generated/cartoons-nicktoons.jpg",
+      "sha256": "cc452449dd42294d1cb3890c526f81b36e8e5dc5ac85525ccec9cc26a539c9b2",
+      "titles": [
+        {
+          "title": "Zokie of Planet Ruby",
+          "date": "2023-12-31",
+          "media_type": "tv",
+          "poster_path": "/uQ46JoGF4pxIaLZtZeXmOphM14N.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Rugrats",
+          "date": "2021-05-27",
+          "media_type": "tv",
+          "poster_path": "/bk5bqkQVYC32lozZO6Z0ZLw32jv.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "It's Pony",
+          "date": "2020-01-18",
+          "media_type": "tv",
+          "poster_path": "/fKbrywNuKgobP7pMDzjhvsTLfJU.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Rainbow Butterfly Unicorn Kitty",
+          "date": "2019-01-27",
+          "media_type": "tv",
+          "poster_path": "/73Llhe2PoJVwuTN7vvINeNvEvYc.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Rise of the Teenage Mutant Ninja Turtles",
+          "date": "2018-07-20",
+          "media_type": "tv",
+          "poster_path": "/4LZxcn6nWG1yWBKG0RD98HY13b4.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Welcome to the Wayne",
+          "date": "2018-01-01",
+          "media_type": "tv",
+          "poster_path": "/h72zlZnOvksiJb0kFvcOm4A3rjb.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Nick Kicks",
+          "date": "2016-02-06",
+          "media_type": "tv",
+          "poster_path": "/SH0oumak3kQC6pjPaozoBZJLDR.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Pig Goat Banana Cricket",
+          "date": "2015-07-16",
+          "media_type": "tv",
+          "poster_path": "/7mnFD6gdUVwFzLGsNc11xdtezD5.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Get Blake!",
+          "date": "2015-03-02",
+          "media_type": "tv",
+          "poster_path": "/9hKYMikqs9YQinsogmoPaDMkMDh.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "WWE Slam City",
+          "date": "2014-03-17",
+          "media_type": "tv",
+          "poster_path": "/jNNWbgrLtHgvp7GkaEZP0msFsiC.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Breadwinners",
+          "date": "2014-02-17",
+          "media_type": "tv",
+          "poster_path": "/eOWAf4jeNPQX2JLMdJ3T1ad1kqR.jpg",
+          "origin": "Nicktoons"
+        },
+        {
+          "title": "Rabbids Invasion",
+          "date": "2013-08-03",
+          "media_type": "tv",
+          "poster_path": "/hOjv6MN6FzG4JMcD0NvEylIoLYq.jpg",
+          "origin": "Nicktoons"
+        }
+      ]
+    },
+    {
+      "folder": "DISNEY XD",
+      "file": "work/animation-live-refresh/generated/cartoons-disney-xd.jpg",
+      "sha256": "5e90ac981a2f5c1aa91c850be1392da6655a18bb335c1b130ad8eed5eef82fae",
+      "titles": [
+        {
+          "title": "Dragon Striker",
+          "date": "2026-06-09",
+          "media_type": "tv",
+          "poster_path": "/5aELUnMSAIcJf4CAmcgIWcKmO8c.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Armorsaurs",
+          "date": "2025-10-13",
+          "media_type": "tv",
+          "poster_path": "/hYevUT2EfhMaSayHenGRaiBU5i2.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Marvel's Moon Girl and Devil Dinosaur",
+          "date": "2023-02-10",
+          "media_type": "tv",
+          "poster_path": "/1oFkjiF9fT2asKWjRiJtlbhu3hn.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Chibiverse",
+          "date": "2022-07-30",
+          "media_type": "tv",
+          "poster_path": "/n7yxY2PuaoqGURpQEApaCfclE6s.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Roman to the Rescue",
+          "date": "2022-02-12",
+          "media_type": "tv",
+          "poster_path": "/tWeuk3jdyti2HabBXp6kNz8B35i.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "G.O.A.T.",
+          "date": "2021-11-06",
+          "media_type": "tv",
+          "poster_path": "/cm7KvK6idNq95w3nrsyYmFN4RIC.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Eye Wonder",
+          "date": "2021-11-06",
+          "media_type": "tv",
+          "poster_path": "/tTk9N0b56f6m63ALsZPFwqQlWCi.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Monsters at Work",
+          "date": "2021-07-07",
+          "media_type": "tv",
+          "poster_path": "/2gxgwhcuSmI5xtexb0t9zGj43FS.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "LEGO Star Wars: All-Stars",
+          "date": "2018-11-10",
+          "media_type": "tv",
+          "poster_path": "/97dmYYI7TACdGvXWQd2sIyMq16n.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Star Wars Resistance",
+          "date": "2018-10-07",
+          "media_type": "tv",
+          "poster_path": "/xul6SG8rar3wkHPY8YusUtxcdlZ.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Marvel Rising: Initiation",
+          "date": "2018-08-13",
+          "media_type": "tv",
+          "poster_path": "/8z8Z7ZwFgatxp33fvxRKLyl2xd9.jpg",
+          "origin": "Disney XD"
+        },
+        {
+          "title": "Big Hero 6 The Series",
+          "date": "2017-11-20",
+          "media_type": "tv",
+          "poster_path": "/ldG4xXImCPyv5U5gbRmlB8On842.jpg",
+          "origin": "Disney XD"
+        }
+      ]
+    },
+    {
+      "folder": "TV Tokyo",
+      "file": "work/animation-live-refresh/generated/cartoons-tv-tokyo.jpg",
+      "sha256": "9b1ea2441550ff272ba648e9d39d2bafb4ed823d096823080c4234cda725202d",
+      "titles": [
+        {
+          "title": "Borders",
+          "date": "2026-10-16",
+          "media_type": "tv",
+          "poster_path": "/qAt1OYW7ixzD2fVWxJ0X3s1Epz.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Red Light Elegy",
+          "date": "2026-10-09",
+          "media_type": "tv",
+          "poster_path": "/5TbHBF5udEasRZ8sfSk9iOxTTOo.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Life Trade",
+          "date": "2026-10-08",
+          "media_type": "tv",
+          "poster_path": "/wQxziim1O4577TaKOF6zUN5ccI.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "How to Make a Doting Boyfriend",
+          "date": "2026-10-08",
+          "media_type": "tv",
+          "poster_path": "/jSSgcdjHISzo33Sl57q0dUyiQhE.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "date": "2026-10-07",
+          "media_type": "tv",
+          "poster_path": "/rncb111IIBmIIO9I9ENW0Xc8mca.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Magical Girl Raising Project: Restart",
+          "date": "2026-10-06",
+          "media_type": "tv",
+          "poster_path": "/s7WJ5gQSLwk5vVxwhzJDx94mMf6.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Retiring from a wife's role",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/eclWtZCtA4YMzLWO6wdjGeslUu2.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Tanuki and Kitsune",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/a2oeAbJ1njIbh2YBTpnjQFP35wG.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Yuruyuru Zukan",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/46yezKNjJ1WPKhImfCqkyS2qTS2.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "KERORO☆",
+          "date": "2026-10-03",
+          "media_type": "tv",
+          "poster_path": "/eeifwBNM0Uf7b86KrJ22y0aQLI0.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "まめとむぎ",
+          "date": "2026-10-03",
+          "media_type": "tv",
+          "poster_path": "/eGxR7WaGa69kLNKVugMeaQa5feN.jpg",
+          "origin": "TV Tokyo"
+        },
+        {
+          "title": "Ghost Meets Gal!",
+          "date": "2026-09-05",
+          "media_type": "tv",
+          "poster_path": "/lmckivRH2w5KDzCaX3jc9EWAFPj.jpg",
+          "origin": "TV Tokyo"
+        }
+      ]
+    },
+    {
+      "folder": "Teletoon",
+      "file": "work/animation-live-refresh/generated/cartoons-teletoon.jpg",
+      "sha256": "a537baaf9c0285f04be5834ae77a529b20298446af6f163e5a4a3f85ea224745",
+      "titles": [
+        {
+          "title": "D.N. Ace",
+          "date": "2019-06-07",
+          "media_type": "tv",
+          "poster_path": "/oWG4LcSUhPLyMR2nDS2jh6zMcNn.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Bakugan",
+          "date": "2018-12-23",
+          "media_type": "tv",
+          "poster_path": "/lg6QqCdvZOZM7EWf9zFJL12EsKv.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Chop Chop Ninja",
+          "date": "2018-10-06",
+          "media_type": "tv",
+          "poster_path": "/gyMHxnZ9CrlEe61ydk0sSqrlmKU.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Super Dinosaur",
+          "date": "2018-09-08",
+          "media_type": "tv",
+          "poster_path": "/nm6wGBPOHrtp09heuSQQYrIcpMB.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Total DramaRama",
+          "date": "2018-09-01",
+          "media_type": "tv",
+          "poster_path": "/A9KAegh5542L8JktkwsZZrdekhe.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Cupcake & Dino - General Services",
+          "date": "2018-07-27",
+          "media_type": "tv",
+          "poster_path": "/uoO5CFx4U72rNih8owCLM4iQhX5.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Wishfart",
+          "date": "2017-09-05",
+          "media_type": "tv",
+          "poster_path": "/pcAuoWwVtYCN5rCNDvIcLkJ0pHH.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Hotel Transylvania: The Series",
+          "date": "2017-06-25",
+          "media_type": "tv",
+          "poster_path": "/mdPDFNqO7NWUtZIt66nMOmji7hg.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "ToonMarty",
+          "date": "2017-05-01",
+          "media_type": "tv",
+          "poster_path": "/ce9NJcwXU6auy9p8IAgk8Hn50Aq.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Winston Steinburger and Sir Dudley Ding Dong",
+          "date": "2017-01-02",
+          "media_type": "tv",
+          "poster_path": "/dDmCf549mJjwHvJ7dtoTqdkCxlM.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "Caillou's New Adventures",
+          "date": "2016-11-24",
+          "media_type": "tv",
+          "poster_path": "/jOCzF3qHCwlQbpPaohkFRQcIHu.jpg",
+          "origin": "Teletoon"
+        },
+        {
+          "title": "The Bagel and Becky Show",
+          "date": "2016-11-14",
+          "media_type": "tv",
+          "poster_path": "/9HRf4X6g7LiGn6ZPeTHXDUw64q4.jpg",
+          "origin": "Teletoon"
+        }
+      ]
+    },
+    {
+      "folder": "Discover Anime",
+      "file": "work/animation-live-refresh/generated/anime-discover-anime.jpg",
+      "sha256": "9685b04417ed34456df533e83d26a9e3595c95bc9a15e9c3c02bf9950d30f7f5",
+      "titles": [
+        {
+          "title": "Fool Night",
+          "date": "2026-11-26",
+          "media_type": "tv",
+          "poster_path": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "Devils' Crest",
+          "date": "2026-11-06",
+          "media_type": "tv",
+          "poster_path": "/dRflgHEhzpy12nsYR11hvdoHEoK.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "Dragon Ball Super: Beerus",
+          "date": "2026-10-11",
+          "media_type": "tv",
+          "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "The Vermilion Mask",
+          "date": "2026-10-10",
+          "media_type": "tv",
+          "poster_path": "/jIQ8cnTs7sCMzEfBviyyD4eXMiY.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "HORROR COLLECTOR",
+          "date": "2026-10-10",
+          "media_type": "tv",
+          "poster_path": "/pDVlDfr5RxSltpU2RMKV1ugAQRk.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "Firefly Wedding",
+          "date": "2026-10-09",
+          "media_type": "tv",
+          "poster_path": "/954dt0dTqoUhIW0EvMFZ0KvVQmk.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "date": "2026-10-07",
+          "media_type": "tv",
+          "poster_path": "/rncb111IIBmIIO9I9ENW0Xc8mca.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "The World's Strongest Witch",
+          "date": "2026-10-07",
+          "media_type": "tv",
+          "poster_path": "/kiEzCgnCMTiYP5nhgcv2njstWTf.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "Nia Liston: The Merciless Maiden",
+          "date": "2026-10-06",
+          "media_type": "tv",
+          "poster_path": "/vsEJaex0keh3dmBC9sVymiKfSwA.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/jBb1VBvfCdM6HXeMANGDkzu99Kx.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "The Lonely Snow Widow and the Cursed Ring",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/dYJOSnFf9O9hDcTbSyZPQb5Xnb8.jpg",
+          "origin": "New This Season"
+        },
+        {
+          "title": "So What's Wrong with Getting Reborn as a Goblin?",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/3EMDTHdIMRRKbNCjTkAGg1hMiCG.jpg",
+          "origin": "New This Season"
+        }
+      ]
+    },
+    {
+      "folder": "Shonen & Action Anime",
+      "file": "work/animation-live-refresh/generated/anime-shonen-action-anime.jpg",
+      "sha256": "1e28ed78eeeae179ae0dc975a4e0836b3156b3677e94757131a3977fe65461cd",
+      "titles": [
+        {
+          "title": "Fool Night",
+          "date": "2026-11-26",
+          "media_type": "tv",
+          "poster_path": "/qZb0FSpnL1vJSNl742oupBOIE3Z.jpg",
+          "origin": "Dark Fantasy & Supernatural"
+        },
+        {
+          "title": "Devils' Crest",
+          "date": "2026-11-06",
+          "media_type": "tv",
+          "poster_path": "/dRflgHEhzpy12nsYR11hvdoHEoK.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "Dragon Ball Super: Beerus",
+          "date": "2026-10-11",
+          "media_type": "tv",
+          "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "The Vermilion Mask",
+          "date": "2026-10-10",
+          "media_type": "tv",
+          "poster_path": "/jIQ8cnTs7sCMzEfBviyyD4eXMiY.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life",
+          "date": "2026-10-07",
+          "media_type": "tv",
+          "poster_path": "/rncb111IIBmIIO9I9ENW0Xc8mca.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "The World's Strongest Witch",
+          "date": "2026-10-07",
+          "media_type": "tv",
+          "poster_path": "/kiEzCgnCMTiYP5nhgcv2njstWTf.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "Nia Liston: The Merciless Maiden",
+          "date": "2026-10-06",
+          "media_type": "tv",
+          "poster_path": "/vsEJaex0keh3dmBC9sVymiKfSwA.jpg",
+          "origin": "Martial Arts & Swordplay"
+        },
+        {
+          "title": "Romelia War Chronicle",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/xOhx5KpSAlrEbqsu9TaCdmdIb72.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "From Far Away",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/9pFVkn1dcgmulDqG2zFuYchOZgj.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "PSYREN",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/3imj2VLU77bLOyJ4aPnEUlpJZDX.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "Magic Repo Man: Dumped by My Party, I'll Cash In with a Cute Support Fairy to Become the Strongest!",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/jPItUZ3PnbkGii2JS0QCeyNgLxt.jpg",
+          "origin": "New Action Anime"
+        },
+        {
+          "title": "Magical Explorer",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/jQ90m50ZKL3m6bdt5V3xbIV4YL6.jpg",
+          "origin": "New Action Anime"
+        }
+      ]
+    },
+    {
+      "folder": "Studio Spotlight",
+      "file": "work/animation-live-refresh/generated/anime-studio-spotlight.jpg",
+      "sha256": "5f82ff9a657c9be6cc273037256563b35186bfc5b82d9da6c074c502133f9eec",
+      "titles": [
+        {
+          "title": "Star Wars: Visions Presents - The Ninth Jedi",
+          "date": "2026-08-05",
+          "media_type": "tv",
+          "poster_path": "/AthqHRKJFOIbLa459I3D5yHdrQL.jpg",
+          "origin": "Madhouse & Production I.G"
+        },
+        {
+          "title": "THE GHOST IN THE SHELL",
+          "date": "2026-07-07",
+          "media_type": "tv",
+          "poster_path": "/nUXjSyXAQZhOf32e6lkLX6C6Rf3.jpg",
+          "origin": "Madhouse & Production I.G"
+        },
+        {
+          "title": "Sparks of Tomorrow",
+          "date": "2026-07-05",
+          "media_type": "tv",
+          "poster_path": "/yDTcX4l5D3OFeYGsQVI5Jqxx1D7.jpg",
+          "origin": "Kyoto Animation Visual Gems"
+        },
+        {
+          "title": "Marriage Toxin",
+          "date": "2026-04-07",
+          "media_type": "tv",
+          "poster_path": "/2b1akkaoutSo3xbykjAKnEb92Rs.jpg",
+          "origin": "Bones, WIT & Trigger"
+        },
+        {
+          "title": "Daemons of the Shadow Realm",
+          "date": "2026-04-04",
+          "media_type": "tv",
+          "poster_path": "/vIE1llfr1lcmzlsV4xn8vhgtlQN.jpg",
+          "origin": "Bones, WIT & Trigger"
+        },
+        {
+          "title": "Agents of the Four Seasons Dance of Spring",
+          "date": "2026-03-29",
+          "media_type": "tv",
+          "poster_path": "/dlWRXxIuTLC5zd44itmWuXQp89v.jpg",
+          "origin": "Bones, WIT & Trigger"
+        },
+        {
+          "title": "Love Through a Prism",
+          "date": "2026-01-15",
+          "media_type": "tv",
+          "poster_path": "/kAiyJdB6aPxTEmnXDqf6JMjdHf9.jpg",
+          "origin": "Bones, WIT & Trigger"
+        },
+        {
+          "title": "Hana-Kimi",
+          "date": "2026-01-04",
+          "media_type": "tv",
+          "poster_path": "/hZU0HRRGm9l4iRpUL98cMUogkge.jpg",
+          "origin": "Madhouse & Production I.G"
+        },
+        {
+          "title": "Chainsaw Man - The Compilation",
+          "date": "2025-09-05",
+          "media_type": "tv",
+          "poster_path": "/1ErNyXf0hm9HeQXjHRz1X0hffpe.jpg",
+          "origin": "MAPPA Modern Powerhouse"
+        },
+        {
+          "title": "New PANTY & STOCKING with GARTERBELT",
+          "date": "2025-07-10",
+          "media_type": "tv",
+          "poster_path": "/jsQMtwZhJtvgBvSCy9sxryOyAGI.jpg",
+          "origin": "Bones, WIT & Trigger"
+        },
+        {
+          "title": "CITY THE ANIMATION",
+          "date": "2025-07-07",
+          "media_type": "tv",
+          "poster_path": "/hTovy35pTeW5e2eea9PFQI77kWn.jpg",
+          "origin": "Kyoto Animation Visual Gems"
+        },
+        {
+          "title": "Gachiakuta",
+          "date": "2025-07-06",
+          "media_type": "tv",
+          "poster_path": "/jH78nLFrTU6aP7hY7KO6DZHFLoX.jpg",
+          "origin": "Bones, WIT & Trigger"
+        }
+      ]
+    },
+    {
+      "folder": "Isekai & Fantasy Sagas",
+      "file": "work/animation-live-refresh/generated/anime-isekai-fantasy-sagas.jpg",
+      "sha256": "8e23513a7b5a66cfa2fbe29a2a54cacba4b9cd805fcf728c2cce7b78f5abc2d5",
+      "titles": [
+        {
+          "title": "Dragon Ball Super: Beerus",
+          "date": "2026-10-11",
+          "media_type": "tv",
+          "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+          "origin": "Acclaimed Fantasy Worlds"
+        },
+        {
+          "title": "Full Clearing Another World Under a Goddess with Zero Believers",
+          "date": "2026-10-11",
+          "media_type": "tv",
+          "poster_path": "/wxDQ11EMPwI0cixr3UNQFsS5guu.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "So What's Wrong with Getting Reborn as a Goblin?",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/3EMDTHdIMRRKbNCjTkAGg1hMiCG.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "From Far Away",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/9pFVkn1dcgmulDqG2zFuYchOZgj.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "Reborn as a Space Mercenary: I Woke Up Piloting the Strongest Starship!",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/u7ZpGNdkpqvCiMKjMiK3ghBiJxG.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "Overgeared",
+          "date": "2026-10-02",
+          "media_type": "tv",
+          "poster_path": "/94GLmulA9qVGsuo9kLpVKi01E2Z.jpg",
+          "origin": "Trapped in a Game World"
+        },
+        {
+          "title": "I Want to Love You Till Your Dying Day",
+          "date": "2026-07-07",
+          "media_type": "tv",
+          "poster_path": "/nRGfKMc1nBRDEn5jQMFTcoSnb2l.jpg",
+          "origin": "Epic Magic & Fantasy Sagas"
+        },
+        {
+          "title": "Young Ladies Don't Play Fighting Games",
+          "date": "2026-07-07",
+          "media_type": "tv",
+          "poster_path": "/kN8or9S0PLClMR2QKSPJAEi2C3L.jpg",
+          "origin": "Trapped in a Game World"
+        },
+        {
+          "title": "The Forsaken Saintess and Her Foodie Road Trip in Another World",
+          "date": "2026-07-06",
+          "media_type": "tv",
+          "poster_path": "/8gVUJARnq7sdJbyUD4Iuk4XZoZF.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "The World's Strongest Rearguard",
+          "date": "2026-07-05",
+          "media_type": "tv",
+          "poster_path": "/l3CzKVe9cUgMuP2EjW6t9F3otFv.jpg",
+          "origin": "New Isekai Releases"
+        },
+        {
+          "title": "The Cat and the Dragon",
+          "date": "2026-07-04",
+          "media_type": "tv",
+          "poster_path": "/yZ116ytKSsar7EaeDMWyDBbaUQH.jpg",
+          "origin": "Epic Magic & Fantasy Sagas"
+        },
+        {
+          "title": "The Exiled Heavy Knight Knows How to Game the System",
+          "date": "2026-07-03",
+          "media_type": "tv",
+          "poster_path": "/bADzMfofNWYdxLnlqNuMkO6du34.jpg",
+          "origin": "New Isekai Releases"
+        }
+      ]
+    },
+    {
+      "folder": "Slice of Life & Romance",
+      "file": "work/animation-live-refresh/generated/anime-slice-of-life-romance.jpg",
+      "sha256": "1996ef54ed22f94438f81cc3d5d3cf4d9e63e0482da19c4906e1df8d9a90e0f3",
+      "titles": [
+        {
+          "title": "Firefly Wedding",
+          "date": "2026-10-09",
+          "media_type": "tv",
+          "poster_path": "/954dt0dTqoUhIW0EvMFZ0KvVQmk.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Hello, I Am a Witch and My Crush Wants Me to Make a Love Potion!",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/jBb1VBvfCdM6HXeMANGDkzu99Kx.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "From Far Away",
+          "date": "2026-10-05",
+          "media_type": "tv",
+          "poster_path": "/9pFVkn1dcgmulDqG2zFuYchOZgj.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Magical Explorer",
+          "date": "2026-10-04",
+          "media_type": "tv",
+          "poster_path": "/jQ90m50ZKL3m6bdt5V3xbIV4YL6.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Though I Am an Inept Villainess",
+          "date": "2026-07-12",
+          "media_type": "tv",
+          "poster_path": "/yZHCMXL2xYS988rYxR1D8YrTzeD.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Hanaori-san Still Wants to Fight in the Next Life",
+          "date": "2026-07-12",
+          "media_type": "tv",
+          "poster_path": "/h2JZRLaFXWWhh61vAjqgHXeiZd8.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Smoking Behind the Supermarket with You",
+          "date": "2026-07-09",
+          "media_type": "tv",
+          "poster_path": "/n8ZvVflzDKN3vXe85F1KdC5CFf9.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Victoria of Many Faces",
+          "date": "2026-07-08",
+          "media_type": "tv",
+          "poster_path": "/7Wci7R75gJDzVugs3EzHKGDhPLE.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Red River",
+          "date": "2026-07-08",
+          "media_type": "tv",
+          "poster_path": "/oD8VpMBVPorNso6y4TEKZBnfn92.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Perfect Addiction",
+          "date": "2026-07-08",
+          "media_type": "tv",
+          "poster_path": "/yvqBzg1YHek499OQP2k6MWWI23X.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "I Want to Love You Till Your Dying Day",
+          "date": "2026-07-07",
+          "media_type": "tv",
+          "poster_path": "/nRGfKMc1nBRDEn5jQMFTcoSnb2l.jpg",
+          "origin": "New Romance Anime"
+        },
+        {
+          "title": "Young Ladies Don't Play Fighting Games",
+          "date": "2026-07-07",
+          "media_type": "tv",
+          "poster_path": "/kN8or9S0PLClMR2QKSPJAEi2C3L.jpg",
+          "origin": "New Romance Anime"
+        }
+      ]
+    },
+    {
+      "folder": "Sports & Competition Anime",
+      "file": "work/animation-live-refresh/generated/anime-sports-competition-anime.jpg",
+      "sha256": "2cfaf8d27f9021a5db0e79dbd77cd1600530aa4334fcaf4ed9bfce4ba992e4c9",
+      "titles": [
+        {
+          "title": "Dragon Ball Super: Beerus",
+          "date": "2026-10-11",
+          "media_type": "tv",
+          "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Nia Liston: The Merciless Maiden",
+          "date": "2026-10-06",
+          "media_type": "tv",
+          "poster_path": "/vsEJaex0keh3dmBC9sVymiKfSwA.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Flaming Dodgeball Girl Danko",
+          "date": "2026-07-06",
+          "media_type": "tv",
+          "poster_path": "/4xVWpYkfnVnfFtmqIcdLYGEhC1X.jpg",
+          "origin": "New Sports Anime"
+        },
+        {
+          "title": "BLACK TORCH",
+          "date": "2026-07-04",
+          "media_type": "tv",
+          "poster_path": "/fkZ19fifxAOAxbE2ZJvXGVvDDGs.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Fist of the North Star: HOKUTO NO KEN",
+          "date": "2026-04-11",
+          "media_type": "tv",
+          "poster_path": "/fVJfKk7MkRlw90FWeLdduOeTxcp.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "BAKI-DOU: The Invincible Samurai",
+          "date": "2026-02-26",
+          "media_type": "tv",
+          "poster_path": "/frtzbwANetYd0M4zdrZ5gx0E89q.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Tojima Wants to Be a Kamen Rider",
+          "date": "2025-10-05",
+          "media_type": "tv",
+          "poster_path": "/oDHsngq989H1jY2ZsLB5KRUVIb.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Hero Without a Class: Who Even Needs Skills?!",
+          "date": "2025-10-01",
+          "media_type": "tv",
+          "poster_path": "/wEJKnnOIl8PhVhkgghMiMRTc5tL.jpg",
+          "origin": "Fighting Tournaments"
+        },
+        {
+          "title": "Tougen Anki",
+          "date": "2025-07-11",
+          "media_type": "tv",
+          "poster_path": "/vnasRNhwT5M3OvTAMzYn4i5fQcT.jpg",
+          "origin": "Mind Games & High Stakes"
+        },
+        {
+          "title": "Turkey! Time to Strike",
+          "date": "2025-07-09",
+          "media_type": "tv",
+          "poster_path": "/sM34otxT9zSBcCHpJuRHulDQqLQ.jpg",
+          "origin": "New Sports Anime"
+        },
+        {
+          "title": "The Summer Hikaru Died",
+          "date": "2025-07-06",
+          "media_type": "tv",
+          "poster_path": "/x0wiTO87UMiVCUe24nKaHlp7AIc.jpg",
+          "origin": "Mind Games & High Stakes"
+        },
+        {
+          "title": "Medalist",
+          "date": "2025-01-05",
+          "media_type": "tv",
+          "poster_path": "/hK5eKFaj99mZwpmILnvKehWe9t1.jpg",
+          "origin": "New Sports Anime"
+        }
+      ]
+    }
+  ]
+}

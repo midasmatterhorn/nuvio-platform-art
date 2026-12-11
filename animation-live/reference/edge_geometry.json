@@ -1,0 +1,186 @@
+{
+  "rotation_deg": -21.9,
+  "corner_radius_px": 8.0,
+  "edge_measurements": {
+    "snow": [
+      {
+        "orientation": "v",
+        "measured_pos": 352.26,
+        "declared_pos": 352.3,
+        "delta_px": -0.04,
+        "peak_gradient": 512.7,
+        "baseline_gradient": 13.2,
+        "snr": 38.71,
+        "edge": "left",
+        "status": "measured"
+      },
+      {
+        "orientation": "v",
+        "measured_pos": 500.898,
+        "declared_pos": 500.9,
+        "delta_px": -0.002,
+        "peak_gradient": 254.9,
+        "baseline_gradient": 10.8,
+        "snr": 23.52,
+        "edge": "right",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 187.946,
+        "declared_pos": 187.9,
+        "delta_px": 0.046,
+        "peak_gradient": 856.5,
+        "baseline_gradient": 9.5,
+        "snr": 90.54,
+        "edge": "bottom",
+        "status": "measured"
+      },
+      {
+        "edge": "top",
+        "status": "clipped_by_canvas",
+        "measured_pos": null,
+        "delta_px": null
+      }
+    ],
+    "robin": [
+      {
+        "orientation": "v",
+        "measured_pos": 352.59,
+        "declared_pos": 352.5,
+        "delta_px": 0.09,
+        "peak_gradient": 509.5,
+        "baseline_gradient": 23.9,
+        "snr": 21.35,
+        "edge": "left",
+        "status": "measured"
+      },
+      {
+        "orientation": "v",
+        "measured_pos": 501.135,
+        "declared_pos": 501.0,
+        "delta_px": 0.135,
+        "peak_gradient": 801.6,
+        "baseline_gradient": 55.5,
+        "snr": 14.43,
+        "edge": "right",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 201.795,
+        "declared_pos": 201.7,
+        "delta_px": 0.095,
+        "peak_gradient": 464.7,
+        "baseline_gradient": 12.5,
+        "snr": 37.19,
+        "edge": "top",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 424.891,
+        "declared_pos": 424.5,
+        "delta_px": 0.391,
+        "peak_gradient": 727.2,
+        "baseline_gradient": 34.4,
+        "snr": 21.16,
+        "edge": "bottom",
+        "status": "measured"
+      }
+    ],
+    "dracula": [
+      {
+        "orientation": "v",
+        "measured_pos": 514.849,
+        "declared_pos": 514.8,
+        "delta_px": 0.049,
+        "peak_gradient": 106.8,
+        "baseline_gradient": 13.7,
+        "snr": 7.82,
+        "edge": "left",
+        "status": "measured"
+      },
+      {
+        "orientation": "v",
+        "measured_pos": 677.497,
+        "declared_pos": 677.5,
+        "delta_px": -0.003,
+        "peak_gradient": 680.9,
+        "baseline_gradient": 19.5,
+        "snr": 34.93,
+        "edge": "right",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 265.746,
+        "declared_pos": 265.0,
+        "delta_px": 0.746,
+        "peak_gradient": 48.1,
+        "baseline_gradient": 14.3,
+        "snr": 3.36,
+        "edge": "top",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 488.251,
+        "declared_pos": 488.4,
+        "delta_px": -0.149,
+        "peak_gradient": 67.8,
+        "baseline_gradient": 9.2,
+        "snr": 7.35,
+        "edge": "bottom",
+        "status": "measured"
+      }
+    ],
+    "disney": [
+      {
+        "orientation": "v",
+        "measured_pos": 352.854,
+        "declared_pos": 352.5,
+        "delta_px": 0.354,
+        "peak_gradient": 230.3,
+        "baseline_gradient": 9.4,
+        "snr": 24.46,
+        "edge": "left",
+        "status": "measured"
+      },
+      {
+        "orientation": "v",
+        "measured_pos": 501.382,
+        "declared_pos": 501.0,
+        "delta_px": 0.382,
+        "peak_gradient": 667.5,
+        "baseline_gradient": 20.1,
+        "snr": 33.17,
+        "edge": "right",
+        "status": "measured"
+      },
+      {
+        "orientation": "h",
+        "measured_pos": 438.736,
+        "declared_pos": 439.0,
+        "delta_px": -0.264,
+        "peak_gradient": 733.5,
+        "baseline_gradient": 10.3,
+        "snr": 71.36,
+        "edge": "top",
+        "status": "measured"
+      },
+      {
+        "edge": "bottom",
+        "status": "clipped_by_canvas",
+        "measured_pos": null,
+        "delta_px": null
+      }
+    ]
+  },
+  "summary": {
+    "measured_edges": 14,
+    "snr_min": 3.36,
+    "snr_median": 23.99,
+    "max_abs_delta_px": 0.746
+  }
+}

@@ -1,8 +1,10 @@
 name: Refresh animation collection covers
 
 # Refreshes the shared English artwork set for the 15 live Cartoons and Anime
-# folders. Only the twelve poster tiles change; the layout, palette, scrim,
-# labels/logos and JPEG settings are the original design.
+# folders in the unified "New Releases" layout: 700x394, four-column
+# -21.9-degree poster field, dark left gradient, reference title baseline /
+# size with the amber dot, and the authentic network logo at the left middle
+# for logo-only categories.  Only the real newest-released posters change.
 #
 # Install this file at .github/workflows/animation-live.yml in
 # midasmatterhorn/nuvio-platform-art and copy animation-live/ beside it.
@@ -26,14 +28,18 @@ on:
         description: Abort instead of keeping old files if any folder fails
         type: boolean
         default: false
+      scale:
+        description: Output scale (1 = 700x394 reference, 2 = 1400x788)
+        type: choice
+        options: ["1", "2"]
+        default: "1"
 
 permissions:
   contents: write
 
 concurrency:
   # Shared with live-platforms.yml and refresh-catalogs.yml. Their publishing
-  # jobs therefore cannot overlap with this one. kitchen-covers.yml uses its
-  # own group; see the package README for that known limitation.
+  # jobs therefore cannot overlap with this one.
   group: nuvio-public-art-writes
   cancel-in-progress: false
 
@@ -59,14 +65,19 @@ jobs:
           python -m pip install --disable-pip-version-check \
             --requirement animation-live/requirements.txt
 
-      - name: Test renderer and publisher
+      - name: Test renderer, validator and publisher
         run: python -m unittest discover -s animation-live/tests -v
 
-      - name: Prove the current 15 covers reproduce byte-for-byte
+      - name: Prove the layout geometry matches the reference
         run: |
-          python animation-live/animation_covers.py \
-            verify-reproduction \
-            --report "$RUNNER_TEMP/reproduction-report.json"
+          python animation-live/animation_unified.py verify-layout \
+            --report "$RUNNER_TEMP/geometry.json"
+
+      - name: Prove poster tiles contain only supplied poster art
+        run: |
+          python animation-live/animation_unified.py proof-no-fake-art \
+            --report "$RUNNER_TEMP/no-fake-art.json" \
+            --image "$RUNNER_TEMP/synthetic-tiles.png"
 
       - name: Require the TMDB secret
         env:
@@ -80,15 +91,17 @@ jobs:
       - name: Render, validate and install covers
         env:
           TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
-          ANIMATION_LIVE_CACHE_DIR: ${{ runner.temp }}/animation-live-cache
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           REQUIRE_ALL: ${{ github.event.inputs.require_all || 'false' }}
+          SCALE: ${{ github.event.inputs.scale || '1' }}
         run: |
           args=(
             --output-dir animation-live/covers
             --report "$RUNNER_TEMP/animation-refresh-report.json"
             --status "$RUNNER_TEMP/animation-publish-status.json"
             --save-rendered "$RUNNER_TEMP/animation-rendered"
+            --scale "$SCALE"
+            --cache-dir "$RUNNER_TEMP/animation-poster-cache"
           )
           if [ "$DRY_RUN" = "true" ]; then
             args+=(--check)
@@ -99,7 +112,10 @@ jobs:
           python animation-live/publish_covers.py "${args[@]}"
 
       - name: Validate the on-disk shared English set
-        run: python animation-live/validate_covers.py animation-live/covers
+        run: |
+          python animation-live/validate_covers.py animation-live/covers \
+            --scale "${SCALE:-1}" \
+            --report "$RUNNER_TEMP/cover-validation.json"
 
       - name: Show cover changes
         run: git status --short -- animation-live/covers
@@ -118,28 +134,21 @@ jobs:
           if status_path.is_file():
               data = json.loads(status_path.read_text(encoding="utf-8"))
               lines.append(
-                  f"Rendered **{data['rendered']}/{data['requested']}**; "
+                  f"Rendered **{data['succeeded']}/{data['requested']}**; "
                   f"installed **{len(data['installed'])}**; "
-                  f"kept previous **{len(data['missing'])}**; "
-                  f"failed **{data['failure_count']}**."
+                  f"failed **{data['failed']}**."
               )
               if data.get("dry_run"):
                   lines.append("")
                   lines.append(f"Dry run: would install **{len(data.get('would_install', []))}**.")
-              if data["missing"]:
-                  lines.append("")
-                  lines.append("Kept previous (source/render failure): " + ", ".join(data["missing"]))
-          else:
-              lines.append("No publish status was written.")
-          if report_path.is_file():
-              report = json.loads(report_path.read_text(encoding="utf-8"))
-              failures = [row for row in report.get("results", []) if "error" in row]
-              if failures:
+              if data.get("failures"):
                   lines.append("")
                   lines.append("| Folder | Error |")
                   lines.append("| --- | --- |")
-                  for row in failures:
+                  for row in data["failures"]:
                       lines.append(f"| {row.get('folder', 'unknown')} | {row.get('error', '')} |")
+          else:
+              lines.append("No publish status was written.")
           summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
           with summary.open("a", encoding="utf-8") as handle:
               handle.write("\n".join(lines) + "\n")
@@ -156,7 +165,9 @@ jobs:
             ${{ runner.temp }}/animation-rendered/*.jpg
             ${{ runner.temp }}/animation-refresh-report.json
             ${{ runner.temp }}/animation-publish-status.json
-            ${{ runner.temp }}/reproduction-report.json
+            ${{ runner.temp }}/cover-validation.json
+            ${{ runner.temp }}/geometry.json
+            ${{ runner.temp }}/no-fake-art.json
 
       - name: Publish changed covers
         if: >-

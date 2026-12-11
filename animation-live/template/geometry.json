@@ -1,0 +1,79 @@
+{
+  "schema": "nuvio-animation-unified-layout/geometry-v1",
+  "reference": {
+    "image": "reference/folder-np-new.png",
+    "native_canvas": [700, 394],
+    "rotated_reference": "reference/folder-np-new.jpg",
+    "edge_proof": "reference/edge_geometry.json",
+    "edge_proof_source": "work/decade-mask-proof/checks/edge_geometry.json",
+    "decade_proof_readme": "work/decade-mask-proof/README.md"
+  },
+  "canvas": {"width": 700, "height": 394},
+  "scale_variants": [1, 2],
+  "rotation_deg": -21.9,
+  "corner_radius": 8.0,
+  "tile": {"width": 148.5, "height": 222.9},
+  "row_pitch": 236.7,
+  "columns": [
+    {"index": 0, "x0": 190.2, "y0": 38.1},
+    {"index": 1, "x0": 352.5, "y0": -35.0},
+    {"index": 2, "x0": 514.8, "y0": 28.3},
+    {"index": 3, "x0": 677.1, "y0": 145.0}
+  ],
+  "rows": [-1, 0, 1, 2, 3],
+  "canonical_slots": {
+    "snow": [352.5, -35.0, 501.0, 187.9],
+    "robin": [352.5, 201.7, 501.0, 424.6],
+    "dracula": [514.8, 265.0, 663.3, 487.9],
+    "disney": [352.5, 438.4, 501.0, 661.3]
+  },
+  "edge_proof_values": {
+    "snow": {"left": 352.3, "right": 500.9, "bottom": 187.9},
+    "robin": {"left": 352.5, "right": 501.0, "top": 201.7, "bottom": 424.5},
+    "dracula": {"left": 514.8, "right": 677.5, "top": 265.0, "bottom": 488.4},
+    "disney": {"left": 352.5, "right": 501.0, "top": 439.0}
+  },
+  "edge_proof_tolerance_px": 0.75,
+  "annotations": {
+    "dracula_right": "edge_geometry.json reports 677.5, which is the adjacent column's left edge (677.1). The reference's visible poster edge measures 664 (Sobel peak 456 at x=664 in the row band 300..450), matching 514.8 + 148.5 = 663.3. The tile grid therefore uses the visible poster edge; the proved grid origin 514.8 is unchanged.",
+    "dracula_top_bottom": "edge_geometry.json top 265.0 matches; bottom 488.4 is within 0.5 px of 265.0 + 222.9 = 487.9.",
+    "disney_top": "edge_geometry.json 439.0 vs grid 438.4 (0.6 px), inside the proof's own 0.746 px max edge delta."
+  },
+  "fade": {
+    "space": "rectified u",
+    "full_black_u": 230.0,
+    "transparent_u": 350.0,
+    "note": "left_fade_u = 350 in platforms geometry.json; the reference is near-black left of u=230 and clear at u=350. Measured reference luma rises from ~12 at u=220 to ~128 at u=335, consistent with this ramp."
+  },
+  "title": {
+    "font": "Avenir Next Heavy (index 8), rendered offline into checked-in RGBA overlays",
+    "font_size": 38,
+    "ink_left": 66,
+    "baseline": 345,
+    "max_width": 300,
+    "colour": [255, 255, 255],
+    "dot": {"diameter": 12, "centre_x": 44.5, "baseline_offset": 14, "rgb": [245, 169, 0]},
+    "measured_reference": {
+      "title": "New Releases",
+      "ink_bbox_y": [316, 346],
+      "ink_bbox_x": [66, 338],
+      "dot_bbox": [39, 326, 50, 337],
+      "dot_median_rgb": [245, 168, 0]
+    }
+  },
+  "logo": {
+    "placement": "left middle",
+    "x": 37,
+    "max_width": 185,
+    "max_height": 68,
+    "dark_logo_tint": "white tint below mean 85, same rule as the original pipeline",
+    "note": "Only logo-only categories (9 of 15) use a network logo; the six anime folders and Morning Cartoons use the text label."
+  },
+  "poster_tiles": {
+    "visible": 10,
+    "priority": [[1, 1], [2, 1], [1, 2], [1, 0], [2, 0], [0, 1], [2, 2], [0, 0], [3, 0], [3, 1]],
+    "canonical_first": ["robin", "dracula", "disney", "snow"],
+    "note": "Four canonical proved slots plus six supporting grid tiles, all filled from the same real newest-released poster pool."
+  },
+  "jpeg": {"quality": 92, "optimize": true}
+}
