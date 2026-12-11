@@ -171,6 +171,7 @@ class GeometryTests(unittest.TestCase):
 
 
 class TitleTests(unittest.TestCase):
+    @unittest.skipUnless(U.FONT_PATH.is_file(), "Avenir required only for rebuilding label overlays")
     def test_single_line_matches_reference(self):
         layer = U.render_title_layer("New Releases")
         text = text_bbox(layer)
@@ -210,6 +211,7 @@ class TitleTests(unittest.TestCase):
         self.assertEqual(U.TITLE_BASELINE, 345)
         self.assertEqual(U.DOT_RGB[:3], (245, 169, 0))
 
+    @unittest.skipUnless(U.FONT_PATH.is_file(), "Avenir required only for rebuilding label overlays")
     def test_two_line_label_keeps_bottom_baseline(self):
         layer = U.render_title_layer("Discover Anime")
         text = text_bbox(layer)
