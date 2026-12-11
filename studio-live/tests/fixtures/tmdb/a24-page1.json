@@ -1,0 +1,230 @@
+{
+ "_note": "Real TMDB discover page-1 response, copied read-only from the studio-live-refresh cache. No API key, header, or token is present.",
+ "_source": "work/studio-live-refresh/.cache/4090cb230b36917fc125bfa9.json",
+ "_query": "discover/movie with_companies=<studio> sort_by=primary_release_date.desc primary_release_date.lte=2026-12-11 vote_count.gte=25 include_adult=false language=en-US page=1",
+ "page": 1,
+ "results": [
+  {
+   "id": 1765072,
+   "title": "You Can See Everything",
+   "release_date": "2026-10-16",
+   "poster_path": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+   "vote_count": 403,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 99.5759,
+   "video": false
+  },
+  {
+   "id": 1375441,
+   "title": "Primetime",
+   "release_date": "2026-09-23",
+   "poster_path": "/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+   "vote_count": 549,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 25.6366,
+   "video": false
+  },
+  {
+   "id": 1284046,
+   "title": "Onslaught",
+   "release_date": "2026-09-02",
+   "poster_path": "/eAs7G3yFaULpfwfVdGvPo5HmFJS.jpg",
+   "vote_count": 189,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 13.4394,
+   "video": false
+  },
+  {
+   "id": 1329016,
+   "title": "Tony",
+   "release_date": "2026-08-07",
+   "poster_path": "/uwZF5guNR5EnXkjIVTk4UPTVGiS.jpg",
+   "vote_count": 276,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 11.7875,
+   "video": false
+  },
+  {
+   "id": 1083381,
+   "title": "Backrooms",
+   "release_date": "2026-05-27",
+   "poster_path": "/rhGx6E3qRNMgj3i5su2oukNHwIQ.jpg",
+   "vote_count": 4254,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 31.753,
+   "video": false
+  },
+  {
+   "id": 1102883,
+   "title": "Mother Mary",
+   "release_date": "2026-04-16",
+   "poster_path": "/uVcsN3yoHh7ZcJ6ecj1FJfv7dLa.jpg",
+   "vote_count": 242,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.9978,
+   "video": false
+  },
+  {
+   "id": 1325734,
+   "title": "The Drama",
+   "release_date": "2026-04-01",
+   "poster_path": "/rnIOUhzwJDfgQakx8EjoNyItKgs.jpg",
+   "vote_count": 2161,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 15.6509,
+   "video": false
+  },
+  {
+   "id": 1422562,
+   "title": "The Moment",
+   "release_date": "2026-01-30",
+   "poster_path": "/dYgCgTqqMnWdsnP2XirdcFB28ch.jpg",
+   "vote_count": 105,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 3.5245,
+   "video": false
+  },
+  {
+   "id": 1317288,
+   "title": "Marty Supreme",
+   "release_date": "2025-12-19",
+   "poster_path": "/lYWEXbQgRTR4ZQleSXAgRbxAjvq.jpg",
+   "vote_count": 2483,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 14.2689,
+   "video": false
+  },
+  {
+   "id": 1259102,
+   "title": "Eternity",
+   "release_date": "2025-11-10",
+   "poster_path": "/yiwGcjfDKXD5PqQnyKUU9kspWQQ.jpg",
+   "vote_count": 950,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 9.7781,
+   "video": false
+  },
+  {
+   "id": 1160360,
+   "title": "If I Had Legs I'd Kick You",
+   "release_date": "2025-10-10",
+   "poster_path": "/va0TQ9WprMXRqQAzY56vyqY0Yd5.jpg",
+   "vote_count": 481,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.6919,
+   "video": false
+  },
+  {
+   "id": 760329,
+   "title": "The Smashing Machine",
+   "release_date": "2025-10-01",
+   "poster_path": "/cwwvrdYeIrARXdiv09GIO6XWK5l.jpg",
+   "vote_count": 766,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 11.803,
+   "video": false
+  },
+  {
+   "id": 1242434,
+   "title": "Highest 2 Lowest",
+   "release_date": "2025-08-14",
+   "poster_path": "/RFQtinuiHhOnbmJaCn3uzegCYF.jpg",
+   "vote_count": 582,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.0933,
+   "video": false
+  },
+  {
+   "id": 648878,
+   "title": "Eddington",
+   "release_date": "2025-07-16",
+   "poster_path": "/4GIqZUgPZ146BhibsPHMHef2nXX.jpg",
+   "vote_count": 1033,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.6268,
+   "video": false
+  },
+  {
+   "id": 1136867,
+   "title": "Materialists",
+   "release_date": "2025-06-12",
+   "poster_path": "/eDo0pNruy0Qgj6BdTyHIR4cxHY8.jpg",
+   "vote_count": 1548,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 8.0425,
+   "video": false
+  },
+  {
+   "id": 1151031,
+   "title": "Bring Her Back",
+   "release_date": "2025-05-19",
+   "poster_path": "/1Q3GlCXGYWELifxANYZ5OVMRVZl.jpg",
+   "vote_count": 2117,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 8.5673,
+   "video": false
+  },
+  {
+   "id": 896536,
+   "title": "The Legend of Ochi",
+   "release_date": "2025-04-18",
+   "poster_path": "/qYyEelO4JfOwE0Ui5KsrCE0O8UA.jpg",
+   "vote_count": 369,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 4.0545,
+   "video": false
+  },
+  {
+   "id": 1241436,
+   "title": "Warfare",
+   "release_date": "2025-04-09",
+   "poster_path": "/l39TlELomwysfsr37vrvCV6rmaQ.jpg",
+   "vote_count": 1745,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 8.8998,
+   "video": false
+  },
+  {
+   "id": 1153714,
+   "title": "Death of a Unicorn",
+   "release_date": "2025-03-17",
+   "poster_path": "/xWlF2i51zUq7BUq4iJte1g9NyIM.jpg",
+   "vote_count": 1001,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 7.1407,
+   "video": false
+  },
+  {
+   "id": 1202479,
+   "title": "Opus",
+   "release_date": "2025-03-13",
+   "poster_path": "/m0du9dsiOVeb0SgfqR8ZAEPRxww.jpg",
+   "vote_count": 267,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 3.5464,
+   "video": false
+  }
+ ],
+ "total_pages": 43,
+ "total_results": 852
+}

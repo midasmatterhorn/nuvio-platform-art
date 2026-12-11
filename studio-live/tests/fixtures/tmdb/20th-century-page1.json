@@ -1,0 +1,230 @@
+{
+ "_note": "Real TMDB discover page-1 response, copied read-only from the studio-live-refresh cache. No API key, header, or token is present.",
+ "_source": "work/studio-live-refresh/.cache/44ef0e494fc239c4fec3f406.json",
+ "_query": "discover/movie with_companies=<studio> sort_by=primary_release_date.desc primary_release_date.lte=2026-12-11 vote_count.gte=25 include_adult=false language=en-US page=1",
+ "page": 1,
+ "results": [
+  {
+   "id": 1255833,
+   "title": "Whalefall",
+   "release_date": "2026-10-14",
+   "poster_path": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+   "vote_count": 359,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 151.6861,
+   "video": false
+  },
+  {
+   "id": 1384216,
+   "title": "The Dog Stars",
+   "release_date": "2026-08-26",
+   "poster_path": "/5O616X9vmRzQdB68PHzBewPittd.jpg",
+   "vote_count": 1152,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 36.2423,
+   "video": false
+  },
+  {
+   "id": 1314481,
+   "title": "The Devil Wears Prada 2",
+   "release_date": "2026-04-29",
+   "poster_path": "/fCAURTUx3YfsJ8k9I0UamjSILiR.jpg",
+   "vote_count": 2617,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 17.9361,
+   "video": false
+  },
+  {
+   "id": 1115544,
+   "title": "Mike & Nick & Nick & Alice",
+   "release_date": "2026-03-14",
+   "poster_path": "/7F0jc75HrSkLVcvOXR2FXAIwuEv.jpg",
+   "vote_count": 516,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 5.2566,
+   "video": false
+  },
+  {
+   "id": 1198994,
+   "title": "Send Help",
+   "release_date": "2026-01-22",
+   "poster_path": "/zbJWVHOtj3ljBzWgL1P8pxP03Up.jpg",
+   "vote_count": 2566,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 12.5318,
+   "video": false
+  },
+  {
+   "id": 83533,
+   "title": "Avatar: Fire and Ash",
+   "release_date": "2025-12-17",
+   "poster_path": "/bRBeSHfGHwkEpImlhxPmOcUsaeg.jpg",
+   "vote_count": 4780,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 31.4293,
+   "video": false
+  },
+  {
+   "id": 1206008,
+   "title": "Ella McCay",
+   "release_date": "2025-12-11",
+   "poster_path": "/iQCtK477yqp6xnHHrQG2P0lXoow.jpg",
+   "vote_count": 157,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 3.0616,
+   "video": false
+  },
+  {
+   "id": 1242898,
+   "title": "Predator: Badlands",
+   "release_date": "2025-11-05",
+   "poster_path": "/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg",
+   "vote_count": 3967,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 17.0225,
+   "video": false
+  },
+  {
+   "id": 1230368,
+   "title": "Springsteen: Deliver Me from Nowhere",
+   "release_date": "2025-10-22",
+   "poster_path": "/csBV3eq4RDjNg1acNQ8kwOZyPlZ.jpg",
+   "vote_count": 381,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 4.5474,
+   "video": false
+  },
+  {
+   "id": 1362315,
+   "title": "The Hand That Rocks the Cradle",
+   "release_date": "2025-10-16",
+   "poster_path": "/qnLwCl7HPprx3OQCPXHIRZXOfPw.jpg",
+   "vote_count": 255,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.9926,
+   "video": false
+  },
+  {
+   "id": 1265344,
+   "title": "Swiped",
+   "release_date": "2025-09-09",
+   "poster_path": "/mEeFRU5ADkyP7JtOFFV8tYMm3zD.jpg",
+   "vote_count": 200,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 3.5453,
+   "video": false
+  },
+  {
+   "id": 1151334,
+   "title": "Eenie Meanie",
+   "release_date": "2025-08-21",
+   "poster_path": "/12Va3oO3oYUdOd75zM57Nx1976a.jpg",
+   "vote_count": 392,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 4.2348,
+   "video": false
+  },
+  {
+   "id": 1376434,
+   "title": "Predator: Killer of Killers",
+   "release_date": "2025-06-05",
+   "poster_path": "/2XDQa6EmFHSA37j1t0w88vpWqj9.jpg",
+   "vote_count": 1405,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 7.9181,
+   "video": false
+  },
+  {
+   "id": 1087891,
+   "title": "The Amateur",
+   "release_date": "2025-04-09",
+   "poster_path": "/SNEoUInCa5fAgwuEBMIMBGvkkh.jpg",
+   "vote_count": 1902,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 7.6415,
+   "video": false
+  },
+  {
+   "id": 945961,
+   "title": "Alien: Romulus",
+   "release_date": "2024-08-13",
+   "poster_path": "/2uSWRTtCG336nuBiG8jOTEUKSy8.jpg",
+   "vote_count": 5118,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 12.4669,
+   "video": false
+  },
+  {
+   "id": 533535,
+   "title": "Deadpool & Wolverine",
+   "release_date": "2024-07-24",
+   "poster_path": "/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+   "vote_count": 9951,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 35.2591,
+   "video": false
+  },
+  {
+   "id": 653346,
+   "title": "Kingdom of the Planet of the Apes",
+   "release_date": "2024-05-08",
+   "poster_path": "/gKkl37BQuKTanygYQG1pyYgLVgf.jpg",
+   "vote_count": 4615,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 13.4534,
+   "video": false
+  },
+  {
+   "id": 437342,
+   "title": "The First Omen",
+   "release_date": "2024-04-03",
+   "poster_path": "/tnsDyNNkOxYUyjD8CNJoAla6YvY.jpg",
+   "vote_count": 1458,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.6307,
+   "video": false
+  },
+  {
+   "id": 820609,
+   "title": "No One Will Save You",
+   "release_date": "2023-09-21",
+   "poster_path": "/ehGIDAMaYy6Eg0o8ga0oqflDjqW.jpg",
+   "vote_count": 1677,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 6.5872,
+   "video": false
+  },
+  {
+   "id": 945729,
+   "title": "A Haunting in Venice",
+   "release_date": "2023-09-13",
+   "poster_path": "/l6iwxT0NbVw6QiF08YTIuTnXS82.jpg",
+   "vote_count": 3051,
+   "adult": false,
+   "original_language": "en",
+   "popularity": 7.2236,
+   "video": false
+  }
+ ],
+ "total_pages": 43,
+ "total_results": 852
+}

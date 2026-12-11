@@ -1,0 +1,10 @@
+{
+ "schema": "nuvio-studio-live/publisher-v1",
+ "name": "studio-live",
+ "image_format": "webp",
+ "expected_count": 14,
+ "repo_published_directory": "covers/studios",
+ "repo_published_branch": "main",
+ "base_url": "https://raw.githubusercontent.com/midasmatterhorn/nuvio-platform-art/main/covers/studios",
+ "note": "Serves covers/studios on the default branch of midasmatterhorn/nuvio-platform-art. Pointing a Nuvio profile at these URLs is a separate, deliberate step and is not done by this workflow."
+}

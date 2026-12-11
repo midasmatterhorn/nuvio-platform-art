@@ -1,0 +1,146 @@
+# Refresh the 14 English studio covers every 12 hours.
+#
+# Installed in midasmatterhorn/nuvio-platform-art, which serves
+# covers/studios/<slug>.webp from the default branch (main); studio-live/ sits
+# beside this workflow. See studio-live/README.md for the exact steps.
+#
+# Each run selects the newest *released* titles from each studio's own TMDB
+# company source, keeps 18 unique real posters, renders only the proven
+# poster-interior mask of the shipped cover with the conservative v2 exact
+# artwork mask, keeps the mark, English label, 2 px frame and gaps bit-exact,
+# validates every staged cover independently at 8x, and commits only:
+#
+#   covers/studios/<slug>.webp        (14 files)
+#
+# A studio with fewer than 18 usable released titles, a bad poster, an API
+# error or a failed invariant keeps its previously published file byte for
+# byte. When no studio can be refreshed the job fails without writing, and a
+# hard error or a failed independent validation publishes nothing.
+#
+# It never edits a Nuvio profile, never calls a Nuvio API and never
+# force-pushes.
+#
+# Required repository secret: NUVIO_TMDB_API_KEY (the same TMDB v3 key the
+# other published-art workflows use). It is exposed as TMDB_API_KEY only to the
+# refresh step, and the code never prints, hashes into a filename, or writes it
+# to a report.
+
+name: Refresh studio covers (12h)
+
+on:
+  schedule:
+    # Every 12 hours at 00:13 and 12:13 UTC. GitHub may delay scheduled runs;
+    # every step is idempotent and the writer lock serialises commits.
+    - cron: "13 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Render and validate without committing or publishing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # Shared with every other publishing workflow in this repository, so two jobs
+  # cannot race each other's commits. A queued run waits for the active one
+  # instead of cancelling a half-finished refresh.
+  group: nuvio-public-art-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: studio-live/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --disable-pip-version-check \
+            --requirement studio-live/requirements.txt
+
+      - name: Enforce the workflow safety policy
+        run: python studio-live/tools/validate_workflow.py .github/workflows/studio-live.yml
+
+      - name: Scan for secrets and forbidden files
+        run: python studio-live/tools/scan_no_secrets.py studio-live .github/workflows
+
+      - name: Offline contract tests
+        run: python -m unittest discover -s studio-live/tests -v
+
+      - name: Require the TMDB secret (never printed)
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+        run: |
+          if [ -z "${TMDB_API_KEY:-}" ]; then
+            echo "::error::NUVIO_TMDB_API_KEY is not configured; refusing to refresh."
+            exit 1
+          fi
+          echo "NUVIO_TMDB_API_KEY is configured (value not printed)."
+
+      - name: Render, validate and install the studio covers
+        env:
+          TMDB_API_KEY: ${{ secrets.NUVIO_TMDB_API_KEY }}
+          STUDIO_LIVE_WORK_DIR: ${{ runner.temp }}/studio-live-work
+        run: |
+          set -euo pipefail
+          args=(
+            --publish-dir covers/studios
+            --today "$(date -u +%F)"
+            --status "$RUNNER_TEMP/studio-status.json"
+            --report "$RUNNER_TEMP/studio-refresh.json"
+            --summary "$GITHUB_STEP_SUMMARY"
+          )
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+          fi
+          python studio-live/refresh.py "${args[@]}"
+
+      - name: Independent post-sync validation
+        if: ${{ env.DRY_RUN != 'true' }}
+        run: |
+          python studio-live/validate_covers.py covers/studios \
+            --complete \
+            --status "$RUNNER_TEMP/studio-status.json" \
+            --report "$RUNNER_TEMP/studio-post-validate.json"
+
+      - name: Show cover changes
+        run: git status --short -- covers/studios
+
+      - name: Upload validated covers and evidence for review
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: studio-live-covers-${{ github.run_id }}
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            covers/studios/*.webp
+            ${{ runner.temp }}/studio-status.json
+            ${{ runner.temp }}/studio-refresh.json
+            ${{ runner.temp }}/studio-post-validate.json
+
+      - name: Publish changed covers
+        if: >-
+          success() &&
+          env.DRY_RUN != 'true' &&
+          github.ref == 'refs/heads/main'
+        env:
+          COVER_STATUS: ${{ runner.temp }}/studio-status.json
+          COVER_COMMIT_MESSAGE: Refresh studio covers (${{ github.run_id }})
+        run: bash studio-live/publish_covers.sh

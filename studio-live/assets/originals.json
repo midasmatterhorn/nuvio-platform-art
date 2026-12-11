@@ -1,0 +1,72 @@
+{
+ "20th-century": {
+  "bytes": 67038,
+  "path": "assets/original/20th-century.webp",
+  "sha256": "997480137c00d1bde5cac603b95e284e532ae67a8c7dfaff5518f82bb7a039ba"
+ },
+ "a24": {
+  "bytes": 50628,
+  "path": "assets/original/a24.webp",
+  "sha256": "ac1662a4615e81fb44b29e189dde9db80ed87d13df51b707cde28284feb5789f"
+ },
+ "blumhouse": {
+  "bytes": 48486,
+  "path": "assets/original/blumhouse.webp",
+  "sha256": "e571c32d19dd1145c4c3149d7a29ffcaddbdd201368a72fc889317ae7f08c1ad"
+ },
+ "dc": {
+  "bytes": 69114,
+  "path": "assets/original/dc.webp",
+  "sha256": "a4f89b8f1e14697a7a5312e1f8a14716cf405afdbaedb4147f6d473a33cf0c61"
+ },
+ "lionsgate": {
+  "bytes": 63484,
+  "path": "assets/original/lionsgate.webp",
+  "sha256": "e5af3105be50cb2fe1e7cc3f68d09d487e51bfb5b081ed290e2d7bcf7d27bbf0"
+ },
+ "lucasfilm": {
+  "bytes": 91884,
+  "path": "assets/original/lucasfilm.webp",
+  "sha256": "2eb0cfc40a5ffec6662ad5556a96c53c136cec5b38337785dc233029837d194e"
+ },
+ "marvel-studios": {
+  "bytes": 86036,
+  "path": "assets/original/marvel-studios.webp",
+  "sha256": "871f51584aad463cc2cf24169e15ae6956df1274da13fa3c9392a531ec97bfe1"
+ },
+ "paramount": {
+  "bytes": 72384,
+  "path": "assets/original/paramount.webp",
+  "sha256": "37885036caaae1236fb65a65e10d0ef9cc5e38ebbb0792df0313c2304166e116"
+ },
+ "pixar": {
+  "bytes": 72316,
+  "path": "assets/original/pixar.webp",
+  "sha256": "c62d96fb611561ac5ed96c81c77781f313e973dda121df1a35bd8e8c94ed43f2"
+ },
+ "searchlight": {
+  "bytes": 79978,
+  "path": "assets/original/searchlight.webp",
+  "sha256": "46d254a03e3236567d35c46ddb63caea2173661c0375f81f7497521d048feacc"
+ },
+ "sony-pictures": {
+  "bytes": 77114,
+  "path": "assets/original/sony-pictures.webp",
+  "sha256": "041e5ea5282de9c33f0ba1819bcb99b5336d96564db983a89bcfa825284aad86"
+ },
+ "studio-ghibli": {
+  "bytes": 87922,
+  "path": "assets/original/studio-ghibli.webp",
+  "sha256": "b82b8e2557bc9fb8783359b2982e9460c0c1770af6d62249b847708b08717006"
+ },
+ "universal": {
+  "bytes": 78610,
+  "path": "assets/original/universal.webp",
+  "sha256": "03a52e3e1b66452edd8dcc0fd91068365c3ce9a94f18f079b08557e882c25a34"
+ },
+ "warner-bros": {
+  "bytes": 84098,
+  "path": "assets/original/warner-bros.webp",
+  "sha256": "929e1c18a81d6b0c8743553c3b9801194d9fdd45332f534e2b605bd36c128380"
+ }
+}

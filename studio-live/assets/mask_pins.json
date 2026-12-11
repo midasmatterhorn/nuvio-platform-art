@@ -1,0 +1,94 @@
+{
+ "covers": {
+  "20th-century": {
+   "canvas_coverage": 0.7399,
+   "mark_ink_px": 142846,
+   "replaced_px": 1065392,
+   "shadow_px": 264857
+  },
+  "a24": {
+   "canvas_coverage": 0.7553,
+   "mark_ink_px": 109854,
+   "replaced_px": 1087604,
+   "shadow_px": 262853
+  },
+  "blumhouse": {
+   "canvas_coverage": 0.7859,
+   "mark_ink_px": 64078,
+   "replaced_px": 1131720,
+   "shadow_px": 218132
+  },
+  "dc": {
+   "canvas_coverage": 0.7798,
+   "mark_ink_px": 74775,
+   "replaced_px": 1122884,
+   "shadow_px": 176230
+  },
+  "lionsgate": {
+   "canvas_coverage": 0.7774,
+   "mark_ink_px": 75148,
+   "replaced_px": 1119476,
+   "shadow_px": 218367
+  },
+  "lucasfilm": {
+   "canvas_coverage": 0.7218,
+   "mark_ink_px": 164060,
+   "replaced_px": 1039394,
+   "shadow_px": 292712
+  },
+  "marvel-studios": {
+   "canvas_coverage": 0.7422,
+   "mark_ink_px": 136427,
+   "replaced_px": 1068786,
+   "shadow_px": 278733
+  },
+  "paramount": {
+   "canvas_coverage": 0.766,
+   "mark_ink_px": 99329,
+   "replaced_px": 1103070,
+   "shadow_px": 195133
+  },
+  "pixar": {
+   "canvas_coverage": 0.8078,
+   "mark_ink_px": 30173,
+   "replaced_px": 1163204,
+   "shadow_px": 180671
+  },
+  "searchlight": {
+   "canvas_coverage": 0.7428,
+   "mark_ink_px": 129431,
+   "replaced_px": 1069698,
+   "shadow_px": 285864
+  },
+  "sony-pictures": {
+   "canvas_coverage": 0.7491,
+   "mark_ink_px": 118277,
+   "replaced_px": 1078673,
+   "shadow_px": 349528
+  },
+  "studio-ghibli": {
+   "canvas_coverage": 0.7843,
+   "mark_ink_px": 65449,
+   "replaced_px": 1129360,
+   "shadow_px": 220404
+  },
+  "universal": {
+   "canvas_coverage": 0.7744,
+   "mark_ink_px": 81361,
+   "replaced_px": 1115142,
+   "shadow_px": 227965
+  },
+  "warner-bros": {
+   "canvas_coverage": 0.7562,
+   "mark_ink_px": 110392,
+   "replaced_px": 1088891,
+   "shadow_px": 170465
+  }
+ },
+ "mask": {
+  "erode_px": 3,
+  "frame_px": 4,
+  "ink_dilate_px": 1,
+  "ss": 4
+ }
+}
