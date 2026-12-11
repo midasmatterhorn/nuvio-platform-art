@@ -312,7 +312,7 @@ def _tile_mask() -> Image.Image:
             rc.TILE_ROTATION, resample=Image.Resampling.BICUBIC, expand=True
         )
         solid = rotated.point(lambda value: 255 if value > 0 else 0)
-        mask.paste(255, rc.tile_position(index), solid)
+        mask.paste(255, rc.tile_paste_position(index, rotated.size), solid)
     return mask
 
 
@@ -347,20 +347,66 @@ def _diff_metrics(rendered: Image.Image, reference: Image.Image) -> dict[str, An
 
 
 # --- reproduce --------------------------------------------------------------
+GOLDEN = {
+    "rotten-tomatoes": Path("fixtures/golden/rotten-tomatoes.jpg"),
+    "metacritic": Path("fixtures/golden/metacritic.jpg"),
+}
+REFERENCE_CONTRACT = Path("fixtures/reference-contract.json")
+
+
+def _load_reference_contract() -> dict[str, Any]:
+    path = here_path(REFERENCE_CONTRACT)
+    if not path.is_file():
+        raise rc.RefreshError("the reference geometry contract is missing")
+    try:
+        contract = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        raise rc.RefreshError("the reference geometry contract is not valid JSON") from None
+    if not isinstance(contract, dict):
+        raise rc.RefreshError("the reference geometry contract is malformed")
+    return contract
+
+
+def _design_checks(contract: Mapping[str, Any]) -> dict[str, bool]:
+    """Assert the portable renderer still encodes the audited reference."""
+    tile_width, tile_height = rc.TILE_SIZE
+    return {
+        "reference_tile_rotation": rc.TILE_ROTATION
+        == float(contract["rotation_deg_pil"]),
+        "reference_edge_angle": round(-rc.TILE_ROTATION, 3)
+        == round(float(contract["rotation_deg_pinned"]), 3),
+        "reference_tile_size": [tile_width, tile_height]
+        == list(contract["tile_size_at_1400"]),
+        "reference_tile_aspect": abs(tile_width / tile_height - 2 / 3) <= 0.01,
+        "reference_grid": (rc.COLUMNS, rc.ROWS, rc.TILE_COUNT) == (4, 3, 12),
+        "reference_title_baseline": abs(
+            rc.TITLE_BASELINE_FRACTION - float(contract["title_baseline_fraction"])
+        )
+        <= 0.001,
+    }
+
+
 def _reproduce(args: argparse.Namespace) -> int:
     fixture = _load_fixture_inputs()
+    contract = _load_reference_contract()
     report_dir = Path(args.report_dir)
     scratch_dir = Path(args.scratch_dir)
     scratch_dir.mkdir(parents=True, exist_ok=True)
     report_dir.mkdir(parents=True, exist_ok=True)
     report: dict[str, Any] = {
-        "version": 1,
+        "version": 2,
         "checked_at": rc.utc_now(),
-        "purpose": "prove the shared design layer reproduces the shipped covers",
+        "purpose": "prove the shared design layer matches the committed golden render",
         "text_mode": args.text_mode,
+        "reference_contract": dict(contract),
+        "design_checks": _design_checks(contract),
         "covers": {},
     }
     failures: list[str] = []
+
+    for name, passed in report["design_checks"].items():
+        if not passed:
+            failures.append(f"design: {name}")
 
     for cover in ("rotten-tomatoes", "metacritic"):
         entry = fixture["covers"][cover]
@@ -373,33 +419,43 @@ def _reproduce(args: argparse.Namespace) -> int:
         with Image.open(rendered_path) as stored:
             rendered_stored = stored.convert("RGB")
 
-        reference_path = here_path(SHIPPED[cover])
-        if not reference_path.is_file():
-            raise rc.RefreshError(f"shipped reference is missing for {cover}")
-        with Image.open(reference_path) as reference_image:
-            reference = reference_image.convert("RGB")
-        metrics = _diff_metrics(rendered_stored, reference)
+        golden_path = here_path(GOLDEN[cover])
+        if not golden_path.is_file():
+            raise rc.RefreshError(f"golden reference is missing for {cover}")
+        with Image.open(golden_path) as golden_image:
+            golden = golden_image.convert("RGB")
+        metrics = _diff_metrics(rendered_stored, golden)
 
         nihal_path = here_path(SHIPPED_NIHAL[cover])
-        nihal_identical = nihal_path.is_file() and _sha256(nihal_path) == _sha256(reference_path)
+        nihal_identical = nihal_path.is_file() and _sha256(nihal_path) == _sha256(
+            here_path(SHIPPED[cover])
+        )
+
+        mask = rc.load_title_mask(cover)
+        mask_box = mask.getbbox()
+        mask_baseline = (
+            round(mask_box[3] / rc.CANVAS[1], 4) if mask_box is not None else None
+        )
 
         diff_path = scratch_dir / f"diff-{cover}.png"
         ImageOps.autocontrast(
-            ImageChops.difference(rendered_stored, reference)
+            ImageChops.difference(rendered_stored, golden)
         ).save(diff_path)
 
         checks = {
             "size_exact": metrics.get("size") == list(rc.CANVAS),
-            "design_outside_tiles_identical": metrics.get("diff_pixels_outside_tiles") == 0,
+            "golden_pixels_identical": metrics.get("changed_pixels") == 0,
+            "title_mask_baseline_at_reference": mask_baseline is not None
+            and abs(mask_baseline - float(contract["title_baseline_fraction"])) <= 0.001,
             "profiles_share_one_english_file": bool(nihal_identical),
         }
-        if cover == "metacritic":
-            checks["poster_pixels_identical"] = metrics.get("changed_pixels") == 0
 
         report["covers"][cover] = {
-            "reference": str(SHIPPED[cover]),
+            "golden": str(GOLDEN[cover]),
+            "legacy_shipped_reference": str(SHIPPED[cover]),
             "fixture_inputs": entry.get("posters"),
             "metrics": metrics,
+            "title_mask_baseline_fraction": mask_baseline,
             "checks": checks,
             "reproduced": str(rendered_path),
             "diff_image": str(diff_path),

@@ -1,9 +1,11 @@
 """Exact renderer and live-poster selection for the two critic ranking covers.
 
-The layout is intentionally a literal port of the shipped generator
-(``work/build_ranking_covers.py``): same canvas, tile geometry, rotation,
-rounded corners, left scrim, orange dot, Avenir Next Heavy title and JPEG
-settings. Only the twelve poster bitmaps are replaceable.
+The poster wall follows the audited live collection-cover reference
+(``fixtures/reference-contract.json``): 2:3 tiles at 21.9 degrees in a 4x3
+staggered grid and a title block whose last baseline sits at 87.3% of the
+canvas. The canvas, left scrim, orange dot, Avenir Next Heavy title and JPEG
+settings are retained from the previous ranking design. Only the twelve poster
+bitmaps are replaceable at run time.
 """
 
 from __future__ import annotations
@@ -22,29 +24,39 @@ from typing import Any, Iterable, Mapping, Sequence
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-# --- Design contract (identical to the shipped generator) -------------------
+# --- Design contract (reference collection-cover wall) ----------------------
+# The poster wall now matches the live "New Releases" / "Trending Now" /
+# "Top Rated on IMDb" family: 2:3 cards whose long edges sit at -21.9 degrees
+# (PIL rotate +21.9), a 4x3 staggered grid, and a title block anchored by its
+# last baseline at 87.3% of the canvas height. The old ranking design used
+# 270x370 tiles, +13 degrees and a 75% single-line baseline.
+# Measurements and provenance: audit/reference-geometry.json.
 CANVAS = (1400, 788)
 BACKGROUND = (12, 12, 12, 255)
-TILE_SIZE = (270, 370)
-TILE_RADIUS = 14
-TILE_ROTATION = 13  # degrees, counter-clockwise
+TILE_SIZE = (297, 446)          # 148.5 x 222.8 at 700w, doubled
+TILE_RADIUS = 16                # 8 px at 700w, doubled
+TILE_ROTATION = 21.9            # PIL degrees; long tile edges measure -21.9
 TILE_COUNT = 12
 COLUMNS = 4
-COLUMN_STEP = 300
-ROW_STEP = 340
-COLUMN_STAGGER = 55
-GRID_ORIGIN_X = 290
-GRID_ORIGIN_Y = -110
+ROWS = 3
+# Centre-to-centre grid vectors in canvas space. Rows run down the rotated
+# tile's long axis; columns keep the reference's ~63 px brick stagger at 700w.
+COLUMN_STEP = (348.4, -3.6)
+ROW_STEP = (176.6, 439.2)
+GRID_ANCHOR = (753.4, 372.8)    # centre of the middle column / middle row
 VEIL_SOLID_WIDTH = 200
 VEIL_START_ALPHA = 245
 VEIL_MIN_ALPHA = 50
 VEIL_SLOPE = 0.25
-TITLE_POSITION = (125, 520)
+TITLE_X = 125
+TITLE_BASELINE_FRACTION = 0.873  # last line's baseline / canvas height
+TITLE_BASELINE_Y = round(TITLE_BASELINE_FRACTION * CANVAS[1])  # 688
 TITLE_FONT_PATH = "/System/Library/Fonts/Avenir Next.ttc"
 TITLE_FONT_SIZE = 70
 TITLE_FONT_INDEX = 8
 TITLE_SPACING = 0
-DOT_BOX = (77, 554, 101, 578)
+DOT_CENTRE_X = 89
+DOT_RADIUS = 12
 DOT_FILL = (245, 169, 0, 255)
 JPEG_QUALITY = 93
 JPEG_OPTIMIZE = True
@@ -103,11 +115,22 @@ class RefreshError(RuntimeError):
 
 
 # --- Rendering ---------------------------------------------------------------
-def tile_position(index: int) -> tuple[int, int]:
-    """Top-left destination of the unrotated tile before rotation."""
+def tile_center(index: int) -> tuple[float, float]:
+    """Centre of one tile on the canvas, in the reference staggered grid."""
+    column = index % COLUMNS
+    row = index // COLUMNS
     return (
-        GRID_ORIGIN_X + (index % COLUMNS) * COLUMN_STEP,
-        GRID_ORIGIN_Y + (index // COLUMNS) * ROW_STEP - (index % COLUMNS) * COLUMN_STAGGER,
+        GRID_ANCHOR[0] + (column - 1) * COLUMN_STEP[0] + (row - 1) * ROW_STEP[0],
+        GRID_ANCHOR[1] + (column - 1) * COLUMN_STEP[1] + (row - 1) * ROW_STEP[1],
+    )
+
+
+def tile_paste_position(index: int, rotated_size: tuple[int, int]) -> tuple[int, int]:
+    """Top-left destination for a rotated tile whose centre is ``tile_center``."""
+    centre_x, centre_y = tile_center(index)
+    return (
+        round(centre_x - rotated_size[0] / 2),
+        round(centre_y - rotated_size[1] / 2),
     )
 
 
@@ -124,7 +147,7 @@ def _title_lines(cover: str) -> str:
     return TITLES[cover]
 
 
-def render_title_mask(
+def title_mask_from_font(
     cover: str,
     *,
     font_path: str | Path = TITLE_FONT_PATH,
@@ -132,11 +155,11 @@ def render_title_mask(
     font_index: int = TITLE_FONT_INDEX,
     spacing: int = TITLE_SPACING,
 ) -> Image.Image:
-    """Render the exact grayscale glyph coverage for one cover's title.
+    """Render a title mask anchored by its last line's baseline.
 
-    This is the only operation that needs Avenir Next. It runs on macOS or any
-    machine where a licensed copy of the font is available; the resulting mask
-    is committed under ``assets/`` and used by Linux/CI at runtime.
+    The reference design bottom-anchors the title block: the last line sits on
+    ``TITLE_BASELINE_Y`` (87.3% of the canvas). Drawing at the top and measuring
+    the glyph box makes single-line and two-line titles share that baseline.
     """
     if cover not in TITLES:
         raise RefreshError(f"unknown cover: {cover}")
@@ -146,11 +169,11 @@ def render_title_mask(
             "the Avenir Next title font is missing; title masks can only be "
             "generated on a machine with the licensed font"
         )
-    mask = Image.new("L", CANVAS, 0)
+    scratch = Image.new("L", CANVAS, 0)
     try:
         font = ImageFont.truetype(str(path), font_size, index=font_index)
-        ImageDraw.Draw(mask).multiline_text(
-            TITLE_POSITION,
+        ImageDraw.Draw(scratch).multiline_text(
+            (0, 0),
             _title_lines(cover),
             font=font,
             fill=255,
@@ -158,7 +181,41 @@ def render_title_mask(
         )
     except Exception:
         raise RefreshError("the title font could not be loaded or rendered") from None
+    box = scratch.getbbox()
+    if box is None:
+        raise RefreshError("the title font rendered no visible glyphs")
+    glyphs = scratch.crop(box)
+    mask = Image.new("L", CANVAS, 0)
+    mask.paste(glyphs, (TITLE_X, TITLE_BASELINE_Y - glyphs.height))
     return mask
+
+
+def render_title_mask(cover: str, **kwargs: Any) -> Image.Image:
+    """Exact grayscale glyph coverage for one cover's title.
+
+    This is the only operation that needs Avenir Next. It runs on macOS or any
+    machine where a licensed copy of the font is available; the resulting mask
+    is committed under ``assets/`` and used by Linux/CI at runtime.
+    """
+    return title_mask_from_font(cover, **kwargs)
+
+
+def first_line_band(mask: Image.Image) -> tuple[int, int]:
+    """Vertical band (top, bottom) of the first text line in a title mask."""
+    box = mask.getbbox()
+    if box is None:
+        raise RefreshError("the title mask is empty")
+    left, top, right, bottom = box
+    inside = False
+    band_top = top
+    for y in range(top, bottom):
+        row_has_ink = mask.crop((left, y, right, y + 1)).getbbox() is not None
+        if row_has_ink and not inside:
+            inside = True
+            band_top = y
+        elif not row_has_ink and inside:
+            return band_top, y
+    return band_top, bottom
 
 
 def load_title_mask(cover: str, path: str | Path | None = None) -> Image.Image:
@@ -205,12 +262,13 @@ def render_cover(
 ) -> Image.Image:
     """Compose one 1400x788 cover from twelve RGB/any-mode posters.
 
-    Every design element other than the poster bitmaps is applied exactly as
-    the shipped generator did, so a remake cannot drift from the original.
+    The wall uses the reference collection-cover geometry (21.9-degree 2:3
+    cards in a 4x3 staggered grid). The title is bottom-anchored at 87.3% and
+    the orange dot is centred on its first line, as in the live reference.
 
     Title text is drawn from the committed coverage mask by default. Passing
-    ``text_mode="font"`` uses Avenir Next directly; both paths are
-    pixel-identical and are covered by tests.
+    ``text_mode="font"`` renders the same anchored mask from Avenir Next; both
+    paths are pixel-identical and are covered by tests.
     """
     if cover not in TITLES:
         raise ValueError(f"unknown cover: {cover}")
@@ -243,7 +301,7 @@ def render_cover(
             resample=Image.Resampling.BICUBIC,
             expand=True,
         )
-        canvas.alpha_composite(tile, tile_position(index))
+        canvas.alpha_composite(tile, tile_paste_position(index, tile.size))
 
     veil = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
     veil_mask = Image.new("L", CANVAS)
@@ -253,39 +311,34 @@ def render_cover(
     veil.putalpha(veil_mask)
     canvas = Image.alpha_composite(canvas, veil)
 
+    mask = text_mask
+    if mask is None:
+        if text_mode != "font":
+            try:
+                mask = load_title_mask(cover)
+            except RefreshError:
+                if text_mode == "mask":
+                    raise
+                if font_path is None and not Path(TITLE_FONT_PATH).is_file():
+                    raise
+        if mask is None:
+            mask = title_mask_from_font(
+                cover, font_path=font_path or TITLE_FONT_PATH
+            )
+
+    band_top, band_bottom = first_line_band(mask)
+    dot_centre_y = round((band_top + band_bottom) / 2)
     draw = ImageDraw.Draw(canvas)
-    draw.ellipse(DOT_BOX, fill=DOT_FILL)
-
-    if text_mask is not None:
-        return _apply_title_mask(canvas, text_mask)
-
-    if text_mode != "font":
-        try:
-            return _apply_title_mask(canvas, load_title_mask(cover))
-        except RefreshError:
-            if text_mode == "mask":
-                raise
-            if font_path is None and not Path(TITLE_FONT_PATH).is_file():
-                raise
-
-    try:
-        font = ImageFont.truetype(
-            str(font_path or TITLE_FONT_PATH),
-            TITLE_FONT_SIZE,
-            index=TITLE_FONT_INDEX,
-        )
-        draw.multiline_text(
-            TITLE_POSITION,
-            _title_lines(cover),
-            font=font,
-            fill="white",
-            spacing=TITLE_SPACING,
-        )
-    except RefreshError:
-        raise
-    except Exception:
-        raise RefreshError("the title font could not be loaded or rendered") from None
-    return canvas.convert("RGB")
+    draw.ellipse(
+        (
+            DOT_CENTRE_X - DOT_RADIUS,
+            dot_centre_y - DOT_RADIUS,
+            DOT_CENTRE_X + DOT_RADIUS,
+            dot_centre_y + DOT_RADIUS,
+        ),
+        fill=DOT_FILL,
+    )
+    return _apply_title_mask(canvas, mask)
 
 
 def save_cover(image: Image.Image, destination: Path) -> None:

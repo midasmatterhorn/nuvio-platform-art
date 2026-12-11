@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "purpose": "Audited geometry of the live collection-cover reference that the ranking covers must match.",
+  "reference_cover": "work/remaining-cover-deploy/published/platforms-live/covers/folder-np-new.png",
+  "reference_family": [
+    "work/remaining-cover-deploy/published/platforms-live/covers/folder-np-new.png",
+    "work/remaining-cover-deploy/published/editorial-live/assets/covers/trending-now.jpg",
+    "work/remaining-cover-deploy/published/editorial-live/covers/folder-np-top.png"
+  ],
+  "reference_size": [700, 394],
+  "rotation_deg_measured": -22.011,
+  "rotation_deg_pinned": -21.9,
+  "rotation_deg_pil": 21.9,
+  "tile_size_at_700": [148.5, 222.8],
+  "tile_size_at_1400": [297, 446],
+  "corner_radius_at_700": 8.0,
+  "corner_radius_at_1400": 16,
+  "grid_columns": 4,
+  "grid_rows": 3,
+  "column_pitch_at_700": 162.3,
+  "column_stagger_at_700": 63.3,
+  "row_pitch_at_700": 236.7,
+  "title_baseline_fraction": 0.873,
+  "title_baseline_measured_fraction": 0.8756,
+  "title_baseline_measured_px_at_700": 345,
+  "top_picks": {
+    "asset": "work/remaining-cover-deploy/published/editorial-live/assets/covers/top-picks.png",
+    "size": [1400, 788],
+    "title_baseline_measured_fraction": 0.7906,
+    "note": "Top Picks is a separate 1400x788 editorial asset and its title sits about 8.2 points higher than the collection reference family. It is outside this ranking-cover change and was left untouched."
+  },
+  "sources": [
+    "work/studio-unified-layout/analysis/reference_geometry.json",
+    "work/decade-mask-proof/checks/edge_geometry.json",
+    "work/remaining-platform-live/config/geometry.json",
+    "measurement in work/ranking-unified-layout/tools/audit_geometry.py"
+  ]
+}

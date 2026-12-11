@@ -56,37 +56,38 @@ def meta(
 
 
 class DesignContractTests(unittest.TestCase):
-    """The portable renderer may not drift from the shipped generator."""
+    """The portable renderer may not drift from the audited reference wall."""
 
-    original = HERE / "fixtures" / "design-contract.txt"
+    contract = json.loads(
+        (HERE / "fixtures" / "reference-contract.json").read_text(encoding="utf-8")
+    )
 
-    def normalized(self, text: str) -> str:
-        return re.sub(r"\s+", "", text)
-
-    @unittest.skipUnless(original.is_file(), "shipped generator not available")
-    def test_generator_literals_match_renderer_contract(self):
-        text = self.normalized(self.original.read_text(encoding="utf-8"))
-        expected = [
-            "W,H=1400,788",
-            "ImageOps.fit(imgs[i%len(imgs)],(270,370),method=Image.Resampling.LANCZOS)",
-            "rounded_rectangle((0,0,269,369),radius=14,fill=255)",
-            ".rotate(13,resample=Image.Resampling.BICUBIC,expand=True)",
-            "alpha_composite(tile,(290+(i%4)*300,-110+(i//4)*340-(i%4)*55))",
-            "fill=245ifx<200elsemax(50,int(245-(x-200)*.25))",
-            "ImageFont.truetype('/System/Library/Fonts/AvenirNext.ttc',70,index=8)",
-            "d.ellipse((77,554,101,578),fill=(245,169,0,255))",
-            "d.multiline_text((125,520),lines,font=font,fill='white',spacing=0)",
-            "quality=93,optimize=True",
-        ]
-        for literal in expected:
-            self.assertIn(self.normalized(literal), text)
+    def test_reference_contract_matches_audit(self):
+        self.assertEqual(rc.TILE_SIZE, tuple(self.contract["tile_size_at_1400"]))
+        self.assertEqual(rc.TILE_RADIUS, self.contract["corner_radius_at_1400"])
+        self.assertEqual(rc.TILE_ROTATION, self.contract["rotation_deg_pil"])
+        self.assertEqual(-rc.TILE_ROTATION, self.contract["rotation_deg_pinned"])
+        self.assertEqual(
+            (rc.COLUMNS, rc.ROWS, rc.TILE_COUNT),
+            (
+                self.contract["grid_columns"],
+                self.contract["grid_rows"],
+                rc.TILE_COUNT,
+            ),
+        )
+        self.assertEqual(rc.TITLE_BASELINE_FRACTION, self.contract["title_baseline_fraction"])
+        self.assertEqual(
+            rc.TITLE_BASELINE_Y,
+            round(self.contract["title_baseline_fraction"] * rc.CANVAS[1]),
+        )
 
     def test_constants_follow_the_contract(self):
         self.assertEqual(rc.CANVAS, (1400, 788))
-        self.assertEqual(rc.TILE_SIZE, (270, 370))
-        self.assertEqual(rc.TILE_RADIUS, 14)
-        self.assertEqual(rc.TILE_ROTATION, 13)
+        self.assertEqual(rc.TILE_SIZE, (297, 446))
+        self.assertEqual(rc.TILE_RADIUS, 16)
+        self.assertEqual(rc.TILE_ROTATION, 21.9)
         self.assertEqual(rc.TILE_COUNT, 12)
+        self.assertEqual((rc.COLUMNS, rc.ROWS), (4, 3))
         self.assertEqual(rc.TITLE_FONT_SIZE, 70)
         self.assertEqual(rc.TITLE_FONT_INDEX, 8)
         self.assertEqual(rc.DOT_FILL, (245, 169, 0, 255))
@@ -94,12 +95,19 @@ class DesignContractTests(unittest.TestCase):
         self.assertTrue(rc.JPEG_OPTIMIZE)
 
     def test_tile_grid_positions(self):
-        self.assertEqual(rc.tile_position(0), (290, -110))
-        self.assertEqual(rc.tile_position(1), (590, -165))
-        self.assertEqual(rc.tile_position(3), (1190, -275))
-        self.assertEqual(rc.tile_position(4), (290, 230))
-        self.assertEqual(rc.tile_position(8), (290, 570))
-        self.assertEqual(rc.tile_position(11), (1190, 405))
+        expected = {
+            0: (228.4, -62.8),
+            1: (576.8, -66.4),
+            2: (925.2, -70.0),
+            3: (1273.6, -73.6),
+            4: (405.0, 376.4),
+            8: (581.6, 815.6),
+            11: (1626.8, 804.8),
+        }
+        for index, (x, y) in expected.items():
+            got_x, got_y = rc.tile_center(index)
+            self.assertAlmostEqual(got_x, x, places=3, msg=index)
+            self.assertAlmostEqual(got_y, y, places=3, msg=index)
 
     def test_scrim_alpha_curve(self):
         self.assertEqual(rc.veil_alpha(0), 245)
@@ -171,9 +179,24 @@ class RendererTests(unittest.TestCase):
 
     def test_orange_dot_is_exact_and_singular(self):
         image = rc.render_cover(make_posters(), "metacritic")
-        self.assertEqual(image.getpixel((89, 566)), (245, 169, 0))
-        self.assertNotEqual(image.getpixel((70, 566)), (245, 169, 0))
-        self.assertNotEqual(image.getpixel((105, 566)), (245, 169, 0))
+        # The dot is centred on the first title line, whose baseline is 87.3%.
+        mask = rc.load_title_mask("metacritic")
+        top, bottom = rc.first_line_band(mask)
+        centre_y = round((top + bottom) / 2)
+        self.assertEqual(image.getpixel((rc.DOT_CENTRE_X, centre_y)), (245, 169, 0))
+        self.assertNotEqual(
+            image.getpixel((rc.DOT_CENTRE_X - 20, centre_y)), (245, 169, 0)
+        )
+        self.assertNotEqual(
+            image.getpixel((rc.DOT_CENTRE_X + 16, centre_y)), (245, 169, 0)
+        )
+
+    def test_title_baseline_is_reference_fraction(self):
+        for cover in ("rotten-tomatoes", "metacritic"):
+            box = rc.load_title_mask(cover).getbbox()
+            self.assertIsNotNone(box, cover)
+            baseline = box[3] / rc.CANVAS[1]
+            self.assertAlmostEqual(baseline, 0.873, places=3, msg=cover)
 
     def test_left_scrim_is_dark_and_right_side_keeps_posters(self):
         white = [Image.new("RGB", (500, 750), (255, 255, 255)) for _ in range(12)]
@@ -193,7 +216,8 @@ class RendererTests(unittest.TestCase):
 
     def test_each_tile_uses_its_own_poster(self):
         base = rc.render_cover(make_posters(), "metacritic")
-        for index in (0, 3, 7, 11):
+        # Index 11 is the wall's clipped bottom-right cell, as in the reference.
+        for index in (0, 3, 7, 10):
             posters = make_posters()
             posters[index] = Image.new("RGB", (500, 750), (255, 255, 255))
             variant = rc.render_cover(posters, "metacritic")
@@ -211,7 +235,11 @@ class RendererTests(unittest.TestCase):
             isolated = isolated.rotate(
                 rc.TILE_ROTATION, resample=Image.Resampling.BICUBIC, expand=True
             )
-            tile.paste(255, rc.tile_position(index), isolated.point(lambda v: 255 if v else 0))
+            tile.paste(
+                255,
+                rc.tile_paste_position(index, isolated.size),
+                isolated.point(lambda v: 255 if v else 0),
+            )
             outside = ImageChops.multiply(diff, ImageChops.invert(tile))
             self.assertEqual(sum(outside.histogram()[1:]), 0, index)
 

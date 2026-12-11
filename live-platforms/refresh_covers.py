@@ -1,19 +1,21 @@
 """Safely refresh the five shared Nuvio platform collage covers from TMDB.
 
-The layout, logo treatment, colours and left-hand scrim are the original BBC,
-ITV, Channel 4, AMC and FX covers. Only the poster tiles change, and only
-released titles with real TMDB poster artwork are used.
+The layout is the approved New Releases reference wall (700x394, -21.9 degree
+tilt, four prominent poster slots, dark left gradient) rendered at 1400x788.
+Platform covers replace the reference's bottom-left "New Releases" label with
+the authentic platform logo at LEFT MIDDLE, in the brand's own colour. Only
+released titles with real TMDB poster artwork are used; no generated art.
 
 Both Nuvio profiles use this one shared English artwork set. Posters must be
 explicitly tagged ``en`` by TMDB; untagged (null) and foreign-tagged artwork is
 rejected, because TMDB also leaves the language empty for art it has not
 catalogued, and such art can contain unverified foreign text.
 
-The script has no project imports and reads its logos from ``assets/`` next to
-this file, so it can run unchanged in a GitHub Actions checkout. Covers are
-rendered into a staging directory and committed with a rollback journal; a
-source, download, render or validation failure leaves every previous cover in
-place.
+The script reads its logos from ``assets/`` next to this file and its geometry
+from ``layout.py``, so it can run unchanged in a GitHub Actions checkout.
+Covers are rendered into a staging directory and committed with a rollback
+journal; a source, download, render or validation failure leaves every previous
+cover in place.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import tempfile
 import time
 from datetime import date
@@ -31,7 +34,9 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import urlopen
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps, ImageStat
+
+import layout
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -40,8 +45,14 @@ CONFIG_PATH = BASE_DIR / "sources.json"
 DEFAULT_OUTPUT = BASE_DIR / "generated"
 EXPECTED_PLATFORMS = {"BBC", "ITV", "Channel 4", "AMC", "FX"}
 EXPECTED_PROFILES = {"shared"}
-POSTER_COUNT = 12
+# Twelve is the established minimum for a full-looking wall; twenty unique
+# posters keep the visible 1400x788 wall free of obvious repeats. A source that
+# cannot supply the minimum leaves the previous cover untouched.
+POSTER_MIN = 12
+POSTER_TARGET = 20
 WIDTH, HEIGHT = 1400, 788
+SCALE = WIDTH // layout.CANVAS_W
+BRAND_COLOUR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 MAX_DISCOVER_PAGES = 5
 REQUEST_ATTEMPTS = 3
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
@@ -80,6 +91,11 @@ def load_source_config(config_path: Path | None = None) -> dict[str, Any]:
             raise CoverRefreshError(f"Invalid source configuration for {name}.")
         if not platform["sources"]:
             raise CoverRefreshError(f"{name} must have at least one source.")
+        colour = platform.get("logo_color")
+        if colour not in (None, "original") and not (
+            isinstance(colour, str) and BRAND_COLOUR_RE.fullmatch(colour)
+        ):
+            raise CoverRefreshError(f"{name} needs a #RRGGBB logo colour or original.")
         for source in platform["sources"]:
             if (
                 not isinstance(source, dict)
@@ -158,8 +174,187 @@ def _logo_path(platform: dict[str, Any], config_dir: Path = BASE_DIR) -> Path:
 
 
 # ---------------------------------------------------------------------------
-# Rendering: the original five cover layouts
+# Rendering: New Releases reference wall with a platform brand layer
 # ---------------------------------------------------------------------------
+
+
+def _hex_rgb(value: str) -> tuple[int, int, int]:
+    value = value.lstrip("#")
+    return tuple(int(value[index : index + 2], 16) for index in (0, 2, 4))
+
+
+def _poster_image(path: Path, platform_name: str) -> Image.Image:
+    try:
+        with Image.open(path) as source:
+            return source.convert("RGB")
+    except (OSError, ValueError) as exc:
+        raise CoverRefreshError(
+            f"Could not open a {platform_name} poster input: {Path(path).name}."
+        ) from exc
+
+
+def _card(poster: Image.Image, size: tuple[int, int], scale: int) -> Image.Image:
+    """Cover-fitted rounded poster card."""
+    width, height = max(1, size[0]), max(1, size[1])
+    card = ImageOps.fit(
+        poster,
+        (width, height),
+        method=Image.Resampling.LANCZOS,
+        centering=(0.5, 0.4),
+    ).convert("RGBA")
+    card.putalpha(layout.rounded_mask((width, height), layout.CORNER_RADIUS, scale=scale))
+    return card
+
+
+def brand_logo(
+    logo_path: Path,
+    colour: str | None,
+    box: tuple[int, int],
+) -> Image.Image:
+    """The authentic logo silhouette, in the brand's own colour or original art."""
+    try:
+        with Image.open(logo_path) as source_logo:
+            logo = source_logo.convert("RGBA")
+    except (OSError, ValueError) as exc:
+        raise CoverRefreshError(
+            f"Could not open the original platform logo: {Path(logo_path).name}."
+        ) from exc
+
+    alpha = logo.getchannel("A")
+    if alpha.getextrema() == (255, 255):
+        # Opaque black-on-white artwork: use its luminance as the silhouette.
+        alpha = ImageOps.invert(ImageOps.grayscale(logo.convert("RGB")))
+    bbox = alpha.getbbox()
+    if bbox is None:
+        raise CoverRefreshError(f"The platform logo is empty: {Path(logo_path).name}.")
+    logo = logo.crop(bbox)
+    alpha = alpha.crop(bbox)
+
+    scale = min(box[0] / alpha.width, box[1] / alpha.height)
+    size = (max(1, round(alpha.width * scale)), max(1, round(alpha.height * scale)))
+    alpha = alpha.resize(size, Image.Resampling.LANCZOS)
+
+    if colour in (None, "original"):
+        rgb = logo.convert("RGB").resize(size, Image.Resampling.LANCZOS)
+    else:
+        rgb = Image.new("RGB", size, _hex_rgb(str(colour)))
+    result = rgb.convert("RGBA")
+    result.putalpha(alpha)
+    return result
+
+
+def _wall(
+    posters: Sequence[Image.Image], geo: layout.Geometry
+) -> Image.Image:
+    """The tilted poster wall in rectified space, with the four pinned slots."""
+    wall = Image.new(
+        "RGBA", (geo.rectified_width, geo.rectified_height), (8, 8, 9, 255)
+    )
+    cells = layout.grid_cells(geo)
+    hero = layout.hero_cells()
+    hero_by_cell = {cell: slot for slot, cell in hero.items()}
+
+    # One shared soft shadow pass for the whole wall keeps the render cheap.
+    shadow = Image.new("L", wall.size, 0)
+    shadow_draw = ImageDraw.Draw(shadow)
+    for _col, _row, x, y, width, height in cells:
+        offset_x, offset_y = 6 * geo.scale, 10 * geo.scale
+        shadow_draw.rounded_rectangle(
+            (x + offset_x, y + offset_y, x + width + offset_x, y + height + offset_y),
+            radius=round(layout.CORNER_RADIUS * geo.scale),
+            fill=120,
+        )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(9 * geo.scale))
+    shade = Image.new("RGBA", wall.size, (0, 0, 0, 255))
+    shade.putalpha(shadow)
+    wall = Image.alpha_composite(wall, shade)
+
+    # Background cards first; the four hero slots are pinned exactly to the
+    # reference rectangles and painted last so they are never obstructed.
+    background = list(posters[len(layout.SLOT_PROMINENCE) :]) or list(posters)
+    cell_index = 0
+    for col, row, x, y, width, height in cells:
+        if (col, row) in hero_by_cell:
+            continue
+        poster = background[(cell_index * 5 + 2) % len(background)]
+        cell_index += 1
+        wall.alpha_composite(_card(poster, (width, height), geo.scale), (x, y))
+
+    for rank, slot in enumerate(layout.SLOT_PROMINENCE):
+        x0, y0, x1, y1 = geo.slot_rect(slot)
+        width = max(1, round(x1 - x0))
+        height = min(max(1, round(y1 - y0)), round(layout.TILE_H * geo.scale))
+        wall.alpha_composite(
+            _card(posters[rank % len(posters)], (width, height), geo.scale),
+            (round(x0), round(y0)),
+        )
+    return wall
+
+
+def render_cover_image(
+    platform_name: str,
+    poster_paths: Sequence[Path],
+    logo_path: Path,
+    *,
+    logo_color: str | None = None,
+    config: dict[str, Any] | None = None,
+) -> tuple[Image.Image, dict[str, Any]]:
+    """Render one platform cover and return the image plus its proof metadata."""
+    if platform_name not in EXPECTED_PLATFORMS:
+        raise CoverRefreshError(f"Unsupported platform: {platform_name}.")
+    if len(poster_paths) < POSTER_MIN:
+        raise CoverRefreshError(
+            f"{platform_name} needs at least {POSTER_MIN} distinct posters; "
+            f"got {len(poster_paths)}."
+        )
+    if len({Path(path) for path in poster_paths}) != len(poster_paths):
+        raise CoverRefreshError(f"{platform_name} poster inputs contain duplicate paths.")
+    chosen = list(poster_paths[:POSTER_TARGET])
+
+    if logo_color is None:
+        active_config = config or load_source_config()
+        logo_color = active_config["platforms"][platform_name].get("logo_color", "original")
+
+    geo = layout.geometry(SCALE)
+    posters = [_poster_image(path, platform_name) for path in chosen]
+    wall = _wall(posters, geo)
+    canvas = layout.to_canvas(wall, geo)
+    canvas = Image.alpha_composite(
+        canvas, layout.scrim((geo.width, geo.height), geo.scale)
+    )
+
+    logo = brand_logo(logo_path, logo_color, geo.logo_box())
+    lx, ly = geo.logo_origin(logo.height)
+    canvas.alpha_composite(logo, (lx, ly))
+
+    meta = {
+        "platform": platform_name,
+        "canvas": [geo.width, geo.height],
+        "scale": geo.scale,
+        "rotation_deg": layout.ROTATION_DEG,
+        "label_drawn": False,
+        "logo": {
+            "asset": Path(logo_path).name,
+            "colour": logo_color,
+            "anchor": "left-middle",
+            "box": [layout.LOGO_BOX_W, layout.LOGO_BOX_H],
+            "bbox": [lx, ly, lx + logo.width, ly + logo.height],
+            "size": [logo.width, logo.height],
+        },
+        "slot_rects": {
+            slot: [round(value, 3) for value in geo.slot_rect(slot)]
+            for slot in layout.SLOT_ORDER
+        },
+        "slots": {
+            slot: {
+                "rank": rank + 1,
+                "poster": Path(chosen[rank % len(chosen)]).name,
+            }
+            for rank, slot in enumerate(layout.SLOT_PROMINENCE)
+        },
+        "poster_count": len(chosen),
+    }
+    return canvas.convert("RGB"), meta
 
 
 def render_cover(
@@ -167,77 +362,27 @@ def render_cover(
     poster_paths: Sequence[Path],
     logo_path: Path,
     *,
-    logo_tint: str | None = None,
+    logo_color: str | None = None,
     config: dict[str, Any] | None = None,
 ) -> bytes:
-    """Render the original collage layout, preserving its background and logo treatment."""
-    if platform_name not in EXPECTED_PLATFORMS:
-        raise CoverRefreshError(f"Unsupported platform: {platform_name}.")
-    if len(poster_paths) < POSTER_COUNT:
-        raise CoverRefreshError(
-            f"{platform_name} needs {POSTER_COUNT} distinct posters; got {len(poster_paths)}."
-        )
-    if len({Path(path) for path in poster_paths}) != len(poster_paths):
-        raise CoverRefreshError(f"{platform_name} poster inputs contain duplicate paths.")
-    chosen = list(poster_paths[:POSTER_COUNT])
-
-    if logo_tint is None:
-        active_config = config or load_source_config()
-        logo_tint = active_config["platforms"][platform_name].get("logo_tint", "original")
-    base = Image.new("RGBA", (WIDTH, HEIGHT), (8, 9, 12, 255))
-
-    for index, poster_path in enumerate(chosen):
-        try:
-            with Image.open(poster_path) as source:
-                image = ImageOps.fit(source.convert("RGB"), (230, 345), method=Image.Resampling.LANCZOS)
-        except (OSError, ValueError) as exc:
-            raise CoverRefreshError(
-                f"Could not open a {platform_name} poster input: {Path(poster_path).name}."
-            ) from exc
-        mask = Image.new("L", (230, 345))
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 229, 344), radius=14, fill=255)
-        tile = image.convert("RGBA")
-        tile.putalpha(mask)
-        tile = tile.rotate(13, resample=Image.Resampling.BICUBIC, expand=True)
-        col = index % 4
-        row = index // 4
-        x = 520 + col * 255
-        y = -125 + row * 330 - col * 65
-        base.alpha_composite(tile, (x, y))
-
-    # Keep the original left-to-right dark scrim and brand logo position.
-    scrim = Image.new("RGBA", (WIDTH, HEIGHT))
-    alpha = Image.new("L", (WIDTH, HEIGHT))
-    draw = ImageDraw.Draw(alpha)
-    for x in range(WIDTH):
-        value = 225 if x < 420 else max(20, int(225 - (x - 420) * 0.29))
-        draw.line((x, 0, x, HEIGHT), fill=value)
-    scrim.putalpha(alpha)
-    base = Image.alpha_composite(base, scrim)
-
-    try:
-        with Image.open(logo_path) as source_logo:
-            logo = source_logo.convert("RGBA")
-    except (OSError, ValueError) as exc:
-        raise CoverRefreshError(f"Could not open the original platform logo: {Path(logo_path).name}.") from exc
-    logo_alpha = logo.getchannel("A")
-    if logo_tint in {"white", "itv-lime"}:
-        color = (255, 255, 255, 0) if logo_tint == "white" else (215, 255, 0, 0)
-        logo = Image.new("RGBA", logo.size, color)
-        logo.putalpha(logo_alpha)
-    elif logo_tint != "original":
-        raise CoverRefreshError(f"Unknown logo treatment for {platform_name}.")
-    logo.thumbnail((430, 190), Image.Resampling.LANCZOS)
-    base.alpha_composite(logo, (75, (HEIGHT - logo.height) // 2))
-
+    """Render one cover to validated JPEG bytes."""
+    image, meta = render_cover_image(
+        platform_name,
+        poster_paths,
+        logo_path,
+        logo_color=logo_color,
+        config=config,
+    )
     result = BytesIO()
-    base.convert("RGB").save(result, format="JPEG", quality=92, optimize=True)
+    image.save(result, format="JPEG", quality=92, optimize=True)
     data = result.getvalue()
-    _validate_rendered_cover(data, platform_name)
+    _validate_rendered_cover(data, platform_name, meta)
     return data
 
 
-def _validate_rendered_cover(data: bytes, platform_name: str) -> None:
+def _validate_rendered_cover(
+    data: bytes, platform_name: str, meta: dict[str, Any] | None = None
+) -> None:
     """Reject empty or wrong-sized rendered output before it can be committed."""
     if len(data) < 8_000:
         raise CoverRefreshError(f"Rendered {platform_name} cover is suspiciously small.")
@@ -248,10 +393,110 @@ def _validate_rendered_cover(data: bytes, platform_name: str) -> None:
                 raise CoverRefreshError(f"Invalid rendered dimensions for {platform_name}.")
             if len(image.getcolors(maxcolors=WIDTH * HEIGHT) or []) < 256:
                 raise CoverRefreshError(f"Rendered {platform_name} cover is missing detail.")
+            if meta is not None:
+                _validate_layout_pixels(image.convert("RGB"), platform_name, meta)
     except CoverRefreshError:
         raise
     except (OSError, ValueError) as exc:
         raise CoverRefreshError(f"Could not validate the rendered {platform_name} cover.") from exc
+
+
+def _strip_stats(image: Image.Image, box: tuple[int, int, int, int]) -> tuple[float, float]:
+    crop = image.crop(box)
+    pixels = list(crop.getdata())
+    if not pixels:
+        return 0.0, 0.0
+    luminance = [(r * 299 + g * 587 + b * 114) / 1000.0 for r, g, b in pixels]
+    mean = sum(luminance) / len(luminance)
+    lit = sum(1 for value in luminance if value > 20) / len(luminance)
+    return mean, lit
+
+
+def _validate_layout_pixels(
+    image: Image.Image, platform_name: str, meta: dict[str, Any]
+) -> None:
+    """Prove the wall fills the canvas, every slot holds a poster, and the logo is visible."""
+    width, height = image.size
+    # The wall must reach the right and bottom edges. A transform or scaling
+    # regression previously collapsed all posters into a small central patch.
+    right = (int(width * 0.72), 0, width, height)
+    bottom = (0, int(height * 0.82), width, height)
+    right_mean, right_lit = _strip_stats(image, right)
+    bottom_mean, bottom_lit = _strip_stats(image, bottom)
+    if right_mean < 25 or right_lit < 0.45:
+        raise CoverRefreshError(f"{platform_name} wall does not reach the right edge.")
+    if bottom_mean < 20 or bottom_lit < 0.35:
+        raise CoverRefreshError(f"{platform_name} wall does not reach the bottom edge.")
+
+    geo = layout.geometry(SCALE)
+    masks = layout.slot_masks(geo)
+    for slot in layout.SLOT_ORDER:
+        mask = masks[slot]
+        if mask.getbbox() is None:
+            raise CoverRefreshError(f"{platform_name} slot {slot} rendered outside the canvas.")
+        stats = ImageStat.Stat(image, mask=mask)
+        if min(stats.stddev) < 4:
+            raise CoverRefreshError(f"{platform_name} slot {slot} is blank or flat.")
+        mean = sum(stats.mean) / 3.0
+        if mean < 8 or mean > 250:
+            raise CoverRefreshError(f"{platform_name} slot {slot} is not a visible poster.")
+
+    # No "New Releases" accent dot: its exact reference position must stay dark.
+    dot = (28 * SCALE, 344 * SCALE, 46 * SCALE, 372 * SCALE)
+    dot_mean, dot_lit = _strip_stats(image, dot)
+    if dot_lit > 0.02:
+        raise CoverRefreshError(f"{platform_name} unexpectedly contains a label accent dot.")
+
+    # The reference label sits in the bottom-left. A platform card must not draw
+    # near-white text there (the scrim keeps this band far below white).
+    band_crop = image.crop((50 * SCALE, 340 * SCALE, 210 * SCALE, 380 * SCALE))
+    bright = sum(1 for r, g, b in band_crop.getdata() if min(r, g, b) >= 200)
+    if bright > band_crop.width * band_crop.height * 0.001:
+        raise CoverRefreshError(f"{platform_name} contains an unexpected text label.")
+
+    _validate_logo_pixels(image, platform_name, meta)
+
+
+def _validate_logo_pixels(
+    image: Image.Image, platform_name: str, meta: dict[str, Any]
+) -> None:
+    """Prove the authentic brand logo is present at left middle in brand colour."""
+    logo = meta["logo"]
+    x0, y0, x1, y1 = logo["bbox"]
+    if x0 != layout.LOGO_X * SCALE:
+        raise CoverRefreshError(f"{platform_name} logo is not anchored at the left edge.")
+    centre = (y0 + y1) / 2.0
+    if abs(centre - image.height / 2.0) > 2.0:
+        raise CoverRefreshError(f"{platform_name} logo is not vertically centred.")
+
+    reference = _logo_asset_for(logo, platform_name)
+    alpha_pixels = list(reference.getchannel("A").getdata())
+    expected_pixels = list(reference.convert("RGB").getdata())
+    crop = image.crop((x0, y0, x1, y1))
+
+    logo_pixels = 0
+    matched = 0
+    for index, (r, g, b) in enumerate(crop.getdata()):
+        if alpha_pixels[index] < 128:
+            continue
+        logo_pixels += 1
+        er, eg, eb = expected_pixels[index]
+        if abs(r - er) <= 48 and abs(g - eg) <= 48 and abs(b - eb) <= 48:
+            matched += 1
+    if logo_pixels < 1_000:
+        raise CoverRefreshError(f"{platform_name} logo is missing.")
+    if matched < logo_pixels * 0.70:
+        raise CoverRefreshError(f"{platform_name} logo is not in its brand colour.")
+
+
+def _logo_asset_for(logo: dict[str, Any], platform_name: str) -> Image.Image:
+    """Resolve the logo file beside this module and rebuild the placed logo."""
+    path = Path(logo["asset"])
+    if not path.is_absolute():
+        path = BASE_DIR / "assets" / path.name
+    return brand_logo(
+        path, logo["colour"], (logo["box"][0] * SCALE, logo["box"][1] * SCALE)
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -556,12 +801,13 @@ def _latest_unique_posters(
             existing["popularity"],
         ):
             chosen[poster_path] = item
-        if len(chosen) >= POSTER_COUNT:
+        if len(chosen) >= POSTER_TARGET:
             break
 
-    if len(chosen) < POSTER_COUNT:
+    if len(chosen) < POSTER_MIN:
         raise CoverRefreshError(
-            f"{platform_name} returned only {len(chosen)} unique, dated posters; need {POSTER_COUNT}."
+            f"{platform_name} returned only {len(chosen)} unique, dated posters; "
+            f"need at least {POSTER_MIN}."
         )
     ordered = sorted(
         chosen.values(),
@@ -569,7 +815,7 @@ def _latest_unique_posters(
         reverse=True,
     )
     poster_paths: list[str] = []
-    for item in ordered[:POSTER_COUNT]:
+    for item in ordered[:POSTER_TARGET]:
         selected = resolved[(item["media_type"], item["id"])]
         if not selected:  # pragma: no cover - chosen only contains resolved paths
             continue
@@ -785,7 +1031,7 @@ def refresh_all(
                     platform_name,
                     downloaded,
                     _logo_path(platform, config_dir),
-                    logo_tint=platform.get("logo_tint"),
+                    logo_color=platform.get("logo_color"),
                     config=config,
                 )
                 (staged / output_name).write_bytes(image)

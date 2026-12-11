@@ -38,13 +38,31 @@ same secret the other published-art workflows use). It is held in memory, never
 printed and never written to a report. Without it, same-year year-only titles
 are excluded conservatively instead of being assumed released.
 
-## What changes
+## Design
 
-Only the twelve poster tiles per cover. The canvas (1400×788, `#0c0c0c`), 4×3
-staggered grid (270×370, radius 14, 13°), left scrim, orange dot, title
-typography and JPEG encoder settings are the exact shipped design. The title is
-rendered from committed grayscale glyph masks, so Linux/CI does not need the
-proprietary Avenir Next font at runtime.
+The poster wall matches the live collection-cover reference family
+(`folder-np-new.png`, `trending-now.jpg`, `folder-np-top.png` and the English
+decade covers):
+
+| Property | Reference | This package |
+| --- | --- | --- |
+| Tile edges | -21.9° (measured -22.0°) | PIL rotate +21.9° |
+| Tile | 2:3, 148.5×222.8 at 700w | 297×446 |
+| Corner radius | 8 px at 700w | 16 px |
+| Grid | 4 columns × 3 rows, staggered | same |
+| Column pitch / stagger | 162.3 / 63.3 px at 700w | 348.4 / 126.6 px vectors |
+| Row pitch | 236.7 px at 700w | 439.2 px vector |
+| Title baseline | 87.3% of canvas height | last line at 87.3% |
+
+The canvas (1400×788, `#0c0c0c`), left scrim, orange dot, Avenir Next Heavy
+title typography and JPEG encoder settings are retained from the previous
+ranking design. The title is bottom-anchored from committed grayscale glyph
+masks, so Linux/CI does not need the proprietary Avenir Next font at runtime.
+The dot is centred on the first title line, as in the reference.
+
+Geometry provenance and the measured values are in
+`fixtures/reference-contract.json` and in the task report at
+`../REPORT.md`. Only the twelve poster tiles per cover change between runs.
 
 ## Selection rule
 
@@ -114,7 +132,7 @@ For each source independently:
 ```sh
 python3 -m pip install --requirement ranking-covers/requirements.txt
 
-# prove the design layer against the shipped covers
+# prove the design layer against the committed golden renders
 python3 ranking-covers/refresh.py reproduce \
   --report-dir /tmp/ranking-reports --scratch-dir /tmp/ranking-scratch
 
@@ -156,10 +174,10 @@ build-time network dependency.
 python3 -m unittest discover -s ranking-covers/tests -v
 ```
 
-80 offline tests cover:
+81 offline tests cover:
 
-- the exact design contract against the vendored generator literals, canvas,
-  grid, scrim, dot, typography masks, determinism and atomic JPEG output;
+- the audited reference contract: 2:3 tiles, 21.9° rotation, 4×3 staggered grid,
+  87.3% title baseline, canvas, scrim, dot and mask anchoring;
 - title masks vs. direct Avenir Next rendering, and safe failure when both are
   missing;
 - newest-first verified selection: title years ignored, current-year year-only
@@ -170,7 +188,8 @@ python3 -m unittest discover -s ranking-covers/tests -v
 - refresh writing exactly one English set at the two published paths,
   all-or-nothing failure, refusal to write outside `new-popular/`, and refusal
   to put reports inside it;
-- reproduction against the shipped covers without modifying them;
+- reproduction against the committed golden renders without modifying the
+  legacy shipped covers, plus the reference-geometry contract;
 - verification passing for a fresh set and rejecting tampered covers, covers
   rendered from a catalog that has since changed, unverified same-year
   selections, or selections that no longer match live-catalog membership;

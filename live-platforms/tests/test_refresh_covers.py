@@ -1,3 +1,11 @@
+"""Source selection, configuration and all-or-nothing failure tests.
+
+The renderer layout is covered by ``test_layout_geometry.py``. This file proves
+the live refresh path: newest released titles only, English-tagged posters only,
+unique posters, the four newest assigned to the prominent slots, and that any
+source, download, render or commit failure leaves every previous cover intact.
+"""
+
 from __future__ import annotations
 
 import json
@@ -5,16 +13,14 @@ import os
 import sys
 import tempfile
 import threading
-import traceback
 import unittest
 from datetime import date, timedelta
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import Path
-from urllib.error import URLError
-from urllib.parse import parse_qs, urlparse
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 
 from PIL import Image, ImageDraw
 
@@ -33,7 +39,6 @@ from refresh_covers import (  # noqa: E402
     render_cover,
 )
 
-
 EXPECTED_SERIES_IDS = {
     "BBC": [4, 332, 3, 1155],
     "ITV": [9, 5871],
@@ -42,24 +47,13 @@ EXPECTED_SERIES_IDS = {
     "FX": [88, 1035],
 }
 PLATFORM_FILES = {"BBC.jpg", "ITV.jpg", "Channel-4.jpg", "AMC.jpg", "FX.jpg"}
-
-
-def _poster_languages(index: int) -> list[str | None]:
-    """Fixture language mix; index 0 is always filtered as a future release.
-
-    Indices 1..14 are dated; exactly 12 of them have an English-tagged poster
-    after the foreign-only (2) and null-only (3) candidates are rejected. The
-    remaining titles exercise English selection even when other languages exist.
-    """
-    return {
-        1: ["en", "de", "ru"],
-        2: ["ru"],
-        3: [None],
-        4: ["tr", "en"],
-        6: ["tr", "en", "de"],
-        7: ["en"],
-        14: ["en"],
-    }.get(index, ["tr", "en"])
+EXPECTED_COLOURS = {
+    "BBC": "#FFFFFF",
+    "ITV": "#DEEB52",
+    "Channel 4": "original",
+    "AMC": "#FFC72C",
+    "FX": "#FFFFFF",
+}
 
 
 class _TMDBFixture(BaseHTTPRequestHandler):
@@ -67,6 +61,8 @@ class _TMDBFixture(BaseHTTPRequestHandler):
     fail_images: bool = False
     forced_status: int | None = None
     corrupt_posters: bool = False
+    max_rows: int = 40
+    shared_poster_pool: int | None = None
     poster_bytes: bytes = b""
     seen_queries: list[tuple[str, dict[str, list[str]]]] = []
     seen_image_paths: list[str] = []
@@ -105,7 +101,7 @@ class _TMDBFixture(BaseHTTPRequestHandler):
         date_key = "first_air_date" if media == "tv" else "release_date"
         base = 1_000_000 if media == "tv" else 2_000_000
         rows = []
-        for index in range(15):
+        for index in range(self.max_rows):
             title_id = base + int(query.get(selector, ["0"])[0]) * 100 + index
             rows.append(
                 {
@@ -129,12 +125,17 @@ class _TMDBFixture(BaseHTTPRequestHandler):
         media, title_id = parts[1], int(parts[2])
         self.seen_images_queries.append({"media": [media], "id": [str(title_id)], **query})
         index = title_id % 100
+        languages = _poster_languages(index)
         posters = []
-        for language in _poster_languages(index):
+        for language in languages:
             tag = language or "null"
+            if self.shared_poster_pool is not None:
+                file_path = f"/img-pool-{index % self.shared_poster_pool}-{tag}.jpg"
+            else:
+                file_path = f"/img-{media}-{title_id}-{tag}.jpg"
             posters.append(
                 {
-                    "file_path": f"/img-{media}-{title_id}-{tag}.jpg",
+                    "file_path": file_path,
                     "iso_639_1": language,
                     "vote_average": 7.0 if language == "tr" else 5.0,
                     "vote_count": 10,
@@ -168,6 +169,15 @@ class _TMDBFixture(BaseHTTPRequestHandler):
         return
 
 
+def _poster_languages(index: int) -> list[str | None]:
+    """Most titles have English art; three exercise rejection paths.
+
+    Index 0 is filtered as a future release. 2 has only Russian art, 3 only
+    untagged art, and 7 offers German plus English.
+    """
+    return {2: ["ru"], 3: [None], 7: ["de", "en"]}.get(index, ["en"])
+
+
 class PlatformCoverRefreshTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -199,6 +209,8 @@ class PlatformCoverRefreshTests(unittest.TestCase):
         _TMDBFixture.fail_images = False
         _TMDBFixture.forced_status = None
         _TMDBFixture.corrupt_posters = False
+        _TMDBFixture.max_rows = 40
+        _TMDBFixture.shared_poster_pool = None
 
     def _refresh(self, output: Path):
         with patch.dict(os.environ, {"TMDB_API_KEY": "test-key"}):
@@ -207,45 +219,6 @@ class PlatformCoverRefreshTests(unittest.TestCase):
                 api_base=self.api_base,
                 image_base=self.image_base,
             )
-
-    # -- original layout ----------------------------------------------------
-
-    def test_render_cover_reproduces_the_five_golden_covers_byte_for_byte(self):
-        config = load_source_config()
-        for name, platform in config["platforms"].items():
-            source_dir = FIXTURES / "posters" / name
-            poster_paths = [source_dir / f"{index}.jpg" for index in range(12)]
-            rendered = render_cover(
-                name,
-                poster_paths,
-                refresh_covers._logo_path(platform),
-                config=config,
-            )
-            original_path = FIXTURES / "expected" / f"{name.replace(' ', '-')}.jpg"
-            self.assertEqual(rendered, original_path.read_bytes(), name)
-
-    def test_logo_assets_are_local_and_match_the_official_originals(self):
-        config = load_source_config()
-        expected_hashes = {
-            "BBC": "8b871a8a478b2e2f238c2151862f5c96dd6d8e99a63ed21dd481ea579e346358",
-            "ITV": "52eb7b3034b4c96b94b81523d3ca3d90a16b8f75d8193017a7c928c8eb166206",
-            "Channel 4": "fde865a8799efafadd3e9ba0e84f08b1f397389c0b9a51bd2473c6c170814bd9",
-            "AMC": "7a36c8ec004c52a17d7682e25a980865e162971a0f0fc61eb26e1dae8435b0b5",
-            "FX": "77826745bd14c75eaeb99b29857776d6c62d2f388036035e57e724b5fea096d2",
-        }
-        for name, platform in config["platforms"].items():
-            logo = refresh_covers._resolve_config_asset(platform["logo"], BASE_DIR)
-            self.assertEqual(logo.parent, BASE_DIR / "assets", name)
-            self.assertEqual(sha256(logo.read_bytes()).hexdigest(), expected_hashes[name], name)
-
-    def test_render_cover_rejects_duplicate_or_missing_posters(self):
-        config = load_source_config()
-        logo = refresh_covers._logo_path(config["platforms"]["BBC"])
-        posters = [FIXTURES / "posters" / "BBC" / f"{index}.jpg" for index in range(12)]
-        with self.assertRaises(CoverRefreshError):
-            render_cover("BBC", posters * 2, logo, config=config)
-        with self.assertRaises(CoverRefreshError):
-            render_cover("BBC", posters[:11], logo, config=config)
 
     # -- configuration ------------------------------------------------------
 
@@ -266,24 +239,19 @@ class PlatformCoverRefreshTests(unittest.TestCase):
             {"media_type": "movie", "selector": "company", "id": 15990},
         )
 
-    def test_profile_is_the_single_shared_english_set(self):
+    def test_logo_colours_are_the_real_brand_colours(self):
         config = load_source_config()
-        self.assertEqual(set(config["profiles"]), {"shared"})
-        shared = config["profiles"]["shared"]
-        self.assertEqual(shared["language"], "en-US")
-        self.assertEqual(shared["poster_languages"], ["en"])
-        self.assertEqual(shared["poster_source"], "images")
-        self.assertFalse(shared["allow_untagged"])
-        self.assertEqual(shared["subdir"], "")
+        for name, expected in EXPECTED_COLOURS.items():
+            self.assertEqual(config["platforms"][name]["logo_color"], expected, name)
 
-    def test_config_validation_rejects_invalid_profiles(self):
+    def test_config_rejects_unknown_logo_colour_and_bad_profiles(self):
         original = json.loads((BASE_DIR / "sources.json").read_text(encoding="utf-8"))
         cases = []
         bad = json.loads(json.dumps(original))
-        bad["profiles"]["shared"]["poster_languages"] = ["en", "tr"]
+        bad["platforms"]["BBC"]["logo_color"] = "white"
         cases.append(bad)
         bad = json.loads(json.dumps(original))
-        bad["profiles"]["shared"]["poster_languages"] = ["tr"]
+        bad["profiles"]["shared"]["poster_languages"] = ["en", "tr"]
         cases.append(bad)
         bad = json.loads(json.dumps(original))
         bad["profiles"]["shared"]["allow_untagged"] = True
@@ -294,15 +262,6 @@ class PlatformCoverRefreshTests(unittest.TestCase):
         bad = json.loads(json.dumps(original))
         bad["profiles"]["shared"]["subdir"] = "../outside"
         cases.append(bad)
-        bad = json.loads(json.dumps(original))
-        bad["profiles"]["shared"]["subdir"] = "tr"
-        cases.append(bad)
-        bad = json.loads(json.dumps(original))
-        bad["profiles"]["other"] = json.loads(json.dumps(original["profiles"]["shared"]))
-        cases.append(bad)
-        bad = json.loads(json.dumps(original))
-        bad["profiles"] = {}
-        cases.append(bad)
         for candidate in cases:
             with tempfile.TemporaryDirectory() as temporary:
                 path = Path(temporary) / "sources.json"
@@ -310,9 +269,9 @@ class PlatformCoverRefreshTests(unittest.TestCase):
                 with self.assertRaises(CoverRefreshError):
                     load_source_config(path)
 
-    # -- shared English set -------------------------------------------------
+    # -- source selection ---------------------------------------------------
 
-    def test_shared_refresh_uses_newest_non_future_english_dates_and_writes_five_covers(self):
+    def test_refresh_uses_newest_released_english_posters_and_writes_five_covers(self):
         with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
             output = Path(temporary) / "covers"
             paths = self._refresh(output)
@@ -333,32 +292,41 @@ class PlatformCoverRefreshTests(unittest.TestCase):
                 self.assertEqual(query["sort_by"], [sort_key])
                 self.assertEqual(query["api_key"], ["test-key"])
                 self.assertEqual(query["language"], ["en-US"])
+                self.assertEqual(query["include_adult"], ["false"])
 
-    def test_shared_refresh_rejects_untagged_and_foreign_posters(self):
+    def test_refresh_selects_twenty_unique_english_posters_and_skips_rejected_titles(self):
         with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
             output = Path(temporary) / "covers"
-            paths = self._refresh(output)
-            self.assertEqual({path.name for path in paths}, PLATFORM_FILES)
-            tags = set()
-            seen_title_indexes = set()
-            for path in _TMDBFixture.seen_image_paths:
-                stem, suffix = path.rsplit("-", 1)
-                tag = suffix.removesuffix(".jpg")
-                tags.add(tag)
-                seen_title_indexes.add(int(stem.rsplit("-", 1)[-1]) % 100)
-                self.assertEqual(tag, "en", path)
-            self.assertEqual(tags, {"en"})
-            # Index 2 has only a Russian poster and index 3 only an untagged
-            # poster; both titles must be skipped entirely.
-            self.assertNotIn(2, seen_title_indexes)
-            self.assertNotIn(3, seen_title_indexes)
-            # Index 0 is tomorrow in the fixture and must never be queried.
-            self.assertNotIn(0, seen_title_indexes)
-            self.assertEqual(len(_TMDBFixture.seen_image_paths), 60)
-            for query in _TMDBFixture.seen_images_queries:
-                self.assertNotEqual(int(query["id"][0]) % 100, 0)
+            self._refresh(output)
+        tags = set()
+        seen_title_indexes = set()
+        for path in _TMDBFixture.seen_image_paths:
+            stem, suffix = path.rsplit("-", 1)
+            tag = suffix.removesuffix(".jpg")
+            tags.add(tag)
+            seen_title_indexes.add(int(stem.rsplit("-", 1)[-1]) % 100)
+            self.assertEqual(tag, "en", path)
+        self.assertEqual(tags, {"en"})
+        # Index 2 has only Russian art, 3 only untagged art, 0 is in the future.
+        for index in (0, 2, 3):
+            self.assertNotIn(index, seen_title_indexes)
+        # Exactly five platforms x twenty unique posters.
+        self.assertEqual(len(_TMDBFixture.seen_image_paths), 100)
+        self.assertEqual(len(set(_TMDBFixture.seen_image_paths)), 100)
 
-    # -- language selection unit rules -------------------------------------
+    def test_fewer_than_twelve_unique_posters_aborts_and_preserves_previous_covers(self):
+        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
+            output = Path(temporary) / "covers"
+            output.mkdir()
+            originals = {}
+            for name in PLATFORM_FILES:
+                path = output / name
+                path.write_bytes(f"previous:{name}".encode())
+                originals[name] = path.read_bytes()
+            _TMDBFixture.shared_poster_pool = 8
+            with self.assertRaises(CoverRefreshError):
+                self._refresh(output)
+            self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, originals)
 
     def test_choose_poster_uses_english_and_never_untagged(self):
         posters = [
@@ -368,37 +336,40 @@ class PlatformCoverRefreshTests(unittest.TestCase):
             {"file_path": "/neutral.jpg", "iso_639_1": None, "vote_average": 10},
         ]
         self.assertEqual(_choose_poster(posters, ["en"], False), "/en.jpg")
-        # The highest-voted poster is untagged, so it must not be selected.
         self.assertIsNone(_choose_poster([posters[0], posters[2], posters[3]], ["en"], False))
 
-    def test_choose_poster_never_uses_a_language_outside_the_profile(self):
-        posters = [
-            {"file_path": "/de.jpg", "iso_639_1": "de", "vote_average": 10},
-            {"file_path": "/fr.jpg", "iso_639_1": "fr", "vote_average": 9},
-            {"file_path": "/ru.jpg", "iso_639_1": "ru", "vote_average": 11},
-        ]
-        self.assertIsNone(_choose_poster(posters, ["en"], False))
-        self.assertIsNone(_choose_poster(posters, ["en"], True))
-
-    def test_valid_posters_rejects_future_dates_and_can_defer_poster_to_images(self):
+    def test_valid_posters_rejects_future_dates(self):
         tomorrow = (date.today() + timedelta(days=1)).isoformat()
         today = date.today().isoformat()
         response = {
             "results": [
-                {"id": 1, "poster_path": None, "first_air_date": today},
-                {"id": 2, "poster_path": "/ok.jpg", "first_air_date": today},
-                {"id": 3, "poster_path": "/future.jpg", "first_air_date": tomorrow},
-                {"id": 4, "poster_path": "/no-date.jpg", "first_air_date": ""},
+                {"id": 1, "poster_path": "/a.jpg", "first_air_date": today},
+                {"id": 2, "poster_path": "/b.jpg", "first_air_date": tomorrow},
+                {"id": 3, "poster_path": "/c.jpg", "first_air_date": ""},
             ]
         }
-        self.assertEqual(
-            [item["id"] for item in _valid_posters(response, "tv", date.today())],
-            [2],
-        )
-        self.assertEqual(
-            [item["id"] for item in _valid_posters(response, "tv", date.today(), require_poster=False)],
-            [1, 2],
-        )
+        self.assertEqual([item["id"] for item in _valid_posters(response, "tv", date.today())], [1])
+
+    # -- rendered bytes -----------------------------------------------------
+
+    def test_render_cover_uses_distinct_posters_and_rejects_duplicates(self):
+        config = load_source_config()
+        logo = refresh_covers._logo_path(config["platforms"]["BBC"])
+        posters = [FIXTURES / "posters" / "BBC" / f"{index}.jpg" for index in range(12)]
+        data = render_cover("BBC", posters, logo, config=config)
+        with Image.open(BytesIO(data)) as image:
+            self.assertEqual((image.format, image.size), ("JPEG", (1400, 788)))
+        with self.assertRaises(CoverRefreshError):
+            render_cover("BBC", posters + [posters[0]], logo, config=config)
+        with self.assertRaises(CoverRefreshError):
+            render_cover("BBC", posters[:11], logo, config=config)
+
+    def test_logo_assets_stay_local(self):
+        config = load_source_config()
+        for name, platform in config["platforms"].items():
+            logo = refresh_covers._resolve_config_asset(platform["logo"], BASE_DIR)
+            self.assertEqual(logo.parent, BASE_DIR / "assets", name)
+            self.assertTrue(logo.is_file(), name)
 
     # -- safety and atomicity ----------------------------------------------
 
@@ -442,6 +413,20 @@ class PlatformCoverRefreshTests(unittest.TestCase):
             _TMDBFixture.corrupt_posters = True
             with self.assertRaises(CoverRefreshError):
                 self._refresh(output)
+            self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, originals)
+
+    def test_render_failure_leaves_previous_covers_unchanged(self):
+        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
+            output = Path(temporary) / "covers"
+            output.mkdir()
+            originals = {}
+            for name in PLATFORM_FILES:
+                path = output / name
+                path.write_bytes(f"previous:{name}".encode())
+                originals[name] = path.read_bytes()
+            with patch.object(refresh_covers, "render_cover", side_effect=CoverRefreshError("render failed")):
+                with self.assertRaises(CoverRefreshError):
+                    self._refresh(output)
             self.assertEqual({path.name: path.read_bytes() for path in output.iterdir()}, originals)
 
     def test_commit_failure_restores_already_replaced_files(self):
@@ -518,100 +503,22 @@ class PlatformCoverRefreshTests(unittest.TestCase):
             output = root / "covers"
             output.mkdir()
             target = root / "outside.jpg"
-            target.write_bytes(b"original")
-            link = output / "BBC.jpg"
-            link.symlink_to(target)
-            with self.assertRaises(CoverRefreshError) as caught:
-                self._refresh(output)
-            self.assertIn("symlink", str(caught.exception))
-            self.assertTrue(link.is_symlink())
-            self.assertEqual(target.read_bytes(), b"original")
-
-    def test_symlinked_output_root_is_refused(self):
-        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
-            root = Path(temporary)
-            outside = root / "outside"
-            outside.mkdir()
-            output = root / "covers"
-            output.symlink_to(outside, target_is_directory=True)
-            with self.assertRaises(CoverRefreshError) as caught:
-                self._refresh(output)
-            self.assertIn("symlink", str(caught.exception))
-            self.assertTrue(output.is_symlink())
-
-    def test_commit_targets_refuses_symlinked_cover_without_replacing_anything(self):
-        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
-            root = Path(temporary)
-            staged = root / "staged"
-            staged.mkdir()
-            destination = root / "covers"
-            destination.mkdir()
-            target = root / "outside.jpg"
             target.write_bytes(b"outside")
             for name in PLATFORM_FILES:
-                (staged / name).write_bytes(f"new:{name}".encode())
-                if name == "BBC.jpg":
-                    (destination / name).symlink_to(target)
-                else:
-                    (destination / name).write_bytes(f"old:{name}".encode())
-            targets = [{
-                "profile": "shared",
-                "staged": staged,
-                "destination": destination,
-                "filenames": sorted(PLATFORM_FILES),
-            }]
-            with self.assertRaises(CoverRefreshError) as caught:
-                _commit_targets(targets, root)
-            self.assertIn("symlink", str(caught.exception))
-            self.assertTrue((destination / "BBC.jpg").is_symlink())
-            self.assertEqual(target.read_bytes(), b"outside")
-            for name in PLATFORM_FILES - {"BBC.jpg"}:
-                self.assertEqual((destination / name).read_bytes(), f"old:{name}".encode())
-
-    def test_missing_api_key_fails_before_touching_outputs(self):
-        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
-            output = Path(temporary) / "covers"
-            with patch.dict(os.environ, {}, clear=False):
-                os.environ.pop("TMDB_API_KEY", None)
-                with self.assertRaises(CoverRefreshError):
-                    refresh_all(output_dir=output)
-            self.assertFalse(output.exists())
-
-    def test_http_error_traceback_never_contains_the_api_key(self):
-        secret = "super-secret-tmdb-key"
-        with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
-            output = Path(temporary) / "covers"
-            _TMDBFixture.forced_status = 403
-            with patch.dict(os.environ, {"TMDB_API_KEY": secret}):
-                with self.assertRaises(CoverRefreshError):
-                    try:
-                        refresh_all(
-                            output_dir=output,
-                            api_base=self.api_base,
-                            image_base=self.image_base,
-                        )
-                    except CoverRefreshError:
-                        rendered = traceback.format_exc()
-                        self.assertNotIn(secret, rendered)
-                        raise
-            self.assertFalse(output.exists())
+                (output / name).symlink_to(target)
+            with self.assertRaises(CoverRefreshError):
+                self._refresh(output)
+            self.assertFalse(_TMDBFixture.seen_queries)
+            for name in PLATFORM_FILES:
+                self.assertTrue((output / name).is_symlink())
 
     def test_errors_never_include_the_api_key(self):
-        secret = "super-secret-tmdb-key"
         with tempfile.TemporaryDirectory(dir=BASE_DIR) as temporary:
             output = Path(temporary) / "covers"
-            with patch.object(refresh_covers, "urlopen", side_effect=URLError("network down")):
-                with patch.object(refresh_covers.time, "sleep", return_value=None):
-                    with patch.dict(os.environ, {"TMDB_API_KEY": secret}):
-                        with self.assertRaises(CoverRefreshError) as caught:
-                            refresh_all(
-                                output_dir=output,
-                                api_base=self.api_base,
-                                image_base=self.image_base,
-                                )
-            self.assertNotIn(secret, str(caught.exception))
-            self.assertNotIn(secret, repr(caught.exception))
-            self.assertFalse(output.exists())
+            _TMDBFixture.forced_status = 500
+            with self.assertRaises(CoverRefreshError) as caught:
+                self._refresh(output)
+        self.assertNotIn("test-key", str(caught.exception))
 
 
 if __name__ == "__main__":

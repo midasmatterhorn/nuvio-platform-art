@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "profiles": {
     "shared": {
       "language": "en-US",
@@ -12,7 +12,7 @@
   "platforms": {
     "BBC": {
       "logo": "assets/BBC.png",
-      "logo_tint": "white",
+      "logo_color": "#FFFFFF",
       "sources": [
         {"media_type": "tv", "selector": "network", "id": 4},
         {"media_type": "tv", "selector": "network", "id": 332},
@@ -23,7 +23,7 @@
     },
     "ITV": {
       "logo": "assets/ITV.png",
-      "logo_tint": "itv-lime",
+      "logo_color": "#DEEB52",
       "sources": [
         {"media_type": "tv", "selector": "network", "id": 9},
         {"media_type": "tv", "selector": "network", "id": 5871},
@@ -32,7 +32,7 @@
     },
     "Channel 4": {
       "logo": "assets/Channel-4.png",
-      "logo_tint": "original",
+      "logo_color": "original",
       "sources": [
         {"media_type": "tv", "selector": "network", "id": 26},
         {"media_type": "movie", "selector": "provider", "id": 103, "watch_region": "GB"}
@@ -40,7 +40,7 @@
     },
     "AMC": {
       "logo": "assets/AMC.png",
-      "logo_tint": "white",
+      "logo_color": "#FFC72C",
       "sources": [
         {"media_type": "tv", "selector": "network", "id": 174},
         {"media_type": "tv", "selector": "network", "id": 4661},
@@ -49,7 +49,7 @@
     },
     "FX": {
       "logo": "assets/FX.png",
-      "logo_tint": "white",
+      "logo_color": "#FFFFFF",
       "sources": [
         {"media_type": "tv", "selector": "network", "id": 88},
         {"media_type": "tv", "selector": "network", "id": 1035},

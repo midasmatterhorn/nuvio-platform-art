@@ -65,7 +65,7 @@ jobs:
       - name: Offline tests
         run: python -m unittest discover -s ranking-covers/tests -v
 
-      - name: Prove the design layer against the shipped covers
+      - name: Prove the design layer against the committed golden renders
         run: |
           python ranking-covers/refresh.py reproduce \
             --report-dir "$RUNNER_TEMP/ranking-covers-reports" \

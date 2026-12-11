@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-05T16:15:56Z",
+  "generated_at": "2026-12-11T17:32:24Z",
   "font_path": "/System/Library/Fonts/Avenir Next.ttc",
   "font_size": 70,
   "font_index": 8,
@@ -9,7 +9,7 @@
   "masks": {
     "rotten-tomatoes": {
       "file": "assets/title-rotten-tomatoes.png",
-      "sha256": "18600d7a4275d70547feaad8751fe833c9591950003c5c3416f4ce4ec2452c42",
+      "sha256": "b1d87ecd630de7bddf3a3a1240754b23a0f6b5a1e776bc0a59c3c8da50e25eea",
       "size": [
         1400,
         788
@@ -18,7 +18,7 @@
     },
     "metacritic": {
       "file": "assets/title-metacritic.png",
-      "sha256": "5f420bf8d09a66cd26e67018f891275dfa97b67251c9961781d868434771f18e",
+      "sha256": "c16ae4a4c595aa7875d3f6c496a3ce892cdf28f354c0cdb7e1cbf0a62b29df87",
       "size": [
         1400,
         788

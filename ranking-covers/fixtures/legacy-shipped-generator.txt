@@ -1,0 +1,15 @@
+LEGACY PROVENANCE ONLY — the pre-unification ranking generator.
+The renderer no longer follows these literals; the current contract is
+fixtures/reference-contract.json.
+
+Shipped generator design literals (work/build_ranking_covers.py), copied
+without the addon URL or token. These are the contract the portable renderer
+must not drift from. Whitespace is irrelevant; the tests normalize it.
+
+W,H=1400,788
+canvas=Image.new('RGBA',(W,H),(12,12,12,255))
+for i in range(12):
+ im=ImageOps.fit(imgs[i%len(imgs)],(270,370),method=Image.Resampling.LANCZOS);mask=Image.new('L',im.size);ImageDraw.Draw(mask).rounded_rectangle((0,0,269,369),radius=14,fill=255);tile=im.convert('RGBA');tile.putalpha(mask);tile=tile.rotate(13,resample=Image.Resampling.BICUBIC,expand=True);canvas.alpha_composite(tile,(290+(i%4)*300,-110+(i//4)*340-(i%4)*55))
+veil=Image.new('RGBA',(W,H),(0,0,0,0));mask=Image.new('L',(W,H));d=ImageDraw.Draw(mask)
+for x in range(W):d.line((x,0,x,H),fill=245 if x<200 else max(50,int(245-(x-200)*.25)))
+veil.putalpha(mask);canvas=Image.alpha_composite(canvas,veil);d=ImageDraw.Draw(canvas);font=ImageFont.truetype('/System/Library/Fonts/Avenir Next.ttc',70,index=8);d.ellipse((77,554,101,578),fill=(245,169,0,255));lines='Rotten\nTomatoes' if title=='Rotten Tomatoes' else title;d.multiline_text((125,520),lines,font=font,fill='white',spacing=0);canvas.convert('RGB').save(out/filename,quality=93,optimize=True)
