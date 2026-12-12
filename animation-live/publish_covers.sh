@@ -147,6 +147,8 @@ if [ -n "$unexpected" ]; then
   exit 1
 fi
 
+export GIT_COMMITTER_NAME='github-actions[bot]'
+export GIT_COMMITTER_EMAIL='41898282+github-actions[bot]@users.noreply.github.com'
 git -c user.name='github-actions[bot]' \
     -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
     commit -m "Refresh animation collection covers (${GITHUB_RUN_ID:-local})"

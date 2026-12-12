@@ -27,6 +27,7 @@ concurrency:
   # Shared with live-platforms.yml, general-live.yml, animation-live.yml,
   # decades-live.yml, ranking-covers.yml and refresh-catalogs.yml.
   group: nuvio-public-art-writes
+  queue: max
   cancel-in-progress: false
 
 jobs:

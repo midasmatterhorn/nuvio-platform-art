@@ -38,6 +38,7 @@ concurrency:
   # Shared with live-platforms.yml and refresh-catalogs.yml so the three
   # publishing jobs cannot overlap and race each other's commits.
   group: nuvio-public-art-writes
+  queue: max
   cancel-in-progress: false
 
 jobs:

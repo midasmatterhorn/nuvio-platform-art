@@ -18,6 +18,7 @@ permissions:
 concurrency:
   # Shared with refresh-catalogs.yml so the two publishing jobs cannot overlap.
   group: nuvio-public-art-writes
+  queue: max
   cancel-in-progress: false
 
 jobs:

@@ -46,6 +46,7 @@ concurrency:
   # overlap.  cancel-in-progress stays false: a running refresh is allowed to
   # finish and the next one queues.
   group: nuvio-public-art-writes
+  queue: max
   cancel-in-progress: false
 
 jobs:

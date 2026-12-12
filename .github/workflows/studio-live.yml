@@ -50,6 +50,7 @@ concurrency:
   # cannot race each other's commits. A queued run waits for the active one
   # instead of cancelling a half-finished refresh.
   group: nuvio-public-art-writes
+  queue: max
   cancel-in-progress: false
 
 jobs:
